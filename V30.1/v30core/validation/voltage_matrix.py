@@ -40,6 +40,8 @@ PRODUCT_RULES: dict[str, dict[str, Any]] = {
     "BYJR": {"kind":"FIXED","voltage":"450/750V","rule_id":"VOLT-BYJR-450-750"},
     "BV": {"kind":"SECTION","rule_id":"VOLT-BV-SECTION"},
     "BYJ": {"kind":"SECTION","rule_id":"VOLT-BYJ-SECTION"},
+    "BYR": {"kind":"SECTION","rule_id":"VOLT-BYR-SECTION"},
+    "BYJS": {"kind":"SECTION","rule_id":"VOLT-BYJS-SECTION"},
     "RV": {"kind":"RV_SECTION","rule_id":"VOLT-RV-SECTION"},
     "RYJ": {"kind":"SECTION","rule_id":"VOLT-RYJ-SECTION"},
     "CONTROL": {"kind":"FIXED","voltage":"450/750V","rule_id":"VOLT-CONTROL-450-750"},
@@ -122,7 +124,7 @@ def _section(model: str) -> Decimal | None:
     core = re.search(r"(\d+(?:\.\d+)?(?:[×xX*]\d+(?:\.\d+)?)+(?:\+\d+(?:[×xX*]\d+(?:\.\d+)?)*)?)\s*$", value)
     if core:
         parts = re.findall(r"\d+(?:\.\d+)?", core.group(1))
-        if len(parts) >= 3 and core.group(1).count("×") >= 2:
+        if len(parts) >= 3 and re.match(r"^\d+×2×", core.group(1)):
             return Decimal(parts[-1])
         if len(parts) >= 2:
             return Decimal(parts[1])
@@ -197,6 +199,23 @@ def validate_voltage_matrix(
         elif source_explicit:
             expected = source_explicit[0] if len(set(source_explicit)) == 1 else None
             hold_code = "VOLTAGE_SOURCE_CONFLICT" if expected is None else None
+            if expected is not None and rule["kind"] == "POWER":
+                # Preserve explicit medium-voltage ratings; do not apply the LV default.
+                medium = re.match(r"^(\d+(?:\.\d+)?)/", expected)
+                if medium and Decimal(medium.group(1)) >= Decimal("6"):
+                    hold_code = None
+                else:
+                    family_expected, family_hold = _expected(rule, model)
+                    if family_hold:
+                        hold_code = family_hold
+                    elif family_expected and expected.upper() != family_expected.upper():
+                        hold_code = "VOLTAGE_SOURCE_RULE_CONFLICT"
+            elif expected is not None:
+                family_expected, family_hold = _expected(rule, model)
+                if family_hold:
+                    hold_code = family_hold
+                elif family_expected and expected.upper() != family_expected.upper():
+                    hold_code = "VOLTAGE_SOURCE_RULE_CONFLICT"
         else:
             expected, hold_code = _expected(rule, model)
         finding = None

@@ -22,7 +22,10 @@ class AuxiliarySectionValidatorTests(unittest.TestCase):
         ]
         for spec, expected in cases:
             with self.subTest(spec=spec):
-                result = validate_auxiliary_sections([{"model": "ZC-YJV-0.6/1kV " + spec}])
+                row = {"model": "ZC-YJV-0.6/1kV " + spec}
+                if "+2×" in spec:
+                    row["auxiliary_conductor_roles"] = ["N", "PE"]
+                result = validate_auxiliary_sections([row])
                 self.assertEqual(result["status"], expected, result)
 
     def test_three_plus_two_requires_explicit_n_and_pe_roles(self):

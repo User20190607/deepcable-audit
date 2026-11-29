@@ -1457,7 +1457,8 @@
         "test_transformation_separation_validator.py::test_model_audit_must_not_contain_quantity_fields",
         "test_transformation_separation_validator.py::test_quantity_audit_must_not_contain_model_fields",
         "test_transformation_separation_validator.py::test_quantity_must_match_decimal_factor",
-        "test_transformation_separation_validator.py::test_missing_or_duplicate_source_link_blocks"
+        "test_transformation_separation_validator.py::test_missing_or_duplicate_source_link_blocks",
+        "test_pipeline_iterative_loop.py::test_cross_field_model_quantity_audit_mutation_blocks_release"
       ],
       "version": 1,
       "runtime": {

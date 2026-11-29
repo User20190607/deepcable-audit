@@ -82,7 +82,7 @@ def _strip_prefixes(text: str) -> str:
     value = str(text or "").strip().upper().replace("＊", "*")
     # Strip known prefixes only at the beginning; do not collapse WDZN/WDZBN,
     # WDZC/WDZB, WDU or project-specific prefix identities in stored output.
-    prefixes = ("WDZBN","WDZCN","WDZAN","WDZN","WDZB","WDZC","WDZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR","WD")
+    prefixes = ("WDZBN","WDZCN","WDZAN","WDZN","WDZB","WDZC","WDZ","WDUZA","WDUZB","WDUZC","WDUZN","WDUZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR","WD")
     changed = True
     while changed:
         changed = False

@@ -7,6 +7,7 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         loop=result["iterative_loop"]
         self.assertEqual(result["validation"]["rule_registry_alignment"]["status"],"PASS")
         self.assertEqual(result["validation"]["rule_registry_alignment"]["runtime_rule_count"],37)
+        self.assertEqual(result["validation"]["golden_dataset_audit"]["status"],"PASS")
         self.assertEqual(result["release_gate"]["status"],"BLOCKED")
         self.assertIsNone(result["tsv5"])
         self.assertEqual(loop["iteration_count"],2)

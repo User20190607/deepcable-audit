@@ -12,6 +12,7 @@ from typing import Any
 from v30core.rules.registry import RuleRegistry, RulebookError
 from v30core.validation.rule_coverage import PREFIX_RULES
 from v30core.validation.voltage_matrix import PRODUCT_RULES
+from v30core.validation.auxiliary_section_validator import PEN_RULES
 
 
 def default_registry_path() -> Path:
@@ -30,6 +31,8 @@ def audit_runtime_alignment(registry_path: str | Path | None = None) -> dict[str
         item["rule_id"] for item in PRODUCT_RULES.values()
     } | {
         item["rule_id"] for item in PREFIX_RULES.values()
+    } | {
+        item["rule_id"] for item in PEN_RULES.values()
     }
     registered_ids = set(registry.rules)
     active_ids = {rid for rid, rule in registry.rules.items()

@@ -1419,6 +1419,55 @@
         "module": "v30core.validation.twisted_pair_independent_validator",
         "symbol": "audit_four_core_twisted_pairs_independently"
       }
+    },
+    {
+      "rule_id": "MODEL-QUANTITY-SEPARATION-001",
+      "name": "Global model and quantity transformation separation",
+      "domain": "transformation_architecture",
+      "status": "active",
+      "provenance": "V30.1_ARCHITECTURE_CONSTRAINT",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "applies_to": "all cable-list transformations"
+      },
+      "constraint": {
+        "model_transform_may_mutate": [
+          "model_fields"
+        ],
+        "model_transform_must_not_mutate": [
+          "quantity_fields"
+        ],
+        "quantity_transform_may_mutate": [
+          "quantity_fields"
+        ],
+        "quantity_transform_must_not_mutate": [
+          "model_fields"
+        ],
+        "independent_audit_required": true,
+        "iterative_loop_required": true,
+        "source_lineage_required": true
+      },
+      "source": {
+        "type": "user_confirmed_architecture_principle",
+        "reference": "User instruction: 型号转换和数量转换必须分离；并要求必须 Loop 执行。"
+      },
+      "tests": [
+        "test_transformation_separation_validator.py::test_separate_audits_and_lineage_pass",
+        "test_transformation_separation_validator.py::test_model_audit_must_not_contain_quantity_fields",
+        "test_transformation_separation_validator.py::test_quantity_audit_must_not_contain_model_fields",
+        "test_transformation_separation_validator.py::test_quantity_must_match_decimal_factor",
+        "test_transformation_separation_validator.py::test_missing_or_duplicate_source_link_blocks"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.transformation_separation_validator",
+        "symbol": "validate_model_quantity_separation"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.transformation_separation_validator",
+        "symbol": "validate_model_quantity_separation"
+      }
     }
   ]
 }

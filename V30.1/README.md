@@ -40,7 +40,7 @@ The archived baseline remains immutable during V30.1 work. New implementation mu
 - P0-B beta2 baseline characterization: implemented; 15 executable tests pass in CI. One image-backed user-adjudicated golden case is recorded; broader golden corpus and candidate-fix tests remain outstanding.
 - Level 2 Agent Loop: bounded provider-neutral orchestration kernel and five unit tests committed; scripted planner tests validate orchestration only. No autonomous LLM planner or production cable tools are connected yet.
 - Rule Coverage Matrix, Independent Validator and Reverse Audit: implemented as separate validation modules; REG-PREFIX-001 reproduces the RYY missing-WDZ failure and checks corrected output.
-- Important integration boundary: these gates are executable in CI regression tests but are not yet wired into every production TSV release path.
+- P0-C.1 Release Gate Integration: `v30core.pipeline` is now the V30.1 gated entrypoint. It runs the deterministic core, Rule Coverage Matrix, Independent Validator and Reverse Audit; blocked runs return `tsv5: null` and the CLI does not write a release TSV. The archived beta2 CLI remains baseline-only.
 - Level 3 research roadmap: documents shared-parameter recurrence, added computation depth and architecture-specific KV-state reuse; these are research targets, not implemented runtime features.
 - P0-B report: `docs/P0-B_REGRESSION_EVAL_REPORT.md`.
 - Legacy beta2 rulebook migration: pending review; archived source remains unchanged.

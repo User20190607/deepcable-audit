@@ -90,8 +90,8 @@ class VoltageMatrixTests(unittest.TestCase):
             "target_model":"WDZ-RYJS-450/750V 2×1.5",
             "voltage":"450/750V","scope":"current-batch",
         }]
-        result = self.check("WDZ-RYJS-450/750V 2×1.5", "HOLD", source, override)
-        self.assertEqual(result["findings"][0]["code"], "VOLTAGE_SOURCE_RULE_CONFLICT")
+        result = self.check("WDZ-RYJS-450/750V 2×1.5", "BLOCK", source, override)
+        self.assertEqual(result["findings"][0]["code"], "VOLTAGE_MISMATCH")
 
     def test_medium_voltage_explicit_rating_is_preserved(self):
         source = [{"row_id":"S1","raw_model":"ZC-YJV-8.7/15kV 3×120"}]

@@ -31,3 +31,7 @@ jobs:
         env:
           PYTHONPATH: V30.1
         run: python -m unittest discover -s V30.1/tests/regression -p "test_*.py" -v
+      - name: Run rule coverage, independent validator and reverse audit regressions
+        env:
+          PYTHONPATH: V30.1
+        run: python -m unittest V30.1/tests/regression/test_rule_coverage_reverse_audit.py -v

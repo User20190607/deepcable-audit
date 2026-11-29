@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 from v30core.pipeline import run_pipeline
+from v30core.compat import beta2_engine_snapshot as core
 
 class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
     def test_ryy_omission_is_rechecked_and_blocks_without_unauthorized_autofix(self):
@@ -60,4 +61,25 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertIn("AUX_SECTION_OVERSIZED", {x.get("code") for x in result["validation"]["auxiliary_section_audit"]["findings"]})
         self.assertEqual(result["validation"]["auxiliary_section_audit"]["checks"][0]["model"],payload["rows"][0]["model"])
 
+    def test_four_core_twisted_pair_pipeline_emits_2core_model_and_doubled_quantity(self):
+        result=run_pipeline({"batch_id":"REG-TWISTED-4CORE-GOOD","rows":[{"row_id":"RYS-4","model":"WDZBN-B1-RYS-4×1.5","quantity":"12085.15","unit":"m"}]})
+        self.assertEqual(result["release_gate"]["status"],"RELEASED")
+        self.assertIn("WDZBN-RYS-B1-300/300V 2×1.5\tm\t24170.3",result["tsv5"])
+        self.assertNotIn("2×2×",result["tsv5"])
+        self.assertEqual(result["validation"]["twisted_pair_independent_findings"],[])
+
+    def test_independent_validator_blocks_nested_2x2_model_at_release_gate(self):
+        original=core.run_pipeline
+        def corrupt_model(payload):
+            result=original(payload)
+            for group in result["aggregated_rows"]:
+                if "RYS" in group["model"]:
+                    group["model"]="WDZBN-RYS-B1-300/300V 2×2×1.5"
+            return result
+        payload={"batch_id":"REG-TWISTED-4CORE-BAD","rows":[{"row_id":"RYS-4","model":"WDZBN-B1-RYS-4×1.5","quantity":"10","unit":"m"}]}
+        with patch("v30core.pipeline.core.run_pipeline",side_effect=corrupt_model):
+            result=run_pipeline(payload)
+        self.assertEqual(result["release_gate"]["status"],"BLOCKED")
+        self.assertIsNone(result["tsv5"])
+        self.assertIn("INDEPENDENT_TWISTED_MODEL_STRUCTURE_INVALID",{x.get("code") for x in result["validation"]["findings"]})
 if __name__=="__main__": unittest.main()

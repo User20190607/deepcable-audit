@@ -26,7 +26,7 @@ VOLTAGE_MATRIX: dict[str, dict[str, Any]] = {
 
 def identify_voltage_family(model: str) -> str | None:
     text = str(model or "").upper().replace("*","×").replace("X","×")
-    text = re.sub(r"^WDZ(?:A|B|C|N)?", "", text)
+    text = re.sub(r"^WDZ(?:BN|CN|AN|B|C|N)?-?", "", text)
     text = re.sub(r"^-", "", text)
     text = re.sub(r"^(?:B1|B2)-", "", text)
     for family in sorted(VOLTAGE_MATRIX, key=len, reverse=True):

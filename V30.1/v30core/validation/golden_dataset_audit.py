@@ -1,0 +1,99 @@
+"""Integrity audit for the evidence-backed V30.1 adjudicated golden corpus."""
+from __future__ import annotations
+import json
+import re
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from typing import Any
+
+
+def default_golden_root() -> Path:
+    return Path(__file__).resolve().parents[2] / "datasets" / "golden"
+
+
+def audit_golden_dataset(root: str | Path | None = None) -> dict[str, Any]:
+    base = Path(root) if root else default_golden_root()
+    findings: list[dict[str, Any]] = []
+    manifest_path = base / "sources" / "manifest.json"
+    cases_dir = base / "cases" / "adjudicated"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {"status":"BLOCK","findings":[{"code":"GOLDEN_MANIFEST_INVALID","detail":str(exc)}]}
+
+    sources = manifest.get("sources", [])
+    source_ids = [str(x.get("source_id", "")) for x in sources]
+    duplicates = sorted({sid for sid in source_ids if sid and source_ids.count(sid) > 1})
+    if duplicates:
+        findings.append({"code":"GOLDEN_SOURCE_ID_DUPLICATE","source_ids":duplicates})
+
+    cases = sorted(cases_dir.glob("*.json")) if cases_dir.exists() else []
+    if not cases:
+        findings.append({"code":"GOLDEN_ADJUDICATED_CASES_MISSING"})
+
+    checked_cases = []
+    for case_path in cases:
+        try:
+            case = json.loads(case_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            findings.append({"code":"GOLDEN_CASE_INVALID","file":case_path.name,"detail":str(exc)})
+            continue
+        case_id = case.get("case_id", case_path.stem)
+        source = case.get("source", {})
+        adjudication = case.get("adjudication", {})
+        labels = case.get("labels", {})
+        source_hash = str(source.get("source_sha256", ""))
+        if adjudication.get("status") != "ADJUDICATED":
+            findings.append({"code":"GOLDEN_CASE_NOT_ADJUDICATED","case_id":case_id})
+        if adjudication.get("authority") not in {"USER_EXPLICIT","USER_CONFIRMED","CONTRACT","DRAWING","STANDARD_EVIDENCE"}:
+            findings.append({"code":"GOLDEN_CASE_AUTHORITY_MISSING","case_id":case_id})
+        if not adjudication.get("decision_message_ids"):
+            findings.append({"code":"GOLDEN_DECISION_TRACE_MISSING","case_id":case_id})
+        if not re.fullmatch(r"[0-9a-fA-F]{64}", source_hash):
+            findings.append({"code":"GOLDEN_SOURCE_HASH_INVALID","case_id":case_id})
+        manifest_matches = [x for x in sources
+                            if x.get("file_name") == source.get("source_file")
+                            and x.get("sha256") == source_hash]
+        if not manifest_matches:
+            findings.append({"code":"GOLDEN_SOURCE_NOT_IN_MANIFEST","case_id":case_id})
+        elif not any(x.get("adjudication_status") == "ADJUDICATED"
+                     and x.get("adjudicated_case_id") == case_id for x in manifest_matches):
+            findings.append({"code":"GOLDEN_MANIFEST_ADJUDICATION_DRIFT","case_id":case_id})
+
+        source_rows = case.get("input", {}).get("source_rows", [])
+        if not source_rows:
+            findings.append({"code":"GOLDEN_SOURCE_ROWS_MISSING","case_id":case_id})
+        row_ids = [str(x.get("row")) for x in source_rows]
+        if len(row_ids) != len(set(row_ids)):
+            findings.append({"code":"GOLDEN_SOURCE_ROW_DUPLICATE","case_id":case_id})
+
+        output_rows = labels.get("expected_standardized_rows")
+        if not isinstance(output_rows, list) or not output_rows:
+            findings.append({"code":"GOLDEN_EXPECTED_OUTPUT_MISSING","case_id":case_id})
+            output_rows = []
+        keys = [(str(x.get("model")), str(x.get("unit"))) for x in output_rows]
+        if len(keys) != len(set(keys)):
+            findings.append({"code":"GOLDEN_OUTPUT_NOT_CANONICAL","case_id":case_id})
+        totals: dict[str, Decimal] = {}
+        try:
+            for row in output_rows:
+                unit = str(row["unit"])
+                quantity = Decimal(str(row["quantity"]))
+                if not quantity.is_finite() or quantity < 0:
+                    raise InvalidOperation
+                totals[unit] = totals.get(unit, Decimal("0")) + quantity
+            expected_totals = labels.get("expected_quantity_by_unit", {})
+            normalized = {unit: str(value) for unit, value in totals.items()}
+            expected_normalized = {str(k): str(Decimal(str(v))) for k, v in expected_totals.items()}
+            if normalized != expected_normalized:
+                findings.append({"code":"GOLDEN_QUANTITY_TOTAL_MISMATCH","case_id":case_id,
+                                 "actual":normalized,"expected":expected_normalized})
+        except (KeyError, InvalidOperation, ValueError) as exc:
+            findings.append({"code":"GOLDEN_QUANTITY_INVALID","case_id":case_id,"detail":str(exc)})
+
+        checked_cases.append({"case_id":case_id,"source_row_count":len(source_rows),
+                              "output_row_count":len(output_rows),"quantity_by_unit":
+                              {k:str(v) for k,v in totals.items()}})
+    return {"status":"PASS" if not findings else "BLOCK","findings":findings,
+            "source_count":len(sources),"case_count":len(checked_cases),
+            "checked_cases":checked_cases}

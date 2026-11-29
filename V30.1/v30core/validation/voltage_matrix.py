@@ -46,6 +46,10 @@ def validate_voltage_matrix(rows: list[dict], *, source_rows: list[dict] | None 
         if family is None:
             continue
         rule = VOLTAGE_MATRIX[family]
+        if family == "RYJSP" and model.strip() != "WDZN-RYJSP-300/300V 1×2×1":
+            findings.append({"code":"VOLTAGE_EVIDENCE_MISSING","severity":"HOLD","model":model,"family":family,"message":"The 300/300V rule is limited to the exact user-confirmed RS485 project mapping."})
+            checks.append({"model":model,"family":family,"actual":None,"rule_status":"PROJECT_SCOPED","status":"HOLD"})
+            continue
         match = re.search(r"(0\.6/1|1\.8/3|3\.6/6|6/10|8\.7/15|12/20|18/30|300/300|300/500|450/750|600/1000)\s*k?v", model, re.I)
         actual = (match.group(1).upper().replace("KV","") + ("kV" if "/" in match.group(1) and match.group(1) not in {"300/300","300/500","450/750"} else "V")) if match else None
         # Normalize comparable display values.

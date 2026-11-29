@@ -12,7 +12,7 @@ class RuntimeAlignmentTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS", result)
         self.assertEqual(result["runtime_rule_count"], 42)
         self.assertEqual(result["registered_rule_count"], 42)
-        self.assertEqual(result["test_reference_count"], 60)
+        self.assertEqual(result["test_reference_count"], 61)
         self.assertEqual(result["missing_test_references"], [])
         self.assertEqual(result["missing_runtime_rules"], [])
         self.assertEqual(result["orphaned_active_rules"], [])

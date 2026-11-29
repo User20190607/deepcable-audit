@@ -1,42 +1,49 @@
 # V30.1 Mandatory Voltage Completeness Matrix
 
-Version: V30.1-VOLTAGE-1.0
+Version: V30.1-VOLTAGE-1.1
 
-## Purpose
+## Source and precedence
 
-Every recognized product family must have an explicit rated-voltage rule. Missing voltage, a voltage inconsistent with an approved rule, or missing rule evidence is a release-gate finding. The system must not infer a voltage from a neighboring family.
+This matrix is a machine-readable transcription of the voltage-default rules already present in the cable-standardization prompt (V29.1 M4 and inherited voltage family tables). It is not a new policy invented by the validator.
 
-## Matrix
+Precedence:
+1. Explicit voltage in the source: preserve and validate; do not silently replace it.
+2. Explicit project/row mapping or user adjudication: apply only within its exact scope.
+3. Missing voltage: apply the matching prompt family default below.
+4. No matching family, ambiguous family/section, or conflicting evidence: HOLD; never borrow a neighboring family's voltage.
 
-| Product family | Rule status | Approved voltage | Scope / evidence | Gate |
-|---|---|---|---|---|
-| BYJ | ACTIVE | 450/750V | Existing V30.1 BYJ rule; product-standard scope must be verified before production freeze | Missing/mismatch BLOCK |
-| RYJSP | ACTIVE | 300/300V | Exact user-confirmed RS485 project mapping only | Exact project mapping only |
-| RYJS | UNRESOLVED | — | Product-standard evidence not yet registered | HOLD |
-| RYS | UNRESOLVED | — | Product-standard evidence not yet registered | HOLD |
-| RY | UNRESOLVED | — | Product-standard evidence not yet registered | HOLD |
-| RYY | UNRESOLVED | — | Product-standard evidence not yet registered | HOLD |
-| RYSP | UNRESOLVED | — | Product-standard evidence not yet registered | HOLD |
-| RYYP | UNRESOLVED | — | Product-standard evidence not yet registered | HOLD |
-| RYYSP | UNRESOLVED | — | Product-standard evidence not yet registered | HOLD |
-| RYJY | UNRESOLVED | — | Product-standard evidence not yet registered | HOLD |
+## Prompt-derived matrix
 
-## Mandatory finding codes
+| Product family | Missing-voltage default | Condition / note |
+|---|---|---|
+| BV, BVR, RV, BYJ, BYR, BYJR, RYJ | ≤1.0mm²: 300/500V; ≥1.5mm²: 450/750V | 1.0–1.5 gap is not defined; hold. Apply only to exact family and recognized section. |
+| BVV, BLVV | 300/500V | Keep separate from BV/BVR. |
+| RVV, RYJY, RYY, JHS | 300/500V | Do not merge RYY and RYJY as product identities; voltage default happens to match. |
+| RVS, RYJS, RYS, RVVP, RVSP, RYSP, RYJSP, RVVSP, RYYSP, RYYP | 300/300V | Preserve each product identity and its structure. |
+| KVV, KVVR, KVVP, KYJY, KYJYP, KYY | 450/750V | Control-cable family. |
+| YJV, YJY, VV, YJLV and covered armor variants | 0.6/1kV | Low-voltage power cable only; medium-voltage products retain explicit voltage and missing system rating is HOLD. |
+| Mineral cable families | No blanket default in V28.5 evidence table; V29.1 prompt family summary says low-voltage mineral 0.6/1kV | Confirm exact series and scope; do not blanket-apply to every mineral product. |
+| PV1-F | Project/series DC rating | No blind DC1500V insertion without exact series/project evidence. |
+| CAT6, CAT5E, coax, optical fiber | No power-cable voltage insertion | Data/weak-current cable. |
 
-- VOLTAGE_MISSING: recognized family has no rated voltage in output.
-- VOLTAGE_MISMATCH: voltage token differs from approved family rule.
-- VOLTAGE_EVIDENCE_MISSING: family has no approved voltage rule/evidence.
+## Mandatory findings
+
+- VOLTAGE_MISSING: a known family has an applicable default but output voltage is absent.
+- VOLTAGE_MISMATCH: explicit output voltage conflicts with the applicable prompt default or project rule.
+- VOLTAGE_SECTION_UNRESOLVED: threshold family lacks a parseable conductor section.
+- VOLTAGE_THRESHOLD_GAP: section falls in an interval not defined by the prompt.
+- VOLTAGE_EVIDENCE_MISSING: family requires exact project/series evidence or no applicable default is defined.
 
 ## Execution requirements
 
-1. Run after deterministic normalization and before aggregation release.
-2. Run again as an independent validator over serialized output.
-3. Include findings in the Iterative Agent Loop; unresolved findings prevent release.
-4. Preserve family, model, actual voltage, allowed values, rule status and evidence in audit output.
-5. Do not copy a voltage from a related family or assume all flexible cables share one voltage.
-6. Add a matrix entry only with provenance: USER_CONFIRMED, STANDARD_VERIFIED or PROJECT_MAPPING with explicit scope.
-7. A project mapping must not silently become a global family rule.
+1. Run after normalization and again independently over serialized output.
+2. Feed all findings into Iterative Agent Loop and Release Gate.
+3. Record family, section, actual voltage, expected voltage, rule source, and scope.
+4. Explicit source voltage and project exceptions take precedence, with conflicts surfaced rather than silently overwritten.
+5. A product-family voltage rule must never be inferred from a similar spelling or adjacent family.
+6. Add Golden Dataset positive and negative cases for every family and threshold boundary.
+7. CI success validates code behavior only; it does not prove all manufacturer product variants are covered.
 
-## Current limitation
+## Known limitation
 
-This is a fail-closed initial matrix, not a complete voltage standard database. Families marked UNRESOLVED deliberately HOLD until the applicable current product standard or project technical document is registered. BYJ's 450/750V entry also requires final product-standard scope verification before production freeze.
+The prompt provides family defaults, not a complete catalogue of every manufacturer's product series. The matrix must preserve those conditions and exceptions rather than turning "common" values into unconditional standards claims.

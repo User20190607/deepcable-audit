@@ -34,3 +34,14 @@ The five-family prefix mapping is based on the user's explicit instruction in th
 ```bash
 PYTHONPATH=V30.1 python -m unittest V30.1/tests/regression/test_rule_coverage_reverse_audit.py -v
 ```
+
+## PEN / N / PE unequal-core cable coverage (2026-11-29)
+
+- Added active Registry IDs `CABLE-AUX-SECTION-TABLE-001` and `CABLE-PEN-IDENTITY-001`.
+- Runtime alignment includes the new `PEN_RULES` IDs; current total is 39 active runtime rules with 51 executable test references.
+- The deterministic validator uses Decimal and checks the user-confirmed 3+1 / 3+2 / 4+1 section table. Each auxiliary conductor is compared independently.
+- The independent validator has its own parser and duplicated reference table; it does not call the deterministic validator.
+- Six golden regression vectors cover PASS, undersized BLOCK, oversized WARN, unmapped main section HOLD, unknown N/PE roles HOLD and true PEN HOLD.
+- Pipeline runs both validators. BLOCK/HOLD prevent TSV-5 release; WARN remains visible in the audit output and does not rewrite the model.
+- True PEN is not certified by the N/PE auxiliary table. It remains HOLD until a separate evidence-backed PEN criteria module is verified.
+- The rule table is user-confirmed engineering guidance and is not represented as verbatim national-standard text.

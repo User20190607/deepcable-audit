@@ -1,5 +1,6 @@
 import unittest
 from decimal import Decimal
+from v30core.compat.beta2_engine_snapshot import parse_model, validate_ast
 from v30core.validation.voltage_matrix import (
     validate_voltage_matrix, identify_voltage_family, _section
 )
@@ -103,6 +104,35 @@ class VoltageMatrixTests(unittest.TestCase):
 
     def test_auxiliary_section_does_not_replace_main_section(self):
         self.assertEqual(_section("ZC-YJV-0.6/1kV 4×1.0+1×0.75"), Decimal("1.0"))
+
+
+    def test_deterministic_core_uses_same_locked_voltage_defaults(self):
+        cases = [
+            ("WDZ-BVR 1×1.0", "450/750V"),
+            ("WDZ-BYJR 1×1.0", "450/750V"),
+            ("WDZ-RV 1×1.0", "300/500V"),
+            ("WDZ-RV 1×1.5", "450/750V"),
+            ("WDZ-JHS 2×1.5", "300/500V"),
+            ("WDZ-RYJYP 2×1.0", "300/300V"),
+            ("ZC-YJV 4×25+1×16", "0.6/1kV"),
+            ("WDZ-YJY 1×1.5", "0.6/1kV"),
+            ("PV1-F DC1500V 1×4", "DC1500V"),
+        ]
+        for model, expected in cases:
+            with self.subTest(model=model):
+                ast = parse_model(model)
+                self.assertEqual(ast.voltage, expected)
+                self.assertEqual(ast.unknown_tokens, [])
+
+    def test_small_section_power_cable_is_not_assigned_lv_voltage(self):
+        ast = parse_model("WDZ-YJY 1×1.0")
+        self.assertIsNone(ast.voltage)
+        self.assertTrue(any(x["code"] == "VOLTAGE_UNRESOLVED" for x in validate_ast(ast)))
+
+    def test_cat6_is_not_treated_as_power_cable(self):
+        ast = parse_model("CAT6")
+        self.assertEqual(ast.category, "weak-current")
+        self.assertEqual(validate_ast(ast), [])
 
     def test_weak_current_does_not_receive_power_voltage(self):
         result = self.check("CAT6")

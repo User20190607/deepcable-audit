@@ -7,7 +7,7 @@ from v30core.compat import beta2_engine_snapshot as core
 from v30core.validation.rule_coverage import evaluate_rule_coverage
 from v30core.validation.independent_validator import validate_prefixes_independently, validate_required_structure
 from v30core.validation.reverse_audit import reverse_audit
-from v30core.iterative_agent_loop import run_iterative_loop, LoopConfig
+from v30core.iterative_agent_loop import run_iterative_loop, LoopConfig, Executor
 
 def _audit_inputs(result: dict[str, Any]):
     source = [{"row_id":r["row_id"],"model":r["raw_model"],"quantity":r["quantity"]} for r in result["source_rows"]]
@@ -38,7 +38,7 @@ def _regression_smoke(_result):
             {"case_id":"REG-PREFIX-001-GOOD","status":"PASS" if good_passed else "FAIL"}]
 
 def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
-    result = core.run_pipeline(payload)
+    result = Executor().execute(lambda: core.run_pipeline(payload))
     loop = run_iterative_loop(result, [("mandatory_release_validators", _validation_findings)], _regression_smoke,
                               LoopConfig(max_iterations=4,max_no_improvement_rounds=2))
     status = loop.status

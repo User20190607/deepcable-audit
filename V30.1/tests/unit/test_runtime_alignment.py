@@ -12,6 +12,8 @@ class RuntimeAlignmentTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS", result)
         self.assertEqual(result["runtime_rule_count"], 37)
         self.assertEqual(result["registered_rule_count"], 37)
+        self.assertEqual(result["test_reference_count"], 42)
+        self.assertEqual(result["missing_test_references"], [])
         self.assertEqual(result["missing_runtime_rules"], [])
         self.assertEqual(result["orphaned_active_rules"], [])
         self.assertEqual(result["inactive_runtime_rules"], [])
@@ -44,6 +46,14 @@ class RuntimeAlignmentTests(unittest.TestCase):
         result = self._audit_mutated(add_orphan)
         self.assertEqual(result["status"], "BLOCK")
         self.assertIn("ACTIVE_REGISTRY_RULE_NOT_EXECUTED",
+                      {x["code"] for x in result["errors"]})
+
+    def test_unresolved_test_reference_blocks(self):
+        def break_test_ref(doc):
+            doc["rules"][0]["tests"] = ["test_voltage_matrix.py::test_does_not_exist"]
+        result = self._audit_mutated(break_test_ref)
+        self.assertEqual(result["status"], "BLOCK")
+        self.assertIn("RULE_TEST_REFERENCE_UNRESOLVED",
                       {x["code"] for x in result["errors"]})
 
     def test_missing_test_mapping_blocks(self):

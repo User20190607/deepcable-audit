@@ -63,7 +63,7 @@ def validate_voltage_matrix(rows: list[dict], *, source_rows: list[dict] | None 
             allowed = rule["allowed"]
             # Compare voltage number token without unit ambiguity.
             token = match.group(1).upper()
-            if token not in {x.upper().replace("KV","") for x in allowed}:
+            if token not in {x.upper().replace("KV","").replace("V","") for x in allowed}:
                 finding = {"code":"VOLTAGE_MISMATCH","severity":"BLOCK","model":model,"family":family,"actual":actual,"allowed":allowed}
             else:
                 finding = None

@@ -30,7 +30,7 @@ def _norm(value):
 
 def _product(model):
     value = str(model or "").strip().upper()
-    prefixes = ("WDZBN","WDZCN","WDZAN","WDZN","WDZB","WDZC","WDZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR","WD")
+    prefixes = ("WDZBN","WDZCN","WDZAN","WDZN","WDZB","WDZC","WDZ","WDUZA","WDUZB","WDUZC","WDUZN","WDUZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR","WD")
     changed = True
     while changed:
         changed = False
@@ -79,6 +79,7 @@ def validate_voltage_completeness_independently(
         source_volts = [_norm(m.group(0)) for raw in raw_models
                         if (m := VOLTAGE_RE.search(raw))]
         override = next((x for x in overrides if x.get("authorization_ref")
+                         and x.get("scope") in {"global", row.get("scope", "current-batch")}
                          and x.get("target_model") == model
                          and x.get("source_model") in raw_models), None)
         expected = None

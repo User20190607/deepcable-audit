@@ -124,6 +124,11 @@ class VoltageMatrixTests(unittest.TestCase):
                 self.assertEqual(ast.voltage, expected)
                 self.assertEqual(ast.unknown_tokens, [])
 
+    def test_wdu_prefix_is_preserved_and_voltage_family_is_recognized(self):
+        ast = parse_model("WDUZA-YJY-0.6/1kV 3×4")
+        self.assertEqual(ast.prefix, "WDUZA")
+        self.assertEqual(ast.voltage, "0.6/1kV")
+        self.assertEqual(identify_voltage_family("WDUZA-YJY-0.6/1kV 3×4"), "POWER")
     def test_small_section_power_cable_is_not_assigned_lv_voltage(self):
         ast = parse_model("WDZ-YJY 1×1.0")
         self.assertIsNone(ast.voltage)

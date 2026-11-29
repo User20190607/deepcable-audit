@@ -1222,6 +1222,120 @@
         "module": "v30core.validation.independent_validator",
         "symbol": "validate_prefixes_independently"
       }
+    },
+    {
+      "rule_id": "CABLE-AUX-SECTION-TABLE-001",
+      "name": "User-confirmed unequal-core auxiliary conductor section table",
+      "domain": "cable_auxiliary_section",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "voltage_scope": "0.6/1kV",
+        "structures": [
+          "3+1",
+          "3+2",
+          "4+1"
+        ],
+        "main_section_mm2": [
+          "2.5",
+          "4",
+          "6",
+          "10",
+          "16",
+          "25",
+          "35",
+          "50",
+          "70",
+          "95",
+          "120",
+          "150",
+          "185",
+          "240",
+          "300",
+          "400"
+        ]
+      },
+      "constraint": {
+        "table": "user-confirmed 3+1 / 3+2 / 4+1 auxiliary section table",
+        "undersized": "BLOCK",
+        "equal": "PASS",
+        "oversized": "WARN",
+        "unmapped_main_section": "HOLD",
+        "no_auto_rewrite": true
+      },
+      "source": {
+        "type": "user_confirmation",
+        "reference": "User-provided complete 0.6/1kV 3+1 / 3+2 / 4+1 auxiliary conductor section comparison table, 2026-11-29; not represented as verbatim national-standard text."
+      },
+      "tests": [
+        "test_auxiliary_section_validator.py::test_full_user_confirmed_reference_table",
+        "test_auxiliary_section_validator.py::test_undersized_blocks_and_is_not_autocorrected",
+        "test_auxiliary_section_validator.py::test_oversized_warns_without_failing_or_rewriting",
+        "test_auxiliary_section_validator.py::test_main_section_not_in_table_holds_without_interpolation",
+        "test_auxiliary_section_golden_regression.py::test_every_golden_vector_matches_both_validators"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.auxiliary_section_validator",
+        "symbol": "PEN_RULES",
+        "key": "CABLE-AUX-SECTION-TABLE-001"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.auxiliary_section_independent_validator",
+        "symbol": "audit_auxiliary_sections_independently"
+      }
+    },
+    {
+      "rule_id": "CABLE-PEN-IDENTITY-001",
+      "name": "Distinguish PEN from separate N and PE conductors",
+      "domain": "pen_n_pe_identity",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "structures": [
+          "3+1",
+          "3+2",
+          "4+1"
+        ],
+        "roles": [
+          "N",
+          "PE",
+          "PEN"
+        ]
+      },
+      "constraint": {
+        "n_plus_pe_are_separate_conductors": true,
+        "three_plus_two_requires_explicit_roles": [
+          "N",
+          "PE"
+        ],
+        "true_pen_must_not_use_n_pe_table": true,
+        "missing_pen_criteria": "HOLD"
+      },
+      "source": {
+        "type": "user_confirmation",
+        "reference": "User confirmation that the two additional conductors are separately N neutral and PE protective earth; terminology distinction between N+PE and PEN, 2026-11-29."
+      },
+      "tests": [
+        "test_auxiliary_section_validator.py::test_three_plus_two_requires_explicit_n_and_pe_roles",
+        "test_auxiliary_section_validator.py::test_actual_pen_does_not_borrow_n_pe_table",
+        "test_auxiliary_section_independent_validator.py::test_independent_audit_holds_unknown_3_plus_2_roles",
+        "test_auxiliary_section_independent_validator.py::test_independent_audit_does_not_apply_n_pe_table_to_pen"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.auxiliary_section_validator",
+        "symbol": "PEN_RULES",
+        "key": "CABLE-PEN-IDENTITY-001"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.auxiliary_section_independent_validator",
+        "symbol": "audit_auxiliary_sections_independently"
+      }
     }
   ]
 }

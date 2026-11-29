@@ -52,7 +52,12 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     result["release_gate"] = {**result["release_gate"],"status":status,
         "errors":[x.get("code","UNKNOWN") for x in loop.state.unresolved_issues],
         "engine_version":"30.1","loop_version":"1.0"}
+    source, output = _audit_inputs(result)
+    coverage = evaluate_rule_coverage(source, result["aggregated_rows"])
+    independent = validate_prefixes_independently(source, result["aggregated_rows"])
+    reverse = reverse_audit(source, output)
     result["validation"] = {"status":"PASS" if status == "RELEASED" else status,
+        "rule_coverage":coverage,"independent_findings":independent,"reverse_audit":reverse,
         "findings":loop.state.unresolved_issues,"regression_results":loop.state.regression_results}
     return result
 

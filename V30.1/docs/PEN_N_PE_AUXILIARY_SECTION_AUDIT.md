@@ -33,3 +33,7 @@ The iterative release pipeline runs both validators. BLOCK and HOLD findings sup
 ## Technical boundary
 
 The user-provided table is the current V30.1 engineering rule. It is not represented as a verbatim IEC/GB clause. True PEN compliance requires a separate evidence-backed rule set based on the applicable current standards, earthing system, design documents and project requirements. Until that rule set is verified and registered, PEN remains HOLD.
+
+## Related model/quantity conversion rules
+
+Four-core twisted-pair conversion is deliberately handled by two separate rules, not by the PEN/N/PE auxiliary section validator. See `docs/TWISTED_PAIR_RULE_SEPARATION.md` and the mandatory prompt section G. The model rule emits `2×S`; the quantity rule multiplies the source engineering quantity by 2. Neither rule is allowed to encode the quantity multiplier as `2×2×S`.

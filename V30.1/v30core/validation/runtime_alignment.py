@@ -1,0 +1,64 @@
+"""Runtime-to-registry alignment gate.
+
+Checks that every rule declared by the current production prefix/voltage
+validators has a canonical registry record, and that no active registry record
+is orphaned from those validators. This is structural drift detection, not a
+semantic proof that the rule itself is technically correct.
+"""
+from __future__ import annotations
+from pathlib import Path
+from typing import Any
+
+from v30core.rules.registry import RuleRegistry, RulebookError
+from v30core.validation.rule_coverage import PREFIX_RULES
+from v30core.validation.voltage_matrix import PRODUCT_RULES
+
+
+def default_registry_path() -> Path:
+    return Path(__file__).resolve().parents[1] / "rules" / "registry.json"
+
+
+def audit_runtime_alignment(registry_path: str | Path | None = None) -> dict[str, Any]:
+    path = Path(registry_path) if registry_path else default_registry_path()
+    try:
+        registry = RuleRegistry.from_file(path)
+    except (OSError, ValueError, RulebookError) as exc:
+        return {"status": "BLOCK", "code": "RULE_REGISTRY_INVALID",
+                "errors": [str(exc)], "registry_path": str(path)}
+
+    runtime_ids = {
+        item["rule_id"] for item in PRODUCT_RULES.values()
+    } | {
+        item["rule_id"] for item in PREFIX_RULES.values()
+    }
+    registered_ids = set(registry.rules)
+    active_ids = {rid for rid, rule in registry.rules.items()
+                  if rule.get("status") == "active"}
+    missing = sorted(runtime_ids - registered_ids)
+    orphaned = sorted(active_ids - runtime_ids)
+    inactive = sorted(runtime_ids - active_ids)
+    conflicts = registry.audit()["conflicts"]
+    errors = []
+    if missing:
+        errors.append({"code": "RUNTIME_RULE_NOT_REGISTERED", "rule_ids": missing})
+    if orphaned:
+        errors.append({"code": "ACTIVE_REGISTRY_RULE_NOT_EXECUTED", "rule_ids": orphaned})
+    if inactive:
+        errors.append({"code": "RUNTIME_RULE_NOT_ACTIVE", "rule_ids": inactive})
+    if conflicts:
+        errors.append({"code": "RULE_REGISTRY_CONFLICT", "conflicts": conflicts})
+    # Every active runtime rule must identify at least one executable test case.
+    missing_tests = sorted(rid for rid in runtime_ids & active_ids
+                           if not registry.rules[rid].get("tests"))
+    if missing_tests:
+        errors.append({"code": "RULE_TEST_MAPPING_MISSING", "rule_ids": missing_tests})
+    return {
+        "status": "PASS" if not errors else "BLOCK",
+        "registry": registry.audit(),
+        "runtime_rule_count": len(runtime_ids),
+        "registered_rule_count": len(registered_ids),
+        "missing_runtime_rules": missing,
+        "orphaned_active_rules": orphaned,
+        "inactive_runtime_rules": inactive,
+        "errors": errors,
+    }

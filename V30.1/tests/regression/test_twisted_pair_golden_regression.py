@@ -1,5 +1,6 @@
 import json
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 from v30core.compat import beta2_engine_snapshot as core
@@ -21,7 +22,7 @@ class TwistedPairGoldenRegressionTests(unittest.TestCase):
                 })
                 groups = core.aggregate_rows([row])
                 self.assertEqual(row["model"], case["expected_model"])
-                self.assertEqual(row["quantity"], case["expected_quantity"])
+                self.assertEqual(Decimal(row["quantity"]), Decimal(case["expected_quantity"]))
                 self.assertEqual(row["model_rule_audit"]["applied"], case["expected_model_rule"])
                 self.assertEqual(row["quantity_rule_audit"]["factor"], case["expected_quantity_factor"])
                 self.assertEqual(audit_four_core_twisted_pairs_independently([row], groups), [])

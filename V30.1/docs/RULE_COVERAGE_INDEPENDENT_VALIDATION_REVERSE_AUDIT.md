@@ -45,3 +45,7 @@ PYTHONPATH=V30.1 python -m unittest V30.1/tests/regression/test_rule_coverage_re
 - Pipeline runs both validators. BLOCK/HOLD prevent TSV-5 release; WARN remains visible in the audit output and does not rewrite the model.
 - True PEN is not certified by the N/PE auxiliary table. It remains HOLD until a separate evidence-backed PEN criteria module is verified.
 - The rule table is user-confirmed engineering guidance and is not represented as verbatim national-standard text.
+
+## Four-core twisted-pair rules (2026-11-29)
+
+Two separate active rules are registered: `CABLE-TWISTED-4CORE-MODEL-001` (4×S → 2×S model expression for RVS/RYJS/RYS) and `CABLE-TWISTED-4CORE-QUANTITY-002` (Decimal quantity ×2 for the same source row, after existing unit/pack conversion). They have separate deterministic runtime modules, an independent validator, four Golden Regression vectors and release-gate integration. Runtime alignment is expected to cover 41 rules and 55 test references. The independent validator rejects `2×2×S`, wrong quantity factors and broken source-row links.

@@ -7,6 +7,7 @@ from v30core.compat import beta2_engine_snapshot as core
 from v30core.validation.rule_coverage import evaluate_rule_coverage
 from v30core.validation.independent_validator import validate_prefixes_independently, validate_required_structure
 from v30core.validation.reverse_audit import reverse_audit
+from v30core.validation.voltage_matrix import validate_voltage_matrix
 from v30core.iterative_agent_loop import run_iterative_loop, LoopConfig, Executor
 
 def _audit_inputs(result: dict[str, Any]):
@@ -23,6 +24,7 @@ def _validation_findings(result):
     coverage = evaluate_rule_coverage(source, result["aggregated_rows"])
     if coverage["status"] != "PASS": findings.append({"code":"RULE_COVERAGE_BLOCK","severity":"BLOCK","details":coverage})
     findings.extend(validate_prefixes_independently(source, result["aggregated_rows"]))
+    findings.extend(validate_voltage_matrix(result["aggregated_rows"])["findings"])
     for group in result["aggregated_rows"]: findings.extend(validate_required_structure(group["model"]))
     reverse = reverse_audit(source, output)
     if reverse["status"] != "PASS": findings.extend(reverse["findings"])
@@ -56,7 +58,9 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     coverage = evaluate_rule_coverage(source, result["aggregated_rows"])
     independent = validate_prefixes_independently(source, result["aggregated_rows"])
     reverse = reverse_audit(source, output)
+    voltage = validate_voltage_matrix(result["aggregated_rows"])
     result["validation"] = {"status":"PASS" if status == "RELEASED" else status,
+        "voltage_matrix":voltage,
         "rule_coverage":coverage,"independent_findings":independent,"reverse_audit":reverse,
         "findings":loop.state.unresolved_issues,"regression_results":loop.state.regression_results}
     return result

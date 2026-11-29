@@ -48,3 +48,7 @@ Only `ADJUDICATED` cases enter scored golden evaluation. Baseline characterizati
 - `sources/manifest.json`: source hashes and coverage.
 - `tools/`: deterministic extraction utilities.
 - `reports/`: quality and coverage reports.
+
+## PEN / N / PE auxiliary section regression
+
+`regression/auxiliary_section_pen_npe.json` is a six-vector Golden Regression Dataset based on the user's confirmed 0.6/1kV 3+1 / 3+2 / 4+1 table. It covers PASS, undersized BLOCK, oversized WARN, unlisted main section HOLD, missing N/PE role evidence HOLD, and true PEN HOLD. Every vector is executed against both the deterministic Decimal validator and the independent validator. The dataset's source is the user's provided engineering table; it is not claimed as verbatim national-standard text.

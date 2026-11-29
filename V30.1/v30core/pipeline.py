@@ -10,6 +10,7 @@ from v30core.validation.reverse_audit import reverse_audit
 from v30core.validation.voltage_matrix import validate_voltage_matrix
 from v30core.validation.voltage_independent_validator import validate_voltage_completeness_independently
 from v30core.validation.runtime_alignment import audit_runtime_alignment
+from v30core.validation.golden_dataset_audit import audit_golden_dataset
 from v30core.iterative_agent_loop import run_iterative_loop, LoopConfig, Executor
 
 def _audit_inputs(result: dict[str, Any]):
@@ -21,6 +22,9 @@ def _validation_findings(result):
     source, output = _audit_inputs(result)
     findings = []
     registry_alignment = audit_runtime_alignment()
+    golden_audit = audit_golden_dataset()
+    if golden_audit["status"] != "PASS":
+        findings.append({"code":"GOLDEN_DATASET_AUDIT_BLOCK","severity":"BLOCK","details":golden_audit})
     if registry_alignment["status"] != "PASS":
         findings.append({"code":"RULE_REGISTRY_ALIGNMENT_BLOCK","severity":"BLOCK","details":registry_alignment})
     core_gate = result["release_gate"]
@@ -68,8 +72,9 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     voltage = validate_voltage_matrix(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))
     voltage_independent = validate_voltage_completeness_independently(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))
     registry_alignment = audit_runtime_alignment()
+    golden_audit = audit_golden_dataset()
     result["validation"] = {"status":"PASS" if status == "RELEASED" else status,
-        "voltage_matrix":voltage,"voltage_independent_findings":voltage_independent,"rule_registry_alignment":registry_alignment,
+        "voltage_matrix":voltage,"voltage_independent_findings":voltage_independent,"rule_registry_alignment":registry_alignment,"golden_dataset_audit":golden_audit,
         "rule_coverage":coverage,"independent_findings":independent,"reverse_audit":reverse,
         "findings":loop.state.unresolved_issues,"regression_results":loop.state.regression_results}
     return result

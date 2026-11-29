@@ -20,17 +20,17 @@ from typing import Any, Optional
 VERSION = "30.0.0-alpha1"
 PREFIXES = {"WDZBN","WDZCN","WDZAN","WDZB","WDZN","WDZC","WDZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR"}
 PRODUCTS = {
-    "RYJSP","RYJYP","RYJY","RYJS","RYJP","RYSP","RVVSP","RVVPS","RVVP","RVV","RVSP","RVS","RV",
-    "RYYSP","RYYP","RYY","RYS","RYJ","RY","YJLV","YJLY","YJV","YJY","BYJR","BYJS","BYJ","BYR","BVR","BVV","BV",
+    "RYJSP","RYJYP","RYJY","RYJS","RYJP","RYSP","RVVSP","RVVPS","RVVP","RVV","RVSP","RVS","N-RVS","RV",
+    "RYYSP","RYYP","RYY","RYS","RYJ","RY","YJLV","YJLY","YJV","YJY","YY","PV1-F","DJYPV","DJYYP","DJYVP","DJYPVP","DJYJPV","BYJR","BYJS","BYJ","BYR","BVR","BVV","BV",
     "KVVRP","KVVR","KVVP","KVV","KYYP","KYJY","KYY","JHS","BTTRZ","BBTRZ","BTTZ","YTTWY"
 }
 PRODUCTS_BY_LENGTH = sorted(PRODUCTS, key=len, reverse=True)
 WIRE_PRODUCTS = {"BV","BVR","BYJ","BYR","BYJR","BYJS"}
 PVC_PRODUCTS = {"YJV","YJLV","BV","BVR","BVV","RV","RVV","RVS","RVVP","RVSP","RVVSP","RVVPS","KVV","KVVP","KVVR","KVVRP"}
-POWER_PRODUCTS = {"YJV","YJY","YJLV","YJLY","JHS"}
-CONTROL_PRODUCTS = {"KVV","KVVP","KVVR","KVVRP","KYY","KYYP","KYJY"}
-WIRE_300_500 = {"BVV","RVV","RYJY","RYY"}
-PAIR_300_300 = {"RVS","RYJS","RYS","RVVP","RVSP","RYSP","RYJSP","RVVSP","RYYSP","RYYP"}
+POWER_PRODUCTS = {"YJV","YJY","YJLV","YJLY","VV","YY"}
+CONTROL_PRODUCTS = {"KVV","KVVP","KVVR","KVVRP","KYY","KYYP","KYJY","KYJYP"}
+WIRE_300_500 = {"BVV","BLVV","RVV","RYJY","RYY","JHS"}
+PAIR_300_300 = {"RVS","N-RVS","RYJS","RYS","RVVP","RVSP","RYSP","RYJSP","RYJYP","RVVSP","RYYSP","RYYP"}
 AUX_SECTION_REFERENCE = {"4":"2.5","6":"4","10":"6","16":"10","25":"16","35":"16","50":"25","70":"35","95":"50","120":"70","150":"70","185":"95","240":"120","300":"150"}
 COLOR_ORDER = ["黄","绿","红","蓝","双","黑","白","棕"]
 COLOR_ALIASES = {"地线":"双","黄绿":"双","黄绿双色":"双","双色":"双"}
@@ -107,21 +107,47 @@ def parse_components(expr: Optional[str], product: Optional[str]) -> list[Compon
     return out
 
 def default_voltage(product: Optional[str], comps: list[Component]) -> Optional[str]:
-    if product in POWER_PRODUCTS:
-        return "0.6/1kV"
-    if product in CONTROL_PRODUCTS:
+    # Exact locked profiles from references/voltage.md and the migrated V30 rulebook.
+    if product in {"BVR", "BYJR"}:
         return "450/750V"
-    if product in WIRE_PRODUCTS:
+    if product == "RV":
         if not comps:
             return None
         try:
-            return "300/500V" if Decimal(comps[0].section) <= Decimal("1") else "450/750V"
+            return "300/500V" if Decimal(comps[0].section) < Decimal("1.5") else "450/750V"
         except InvalidOperation:
             return None
+    if product in {"BV", "BYJ", "BYR", "BYJS", "RYJ"}:
+        if not comps:
+            return None
+        try:
+            section = Decimal(comps[0].section)
+            if section <= Decimal("1"):
+                return "300/500V"
+            if section >= Decimal("1.5"):
+                return "450/750V"
+            return None
+        except InvalidOperation:
+            return None
+    if product in POWER_PRODUCTS:
+        if not comps:
+            return None
+        try:
+            return "0.6/1kV" if Decimal(comps[0].section) >= Decimal("1.5") else None
+        except InvalidOperation:
+            return None
+    if product in CONTROL_PRODUCTS:
+        return "450/750V"
     if product in WIRE_300_500:
         return "300/500V"
     if product in PAIR_300_300:
         return "300/300V"
+    if product in {"DJYPV", "DJYYP", "DJYVP", "DJYPVP", "DJYJPV"}:
+        return "300/500V"
+    if product == "PV1-F":
+        return "DC1500V"
+    if product in {"BTTZ", "BTTRZ", "BBTRZ", "YTTWY", "YTTW", "NG-A"}:
+        return "0.6/1kV"
     return None
 
 def parse_model(text: str) -> ModelAST:

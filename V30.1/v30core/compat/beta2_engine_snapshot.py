@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 VERSION = "30.0.0-alpha1"
-PREFIXES = {"WDZBN","WDZCN","WDZAN","WDZB","WDZN","WDZC","WDZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR"}
+PREFIXES = {"WDZBN","WDZCN","WDZAN","WDZB","WDZN","WDZC","WDZ","WDUZA","WDUZB","WDUZC","WDUZN","WDUZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR"}
 PRODUCTS = {
     "RYJSP","RYJYP","RYJY","RYJS","RYJP","RYSP","RVVSP","RVVPS","RVVP","RVV","RVSP","RVS","N-RVS","RV",
     "RYYSP","RYYP","RYY","RYS","RYJ","RY","YJLV","YJLY","YJV","YJY","YY","VV","BLVV","NG-A","YTTW","PV1-F","DJYPV","DJYYP","DJYVP","DJYPVP","DJYJPV","BYJR","BYJS","BYJ","BYR","BVR","BVV","BV",

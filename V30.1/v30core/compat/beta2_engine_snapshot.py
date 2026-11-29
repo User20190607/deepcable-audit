@@ -16,6 +16,8 @@ from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Optional
+from v30core.validation.twisted_pair_model_rule import normalize_four_core_twisted_model
+from v30core.validation.twisted_pair_quantity_rule import apply_four_core_twisted_quantity
 
 VERSION = "30.0.0-alpha1"
 PREFIXES = {"WDZBN","WDZCN","WDZAN","WDZB","WDZN","WDZC","WDZ","WDUZA","WDUZB","WDUZC","WDUZN","WDUZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR"}
@@ -245,6 +247,7 @@ def process_row(src: dict[str, Any], mappings: Optional[list[dict[str, Any]]] = 
     mapping = exact_mapping(raw, mappings, scope)
     working = str(mapping["target_model"]) if mapping else raw
     ast = parse_model(working)
+    model_rule_audit = normalize_four_core_twisted_model(ast)
     findings = validate_ast(ast)
     quantity = decimal(src.get("quantity"))
     original_quantity, original_unit = quantity, str(src.get("unit", "m")).strip()
@@ -255,6 +258,12 @@ def process_row(src: dict[str, Any], mappings: Optional[list[dict[str, Any]]] = 
     elif unit in {"卷", "圈"} and pack_length is not None:
         quantity *= decimal(pack_length, "pack_length_m")
         unit = "m"
+    quantity_before_twisted_pair_multiplier = quantity
+    quantity, quantity_rule_audit = apply_four_core_twisted_quantity(quantity, model_rule_audit)
+    if quantity_rule_audit["applied"]:
+        conversion_note = f"4芯{model_rule_audit['family']}按两组两芯表示；型号2×{model_rule_audit['section']}，数量×2"
+        src_remark = str(src.get("remark", "") or "")
+        src["remark"] = "；".join(x for x in (src_remark, conversion_note) if x)
     color = str(src.get("color", "")).strip()
     color = COLOR_ALIASES.get(color, color)
     if color and color not in COLOR_ORDER:
@@ -267,6 +276,9 @@ def process_row(src: dict[str, Any], mappings: Optional[list[dict[str, Any]]] = 
         "color":color,"category":ast.category,"ast":asdict(ast),"findings":findings,
         "status":status_of(findings),"scope":src.get("scope", scope),
         "original_quantity":fmt(original_quantity),"original_unit":original_unit,
+        "model_rule_audit":model_rule_audit,
+        "quantity_before_twisted_pair_multiplier":fmt(quantity_before_twisted_pair_multiplier),
+        "quantity_rule_audit":quantity_rule_audit,
         "mapping_audit":({"source_model":raw,"target_model":working,"authorization_ref":mapping["authorization_ref"],"scope":mapping.get("scope",scope)} if mapping else None)
     }
 
@@ -295,7 +307,12 @@ def aggregate_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             g["remarks"].append(row["remark"])
         g["source_rows"].append({"row_id":row["row_id"],"source_id":row["source_id"],"raw_model":row["raw_model"],
                                  "original_quantity":row["original_quantity"],"original_unit":row["original_unit"],
-                                 "quantity_after_conversion":row["quantity"],"color":row["color"]})
+                                 "normalized_model":row["model"],
+                                 "quantity_before_twisted_pair_multiplier":row["quantity_before_twisted_pair_multiplier"],
+                                 "quantity_after_conversion":row["quantity"],
+                                 "model_rule_audit":row["model_rule_audit"],
+                                 "quantity_rule_audit":row["quantity_rule_audit"],
+                                 "color":row["color"]})
         for f in row["findings"]:
             if f not in g["findings"]: g["findings"].append(f)
     out = []

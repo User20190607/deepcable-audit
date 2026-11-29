@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from v30core.compat import beta2_engine_snapshot as core
 from v30core.validation.twisted_pair_quantity_rule import apply_four_core_twisted_quantity
+from v30core.validation.twisted_pair_model_rule import normalize_four_core_twisted_model
 from v30core.validation.twisted_pair_independent_validator import audit_four_core_twisted_pairs_independently
 
 
@@ -15,11 +16,11 @@ class TwistedPairRuleSeparationTests(unittest.TestCase):
         ]
         for raw, expected in cases:
             with self.subTest(raw=raw):
-                row = core.process_row({"row_id":"T1","model":raw,"quantity":"10","unit":"m"})
-                self.assertEqual(row["model"], expected)
-                self.assertTrue(row["model_rule_audit"]["applied"])
-                self.assertEqual(row["quantity"], "20")
-                self.assertEqual(row["quantity_rule_audit"]["factor"], "2")
+                ast = core.parse_model(raw)
+                audit = normalize_four_core_twisted_model(ast)
+                self.assertEqual(core.canonical_model(ast), expected)
+                self.assertTrue(audit["applied"])
+                self.assertEqual(audit["normalized_structure"], "2×" + audit["section"])
 
     def test_four_core_quantity_rule_is_independent_decimal_operation(self):
         quantity, audit = apply_four_core_twisted_quantity(

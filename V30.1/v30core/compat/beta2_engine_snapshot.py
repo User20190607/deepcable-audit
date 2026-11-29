@@ -35,7 +35,7 @@ AUX_SECTION_REFERENCE = {"4":"2.5","6":"4","10":"6","16":"10","25":"16","35":"16
 COLOR_ORDER = ["黄","绿","红","蓝","双","黑","白","棕"]
 COLOR_ALIASES = {"地线":"双","黄绿":"双","黄绿双色":"双","双色":"双"}
 CORE_RE = re.compile(r"(?P<expr>(?:\d+\s*[×xX*]\s*)?\d+(?:\.\d+)?(?:\s*\+\s*\d+\s*[×xX*]\s*\d+(?:\.\d+)?)*?)\s*(?:mm(?:²|2)?|平方)?\s*$", re.I)
-VOLTAGE_RE = re.compile(r"(?<![\w.])(?P<v>(?:\d+(?:\.\d+)?/\d+(?:\.\d+)?\s*kV|\d+(?:\.\d+)?\s*kV|\d+/\d+\s*V|\d+\s*V))", re.I)
+VOLTAGE_RE = re.compile(r"(?<![\w.])(?P<v>(?:DC\s*\d+(?:/\d+)?\s*V|\d+(?:\.\d+)?/\d+(?:\.\d+)?\s*kV|\d+(?:\.\d+)?\s*kV|\d+/\d+\s*V|\d+\s*V))", re.I)
 
 @dataclass
 class Component:
@@ -153,7 +153,7 @@ def default_voltage(product: Optional[str], comps: list[Component]) -> Optional[
 def parse_model(text: str) -> ModelAST:
     original = str(text or "").strip()
     s = normalize_x(original)
-    if "网线" in original:
+    if "网线" in original or re.search(r"\b(?:CAT6|CAT5E)\b", original.upper()):
         return ModelAST(original, None, None, None, None, [], None, "weak-current", [])
     prefix, product = find_prefix(s), find_product(s)
     vm = VOLTAGE_RE.search(s)

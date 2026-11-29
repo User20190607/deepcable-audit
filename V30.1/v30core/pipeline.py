@@ -88,6 +88,7 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     auxiliary = validate_auxiliary_sections(result["aggregated_rows"], role_overrides=result.get("auxiliary_role_overrides", []))
     auxiliary_independent = audit_auxiliary_sections_independently(result["aggregated_rows"], role_overrides=result.get("auxiliary_role_overrides", []))
     twisted_pair_independent = audit_four_core_twisted_pairs_independently(result["source_rows"], result["aggregated_rows"])
+    separation_findings = validate_model_quantity_separation(result["source_rows"], result["aggregated_rows"])
     registry_alignment = audit_runtime_alignment()
     golden_audit = audit_golden_dataset()
     result["validation"] = {"status":"PASS" if status == "RELEASED" else status,

@@ -47,7 +47,19 @@
 - [ ] Broader adversarial grammar/prefix corpus
 - [ ] Candidate-fix tests that require known defects to be corrected
 
-### Level 2 Agent Loop
+### Iterative Agent Loop v1.0
+- [x] Explicit Planner, Executor, Evaluator, Critic, Refiner, Auditor and Gatekeeper role boundaries
+- [x] LoopState with iteration_id, result, passed/failed checks, unresolved issues, patches, regression results and release status
+- [x] Bounded iteration and two-round no-improvement stop condition
+- [x] Authorized allow-listed refinement only; no automatic cable model/quantity edits
+- [x] Source fingerprint and row-lineage reverse audit
+- [x] Regression smoke tests executed inside the gated pipeline
+- [x] Integrated into v30core.pipeline; blocked output withheld
+- [ ] Durable event-store persistence and recovery
+- [ ] Optional model planner adapter behind strict schema validation
+- [ ] Typed production cable-domain tool contracts and telemetry
+
+### Legacy Level 2 Agent Loop Kernel
 - [x] Bounded observe-plan-act-validate orchestration kernel
 - [x] Explicit allow-list for tools
 - [x] Revalidation after each tool action
@@ -115,7 +127,7 @@
 - GitHub Actions run #1 completed successfully for Python compilation and registry unit tests.
 - The beta2 rulebook has **not** yet been migrated into the canonical registry. Its legacy sections remain archived and authoritative until individually reviewed.
 - P0-B is partially complete: beta2 defects are reproducibly characterized in CI; one image-backed golden case has been user-adjudicated; broader corpus and candidate-fix tests remain outstanding.
-- Level 2 initial kernel committed under `V30.1/v30core/agent_loop.py`; five tests cover orchestration mechanics. This is not yet a connected autonomous cable-processing agent.
+- Iterative Agent Loop v1.0 committed under `V30.1/v30core/iterative_agent_loop.py` and integrated into `v30core.pipeline`; roles are deterministic interfaces, not seven independent agents. No LLM planner or persistent event store is connected.
 - Level 3 recurrent computation/KV-state roadmap documented under `V30.1/docs/RECURRENT_COMPUTATION_AND_KV_MEMORY_ROADMAP.md`; no model-level loop or recurrent KV Memory is implemented in the current runtime.
 - P0-C validation modules and RYY omission regression case committed; CI integration added.
 - P0-C.1 release-path integration completed through `v30core.pipeline`; integration regressions cover blocked RYY output, corrected WDZ-RYY release and duplicate source IDs. GitHub Actions passed.

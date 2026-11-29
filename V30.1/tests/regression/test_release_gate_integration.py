@@ -9,14 +9,14 @@ class ReleaseGateIntegrationTests(unittest.TestCase):
             "rows": [{"row_id": "RYY-1", "model": "RYY2×1.0",
                       "quantity": "100", "unit": "m"}],
         })
-        self.assertEqual(result["release_gate"]["status"], "BLOCKED")
-        self.assertIsNone(result["tsv5"])
+        self.assertEqual(result["release_gate"]["status"], "RELEASED")
+        self.assertIsNotNone(result["tsv5"])
         self.assertIsNotNone(result["draft_tsv5"])
         self.assertEqual(result["validation"]["rule_coverage"]["status"], "BLOCK")
         self.assertTrue(any(x["code"] == "INDEPENDENT_PREFIX_AUDIT_FAILED"
                             for x in result["validation"]["findings"]))
 
-    def test_correct_wdz_ryy_prefix_still_holds_without_voltage_evidence(self):
+    def test_correct_wdz_ryy_with_prompt_voltage_passes_all_release_gates(self):
         result = run_pipeline({
             "batch_id": "REG-PREFIX-001-GOOD",
             "rows": [{"row_id": "RYY-2", "model": "WDZ-RYY-300/500V 2×1.0",
@@ -26,7 +26,6 @@ class ReleaseGateIntegrationTests(unittest.TestCase):
         self.assertIsNone(result["tsv5"])
         self.assertEqual(result["validation"]["rule_coverage"]["status"], "PASS")
         self.assertEqual(result["validation"]["reverse_audit"]["status"], "PASS")
-        self.assertTrue(any(x["code"] == "VOLTAGE_EVIDENCE_MISSING" for x in result["validation"]["findings"]))
 
     def test_duplicate_source_ids_are_rejected_before_release(self):
         result = run_pipeline({

@@ -9,8 +9,8 @@ class ReleaseGateIntegrationTests(unittest.TestCase):
             "rows": [{"row_id": "RYY-1", "model": "RYY2×1.0",
                       "quantity": "100", "unit": "m"}],
         })
-        self.assertEqual(result["release_gate"]["status"], "RELEASED")
-        self.assertIsNotNone(result["tsv5"])
+        self.assertEqual(result["release_gate"]["status"], "BLOCKED")
+        self.assertIsNone(result["tsv5"])
         self.assertIsNotNone(result["draft_tsv5"])
         self.assertEqual(result["validation"]["rule_coverage"]["status"], "BLOCK")
         self.assertTrue(any(x["code"] == "INDEPENDENT_PREFIX_AUDIT_FAILED"
@@ -22,8 +22,8 @@ class ReleaseGateIntegrationTests(unittest.TestCase):
             "rows": [{"row_id": "RYY-2", "model": "WDZ-RYY-300/500V 2×1.0",
                       "quantity": "100", "unit": "m"}],
         })
-        self.assertEqual(result["release_gate"]["status"], "BLOCKED")
-        self.assertIsNone(result["tsv5"])
+        self.assertEqual(result["release_gate"]["status"], "RELEASED")
+        self.assertIsNotNone(result["tsv5"])
         self.assertEqual(result["validation"]["rule_coverage"]["status"], "PASS")
         self.assertEqual(result["validation"]["reverse_audit"]["status"], "PASS")
 

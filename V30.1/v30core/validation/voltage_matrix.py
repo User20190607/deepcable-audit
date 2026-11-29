@@ -62,14 +62,14 @@ PRODUCT_TOKENS = sorted(
     key=len, reverse=True
 )
 VOLTAGE_RE = re.compile(
-    r"(?<![A-Z0-9])(?:DC\\s*\\d+(?:/\\d+)?\\s*V|"
-    r"\\d+(?:\\.\\d+)?/\\d+(?:\\.\\d+)?\\s*k?V|"
-    r"\\d+(?:\\.\\d+)?\\s*kV|\\d+/\\d+\\s*V)", re.I
+    r"(?<![A-Z0-9])(?:DC\s*\d+(?:/\d+)?\s*V|"
+    r"\d+(?:\.\d+)?/\d+(?:\.\d+)?\s*k?V|"
+    r"\d+(?:\.\d+)?\s*kV|\d+/\d+\s*V)", re.I
 )
-SECTION_RE = re.compile(r"(?:^|[×xX*+\\s])(\\d+(?:\\.\\d+)?)(?=$|[+\\s])")
+SECTION_RE = re.compile(r"(?:^|[×xX*+\s])(\d+(?:\.\d+)?)(?=$|[+\s])")
 
 def _norm_voltage(value: str) -> str:
-    value = re.sub(r"\\s+", "", str(value)).upper()
+    value = re.sub(r"\s+", "", str(value)).upper()
     if value.startswith("DC"):
         return "DC" + value[2:].replace("V", "") + "V"
     if value.endswith("KV"):
@@ -96,7 +96,7 @@ def _find_product(text: str) -> str | None:
     # Ignore voltage and core suffix while identifying the leading product code.
     value = re.sub(r"^(?:B1|B2)-", "", value)
     for token in PRODUCT_TOKENS:
-        if re.match(rf"^{re.escape(token)}(?=$|[-\\s×xX*0-9])", value):
+        if re.match(rf"^{re.escape(token)}(?=$|[-\s×xX*0-9])", value):
             if token in CONTROL_PRODUCTS:
                 return "CONTROL"
             if token in COMPUTER_PRODUCTS:
@@ -116,18 +116,18 @@ def identify_voltage_family(model: str) -> str | None:
 def _section(model: str) -> Decimal | None:
     value = VOLTAGE_RE.sub(" ", str(model or ""))
     # Remove the product/prefix tokens and read the first conductor section.
-    matches = re.findall(r"(?:^|[×xX*+\\s-])(\\d+(?:\\.\\d+)?)(?=$|[+\\s])", value)
+    matches = re.findall(r"(?:^|[×xX*+\s-])(\d+(?:\.\d+)?)(?=$|[+\s])", value)
     # For conventional n×S or n×S+m×S cable notation, first section is the main
     # conductor. For 1×2×S pair notation, last section is the conductor section.
-    core = re.search(r"(\\d+(?:\\.\\d+)?(?:[×xX*]\\d+(?:\\.\\d+)?)+(?:\\+\\d+(?:[×xX*]\\d+(?:\\.\\d+)?)*)?)\\s*$", value)
+    core = re.search(r"(\d+(?:\.\d+)?(?:[×xX*]\d+(?:\.\d+)?)+(?:\+\d+(?:[×xX*]\d+(?:\.\d+)?)*)?)\s*$", value)
     if core:
-        parts = re.findall(r"\\d+(?:\\.\\d+)?", core.group(1))
+        parts = re.findall(r"\d+(?:\.\d+)?", core.group(1))
         if len(parts) >= 3 and core.group(1).count("×") >= 2:
             return Decimal(parts[-1])
         if len(parts) >= 2:
             return Decimal(parts[1])
     # Single-section bare form, e.g. BYJ-2.5
-    tail = re.search(r"[-\\s](\\d+(?:\\.\\d+)?)\\s*(?:mm²|平方)?$", value, re.I)
+    tail = re.search(r"[-\s](\d+(?:\.\d+)?)\s*(?:mm²|平方)?$", value, re.I)
     if tail:
         return Decimal(tail.group(1))
     return None

@@ -48,10 +48,12 @@ def audit_four_core_twisted_pairs_independently(source_rows, aggregated_rows):
         output_model = str(group.get("model", ""))
         out_family = _FAMILY.search(output_model.upper())
         out_tail = _OUTPUT_TAIL.search(output_model)
+        output_expression = output_model.rsplit(" ", 1)[-1].replace("x", "×").replace("X", "×").replace("*", "×")
+        expected_expression = "2×" + str(section)
         if (not out_family or out_family.group(1).upper() != family or
                 not out_tail or int(out_tail.group("count")) != 2 or
                 _decimal(out_tail.group("section")) != section or
-                "+" in output_model):
+                output_expression != expected_expression or "+" in output_model):
             findings.append({
                 "code":"INDEPENDENT_TWISTED_MODEL_STRUCTURE_INVALID",
                 "severity":"BLOCK","rule_id":"CABLE-TWISTED-4CORE-MODEL-001",

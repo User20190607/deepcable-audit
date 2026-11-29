@@ -1,0 +1,105 @@
+{
+  "dataset_id": "V30.1-AUX-PEN-NPE-REGRESSION-1.0",
+  "authority": "USER_CONFIRMED",
+  "source_reference": "User-provided 0.6/1kV 3+1 / 3+2 / 4+1 auxiliary conductor section comparison table; user distinction of N and PE as two separate additional conductors.",
+  "scope": "0.6/1kV low-voltage power cables; user-confirmed engineering rule, not asserted as verbatim national-standard text",
+  "table": {
+    "4": "2.5",
+    "6": "4",
+    "10": "6",
+    "16": "10",
+    "25": "16",
+    "35": "16",
+    "50": "25",
+    "70": "35",
+    "95": "50",
+    "120": "70",
+    "150": "70",
+    "185": "95",
+    "240": "120",
+    "300": "150",
+    "400": "185",
+    "2.5": "1.5"
+  },
+  "cases": [
+    {
+      "case_id": "AUX-001-PASS-3P2",
+      "model": "ZC-YJV-0.6/1kV 3×35+2×16",
+      "roles": [
+        "N",
+        "PE"
+      ],
+      "expected_status": "PASS",
+      "expected_codes": []
+    },
+    {
+      "case_id": "AUX-002-UNDERSIZED",
+      "model": "ZC-YJV-0.6/1kV 3×240+2×100",
+      "roles": [
+        "N",
+        "PE"
+      ],
+      "expected_status": "BLOCK",
+      "expected_codes": [
+        "AUX_SECTION_UNDERSIZED",
+        "INDEPENDENT_AUX_SECTION_UNDERSIZED"
+      ]
+    },
+    {
+      "case_id": "AUX-003-OVERSIZED",
+      "model": "ZC-YJV-0.6/1kV 3×150+2×95",
+      "roles": [
+        "N",
+        "PE"
+      ],
+      "expected_status": "WARN",
+      "expected_codes": [
+        "AUX_SECTION_OVERSIZED",
+        "INDEPENDENT_AUX_SECTION_OVERSIZED"
+      ]
+    },
+    {
+      "case_id": "AUX-004-MAIN-UNMAPPED",
+      "model": "ZC-YJV-0.6/1kV 3×500+2×240",
+      "roles": [
+        "N",
+        "PE"
+      ],
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "AUX_SECTION_MAIN_SIZE_UNMAPPED",
+        "INDEPENDENT_AUX_MAIN_SIZE_UNMAPPED"
+      ]
+    },
+    {
+      "case_id": "AUX-005-ROLE-UNKNOWN",
+      "model": "ZC-YJV-0.6/1kV 3×35+2×16",
+      "roles": null,
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "AUXILIARY_FUNCTION_UNCONFIRMED",
+        "INDEPENDENT_AUX_FUNCTION_UNCONFIRMED"
+      ]
+    },
+    {
+      "case_id": "PEN-001-CRITERIA-MISSING",
+      "model": "ZC-YJV-0.6/1kV 3×35+1×16",
+      "roles": [
+        "PEN"
+      ],
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "PEN_CRITERIA_NOT_CONFIGURED",
+        "INDEPENDENT_PEN_CRITERIA_NOT_CONFIGURED"
+      ]
+    }
+  ],
+  "invariants": [
+    "Never equate PEN with two separate N and PE conductors.",
+    "Compare each auxiliary conductor individually; do not add the two cross-sections together.",
+    "Undersized is BLOCK; equal is PASS; oversized is WARN and requires design review.",
+    "Do not interpolate or extrapolate unlisted main conductor sections.",
+    "Do not automatically rewrite any model or cross-section.",
+    "A true PEN case cannot pass using the N/PE auxiliary-section table."
+  ]
+}

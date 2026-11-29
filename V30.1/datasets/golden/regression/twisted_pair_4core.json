@@ -1,0 +1,55 @@
+{
+  "dataset_id": "V30.1-TWISTED-PAIR-4CORE-REGRESSION-1.0",
+  "authority": "USER_CONFIRMED",
+  "source_reference": "User clarification: RVS, RYJS and RYS are two-core twisted-pair cable families; when source is 4-core, keep model expression as 2×section and multiply engineering quantity by 2.",
+  "invariants": [
+    "Model structure normalization and quantity multiplication are two independent rules.",
+    "For a single 4×S component in RVS, RYJS or RYS, normalized model expression is 2×S, never 2×2×S.",
+    "For that same 4-core source row, quantity after unit/pack conversion is multiplied by exactly Decimal(2).",
+    "The model family, prefix, grade and voltage are not rewritten by these two rules.",
+    "A 2-core source row is unchanged and its quantity factor remains 1.",
+    "Do not apply this conversion to RYSP or RYJSP; their notation is governed by separate rules."
+  ],
+  "cases": [
+    {
+      "case_id": "TWISTED-001-RYS-4CORE",
+      "raw_model": "WDZBN-B1-RYS-4×1.5",
+      "quantity": "12085.15",
+      "unit": "m",
+      "expected_model": "WDZBN-RYS-B1-300/300V 2×1.5",
+      "expected_quantity": "24170.30",
+      "expected_model_rule": true,
+      "expected_quantity_factor": "2"
+    },
+    {
+      "case_id": "TWISTED-002-RYJS-4CORE",
+      "raw_model": "WDZCN-B1-RYJS-4×1.5",
+      "quantity": "4.75",
+      "unit": "m",
+      "expected_model": "WDZCN-RYJS-B1-300/300V 2×1.5",
+      "expected_quantity": "9.5",
+      "expected_model_rule": true,
+      "expected_quantity_factor": "2"
+    },
+    {
+      "case_id": "TWISTED-003-RVS-4CORE",
+      "raw_model": "WDZBN-B1-RVS-4×1.0",
+      "quantity": "10.25",
+      "unit": "m",
+      "expected_model": "WDZBN-RVS-B1-300/300V 2×1",
+      "expected_quantity": "20.5",
+      "expected_model_rule": true,
+      "expected_quantity_factor": "2"
+    },
+    {
+      "case_id": "TWISTED-004-RYS-2CORE-NOOP",
+      "raw_model": "WDZBN-B1-RYS-2×1.5",
+      "quantity": "7.25",
+      "unit": "m",
+      "expected_model": "WDZBN-RYS-B1-300/300V 2×1.5",
+      "expected_quantity": "7.25",
+      "expected_model_rule": false,
+      "expected_quantity_factor": "1"
+    }
+  ]
+}

@@ -52,6 +52,32 @@ def audit_runtime_alignment(registry_path: str | Path | None = None) -> dict[str
                            if not registry.rules[rid].get("tests"))
     if missing_tests:
         errors.append({"code": "RULE_TEST_MAPPING_MISSING", "rule_ids": missing_tests})
+
+    repo_root = Path(__file__).resolve().parents[3]
+    missing_test_refs = []
+    test_ref_count = 0
+    for rid in sorted(runtime_ids & active_ids):
+        for test_ref in registry.rules[rid].get("tests", []):
+            test_ref_count += 1
+            if "::" not in test_ref:
+                missing_test_refs.append({"rule_id": rid, "test_ref": test_ref})
+                continue
+            file_name, test_name = test_ref.split("::", 1)
+            candidates = list((repo_root / "V30.1" / "tests").rglob(file_name))
+            found = False
+            for candidate in candidates:
+                try:
+                    source = candidate.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+                if f"def {test_name}(" in source or f"async def {test_name}(" in source:
+                    found = True
+                    break
+            if not found:
+                missing_test_refs.append({"rule_id": rid, "test_ref": test_ref})
+    if missing_test_refs:
+        errors.append({"code": "RULE_TEST_REFERENCE_UNRESOLVED",
+                       "references": missing_test_refs})
     return {
         "status": "PASS" if not errors else "BLOCK",
         "registry": registry.audit(),
@@ -60,5 +86,7 @@ def audit_runtime_alignment(registry_path: str | Path | None = None) -> dict[str
         "missing_runtime_rules": missing,
         "orphaned_active_rules": orphaned,
         "inactive_runtime_rules": inactive,
+        "test_reference_count": test_ref_count,
+        "missing_test_references": missing_test_refs,
         "errors": errors,
     }

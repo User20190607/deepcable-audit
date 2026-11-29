@@ -73,3 +73,7 @@ Latest verified workflow: 54 unit tests and 29 regression tests passed.
 3. Migrate remaining global rules from the user-confirmed prompt/rule sources into registry records with provenance and code mappings.
 4. Add mutation testing for the release validators.
 5. Only after enough diverse adjudicated batches exist, create a held-out evaluation split.
+
+## PEN / N / PE rule migration (2026-11-29)
+
+The mandatory prompt module `prompts/V30.1_MASTER_PROMPT_PEN_N_PE.md` has been added. Canonical Registry now includes `CABLE-AUX-SECTION-TABLE-001` and `CABLE-PEN-IDENTITY-001`. The Decimal deterministic validator and separately implemented independent validator are integrated into the iterative release pipeline. Six Golden Regression vectors cover PASS/BLOCK/WARN/HOLD. Runtime alignment now covers 39 rules and 51 test references. BLOCK/HOLD suppress TSV-5; WARN is retained in the validation report without automatic model correction. True PEN remains HOLD until its dedicated current-standard and design criteria are configured; the user's N/PE auxiliary table is not used to certify PEN.

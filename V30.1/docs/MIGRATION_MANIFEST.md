@@ -68,7 +68,8 @@
 - [x] Reverse source-to-output lineage audit with Decimal aggregate checks
 - [x] REG-PREFIX-001: known-bad RYY output must BLOCK; corrected five-family output must PASS
 - [x] Regression suite added to GitHub Actions
-- [ ] Integrate all three gates into the production TSV release path
+- [x] Integrate all three gates into the V30.1 `v30core.pipeline` release path
+- [x] Withhold release TSV (`tsv5: null`) and return exit code 2 when any mandatory gate blocks
 - [ ] Expand matrix from the five user-confirmed RYY/RYS/RYSP/RYYP/RYYSP families to the complete reviewed rule registry
 - [ ] Add adversarial tests for model-family collisions and incomplete source lineage
 
@@ -116,5 +117,6 @@
 - P0-B is partially complete: beta2 defects are reproducibly characterized in CI; one image-backed golden case has been user-adjudicated; broader corpus and candidate-fix tests remain outstanding.
 - Level 2 initial kernel committed under `V30.1/v30core/agent_loop.py`; five tests cover orchestration mechanics. This is not yet a connected autonomous cable-processing agent.
 - Level 3 recurrent computation/KV-state roadmap documented under `V30.1/docs/RECURRENT_COMPUTATION_AND_KV_MEMORY_ROADMAP.md`; no model-level loop or recurrent KV Memory is implemented in the current runtime.
-- P0-C validation modules and RYY omission regression case committed; CI integration added. Production release-path integration remains outstanding.
+- P0-C validation modules and RYY omission regression case committed; CI integration added.
+- P0-C.1 release-path integration completed through `v30core.pipeline`; integration regressions cover blocked RYY output, corrected WDZ-RYY release and duplicate source IDs. GitHub Actions passed.
 - No production-ready claim is made.

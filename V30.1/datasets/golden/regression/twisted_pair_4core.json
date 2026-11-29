@@ -36,7 +36,7 @@
       "raw_model": "WDZBN-B1-RVS-4×1.0",
       "quantity": "10.25",
       "unit": "m",
-      "expected_model": "WDZBN-RVS-B1-300/300V 2×1",
+      "expected_model": "WDZBN-RVS-B1-300/300V 2×1.0",
       "expected_quantity": "20.5",
       "expected_model_rule": true,
       "expected_quantity_factor": "2"

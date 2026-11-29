@@ -9,9 +9,9 @@ import re
 from decimal import Decimal
 
 VOLTAGE_RE = re.compile(
-    r"(?<![A-Z0-9])(?:DC\\s*\\d+(?:/\\d+)?\\s*V|"
-    r"\\d+(?:\\.\\d+)?/\\d+(?:\\.\\d+)?\\s*k?V|"
-    r"\\d+/\\d+\\s*V)", re.I
+    r"(?<![A-Z0-9])(?:DC\s*\d+(?:/\d+)?\s*V|"
+    r"\d+(?:\.\d+)?/\d+(?:\.\d+)?\s*k?V|"
+    r"\d+/\d+\s*V)", re.I
 )
 FIXED_300_500 = {"RVV","RYJY","RYY","JHS","BVV","BLVV"}
 FIXED_300_300 = {"RVVP","RVSP","RYYP","RYJYP","RYJSP","RVS","N-RVS","RYJS","RYS","RYSP","RVVSP","RYYSP"}
@@ -23,7 +23,7 @@ COMPUTER = {"DJYPV","DJYYP","DJYVP","DJYPVP","DJYJPV"}
 MINERAL = {"BTTZ","BTTRZ","BBTRZ","YTTWY","YTTW","NG-A"}
 
 def _norm(value):
-    value = re.sub(r"\\s+", "", value).upper()
+    value = re.sub(r"\s+", "", value).upper()
     if value.startswith("DC"):
         return "DC" + value[2:].replace("V","") + "V"
     return value[:-2] + "kV" if value.endswith("KV") else value
@@ -42,7 +42,7 @@ def _product(model):
     tokens = (FIXED_300_500 | FIXED_300_300 | FIXED_450_750 |
               SECTION_300_500_450_750 | POWER | CONTROL | COMPUTER | MINERAL | {"PV1-F"})
     for token in sorted(tokens, key=len, reverse=True):
-        if re.match(rf"^{re.escape(token)}(?=$|[-\\s×xX*0-9])", value):
+        if re.match(rf"^{re.escape(token)}(?=$|[-\s×xX*0-9])", value):
             if token in CONTROL: return "CONTROL"
             if token in COMPUTER: return "COMPUTER"
             if token in POWER: return "POWER"
@@ -52,10 +52,10 @@ def _product(model):
 
 def _section(model):
     value = VOLTAGE_RE.sub(" ", str(model or ""))
-    m = re.search(r"(\\d+(?:\\.\\d+)?(?:[×xX*]\\d+(?:\\.\\d+)?)+(?:\\+\\d+(?:[×xX*]\\d+(?:\\.\\d+)?)*)?)\\s*$", value)
+    m = re.search(r"(\d+(?:\.\d+)?(?:[×xX*]\d+(?:\.\d+)?)+(?:\+\d+(?:[×xX*]\d+(?:\.\d+)?)*)?)\s*$", value)
     if m:
-        nums = re.findall(r"\\d+(?:\\.\\d+)?", m.group(1))
-        if len(nums) >= 3 and re.match(r"^\\d+[×xX*]2[×xX*]", m.group(1)):
+        nums = re.findall(r"\d+(?:\.\d+)?", m.group(1))
+        if len(nums) >= 3 and re.match(r"^\d+[×xX*]2[×xX*]", m.group(1)):
             return Decimal(nums[-1])
         return Decimal(nums[1])
     return None

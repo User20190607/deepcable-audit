@@ -25,6 +25,12 @@ The case has 17 source rows and 10 canonical aggregated rows. The Decimal quanti
 
 Equipment labels in the public JSON fixture are anonymized as DEV-01..DEV-10. Original customer/project details remain in the user's local workbook and are not committed to this public repository.
 
+## Source manifest integrity
+
+The two manifest records for `SRC-IMG-20261128-001` previously disagreed (`NEEDS_CONTEXT` versus `user_adjudicated`) while referring to the same image hash. They have been reconciled into one source record linked to `GOLD-IMG-20261128-001`, with adjudication status `ADJUDICATED` and scoring inclusion. This fixes metadata duplication; it does not create any additional gold cases.
+
+The executable integrity audit checks unique source IDs, case-to-manifest hash linkage, adjudication evidence, source row uniqueness, canonical output keys and Decimal output totals. The current fixture passes these integrity checks.
+
 ## Source discrepancies
 
 The prior V30 replay audit described the September export as 793 messages (385 user + 408 assistant). The Library copy actually inspected contains 787 message objects (379 user + 408 assistant). This six-message discrepancy remains unresolved.

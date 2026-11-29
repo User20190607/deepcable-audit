@@ -45,3 +45,14 @@ The current tests use a scripted planner to test orchestration mechanics. They d
 - L2.6: release gate and run trace integration.
 
 Level 3 research (shared-weight recurrent Transformer / adaptive compute) remains explicitly out of scope until Level 2 is measured and stable.
+
+
+## Relationship to model-level recurrence and KV memory
+
+The current Level-2 Agent Loop is an external orchestration loop. It is distinct from the three-layer model-level research idea:
+
+1. **Shared parameter reuse:** a loop repeatedly executes the same parameterized neural module. The current agent controller does not do this.
+2. **Additional computation depth:** repeated recurrent transitions provide more internal computation steps. This is a Level-3 model research topic, not a property of the current tool loop.
+3. **KV-state reuse:** an architecture may carry or selectively expose attention Key/Value states across recurrent iterations. This is architecture-specific and must be evaluated; it is not the same as V30.1 Experience Memory or Context Router.
+
+See `docs/RECURRENT_COMPUTATION_AND_KV_MEMORY_ROADMAP.md` for the staged research plan. Level 2 remains the active implementation priority; model-loop and KV-memory experiments are deferred until end-to-end Level-2 evaluation is stable.

@@ -24,7 +24,7 @@ def _validation_findings(result):
     coverage = evaluate_rule_coverage(source, result["aggregated_rows"])
     if coverage["status"] != "PASS": findings.append({"code":"RULE_COVERAGE_BLOCK","severity":"BLOCK","details":coverage})
     findings.extend(validate_prefixes_independently(source, result["aggregated_rows"]))
-    findings.extend(validate_voltage_matrix(result["aggregated_rows"])["findings"])
+    findings.extend(validate_voltage_matrix(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))["findings"])
     for group in result["aggregated_rows"]: findings.extend(validate_required_structure(group["model"]))
     reverse = reverse_audit(source, output)
     if reverse["status"] != "PASS": findings.extend(reverse["findings"])
@@ -41,6 +41,7 @@ def _regression_smoke(_result):
 
 def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     result = Executor().execute(lambda: core.run_pipeline(payload))
+    result["voltage_overrides"] = payload.get("voltage_overrides", [])
     loop = run_iterative_loop(result, [("mandatory_release_validators", _validation_findings)], _regression_smoke,
                               LoopConfig(max_iterations=4,max_no_improvement_rounds=2))
     status = loop.status
@@ -58,7 +59,7 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     coverage = evaluate_rule_coverage(source, result["aggregated_rows"])
     independent = validate_prefixes_independently(source, result["aggregated_rows"])
     reverse = reverse_audit(source, output)
-    voltage = validate_voltage_matrix(result["aggregated_rows"])
+    voltage = validate_voltage_matrix(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))
     result["validation"] = {"status":"PASS" if status == "RELEASED" else status,
         "voltage_matrix":voltage,
         "rule_coverage":coverage,"independent_findings":independent,"reverse_audit":reverse,

@@ -52,3 +52,7 @@ Only `ADJUDICATED` cases enter scored golden evaluation. Baseline characterizati
 ## PEN / N / PE auxiliary section regression
 
 `regression/auxiliary_section_pen_npe.json` is a six-vector Golden Regression Dataset based on the user's confirmed 0.6/1kV 3+1 / 3+2 / 4+1 table. It covers PASS, undersized BLOCK, oversized WARN, unlisted main section HOLD, missing N/PE role evidence HOLD, and true PEN HOLD. Every vector is executed against both the deterministic Decimal validator and the independent validator. The dataset's source is the user's provided engineering table; it is not claimed as verbatim national-standard text.
+
+## Four-core twisted-pair regression
+
+`regression/twisted_pair_4core.json` is the golden regression dataset for the two independent rules `CABLE-TWISTED-4CORE-MODEL-001` and `CABLE-TWISTED-4CORE-QUANTITY-002`. It covers RYS, RYJS and RVS 4-core inputs plus a 2-core no-op control. Expected model notation is `2×S`; expected quantity factor is 2 only for the 4-core source. Nested `2×2×S` is forbidden.

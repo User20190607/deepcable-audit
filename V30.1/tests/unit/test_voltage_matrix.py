@@ -11,6 +11,10 @@ class VoltageMatrixTests(unittest.TestCase):
         r=validate_voltage_matrix([{"model":"WDZBN-BYJ-B1-450/750V 1×2.5"}])
         self.assertEqual(r["status"],"PASS")
 
+    def test_other_ryjsp_voltage_does_not_inherit_project_exception(self):
+        r=validate_voltage_matrix([{"model":"WDZCN-RYJSP-B1-300/300V 1×2×1.5"}])
+        self.assertEqual(r["findings"][0]["code"],"VOLTAGE_EVIDENCE_MISSING")
+
     def test_byj_mismatch_blocks(self):
         r=validate_voltage_matrix([{"model":"WDZBN-BYJ-B1-300/300V 1×2.5"}])
         self.assertEqual(r["findings"][0]["code"],"VOLTAGE_MISMATCH")

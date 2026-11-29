@@ -11,7 +11,7 @@ class GoldenDatasetAuditTests(unittest.TestCase):
     def test_adjudicated_corpus_and_manifest_are_consistent(self):
         result = audit_golden_dataset()
         self.assertEqual(result["status"], "PASS", result)
-        self.assertEqual(result["source_count"], 3)
+        self.assertEqual(result["source_count"], 4)
         self.assertEqual(result["case_count"], 1)
         self.assertEqual(result["checked_cases"][0]["source_row_count"], 17)
         self.assertEqual(result["checked_cases"][0]["output_row_count"], 10)

@@ -52,6 +52,14 @@ class VoltageMatrixTests(unittest.TestCase):
         self.assertEqual(self.check("WDZ-RV-300/500V 1×1.5", "BLOCK")["findings"][0]["code"],
                          "VOLTAGE_MISMATCH")
 
+    def test_rv_strict_threshold_includes_1_25(self):
+        self.check("WDZ-RV-300/500V 1×1.25")
+
+    def test_byr_and_byjs_follow_m4_threshold(self):
+        self.check("WDZ-BYR-300/500V 1×1.0")
+        self.check("WDZ-BYR-450/750V 1×2.5")
+        self.check("WDZ-BYJS-300/500V 1×1.0")
+        self.check("WDZ-BYJS-450/750V 1×2.5")
     def test_bvr_and_byjr_are_always_450_750(self):
         self.check("WDZ-BVR-450/750V 1×1.0")
         self.check("WDZ-BYJR-450/750V 1×1.0")

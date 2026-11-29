@@ -1336,6 +1336,89 @@
         "module": "v30core.validation.auxiliary_section_independent_validator",
         "symbol": "audit_auxiliary_sections_independently"
       }
+    },
+    {
+      "rule_id": "CABLE-TWISTED-4CORE-MODEL-001",
+      "name": "Four-core RVS/RYJS/RYS model structure normalization",
+      "domain": "twisted_pair_model_structure",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "families": [
+          "RVS",
+          "RYJS",
+          "RYS"
+        ],
+        "source_structure": "4×S"
+      },
+      "constraint": {
+        "normalized_structure": "2×S",
+        "preserve_family": true,
+        "preserve_prefix_grade_voltage": true,
+        "forbidden_output": "2×2×S",
+        "model_only": true
+      },
+      "source": {
+        "type": "user_confirmation",
+        "reference": "User clarification: RVS, RYJS and RYS are two-core twisted-pair cable families; for source 4-core entries the model remains 2×section."
+      },
+      "tests": [
+        "test_twisted_pair_rules.py::test_four_core_model_rule_changes_only_model_structure",
+        "test_twisted_pair_golden_regression.py::test_all_twisted_pair_golden_cases"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.twisted_pair_model_rule",
+        "symbol": "normalize_four_core_twisted_model"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.twisted_pair_independent_validator",
+        "symbol": "audit_four_core_twisted_pairs_independently"
+      }
+    },
+    {
+      "rule_id": "CABLE-TWISTED-4CORE-QUANTITY-002",
+      "name": "Four-core RVS/RYJS/RYS engineering quantity multiplier",
+      "domain": "twisted_pair_quantity_conversion",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "families": [
+          "RVS",
+          "RYJS",
+          "RYS"
+        ],
+        "source_structure": "4×S",
+        "unit_basis": "after_existing_unit_and_pack_conversion"
+      },
+      "constraint": {
+        "quantity_factor": "2",
+        "arithmetic": "Decimal",
+        "independent_from_model_expression": true,
+        "two_core_quantity_factor": "1",
+        "no_auto_rounding": true
+      },
+      "source": {
+        "type": "user_confirmation",
+        "reference": "User clarification: each 4-core RVS/RYJS/RYS source quantity is converted as two groups of 2-core twisted-pair cable; multiply engineering quantity by 2."
+      },
+      "tests": [
+        "test_twisted_pair_rules.py::test_four_core_quantity_rule_is_independent_decimal_operation",
+        "test_twisted_pair_golden_regression.py::test_all_twisted_pair_golden_cases"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.twisted_pair_quantity_rule",
+        "symbol": "apply_four_core_twisted_quantity"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.twisted_pair_independent_validator",
+        "symbol": "audit_four_core_twisted_pairs_independently"
+      }
     }
   ]
 }

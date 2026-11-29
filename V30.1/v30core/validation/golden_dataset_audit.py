@@ -50,6 +50,34 @@ def audit_golden_dataset(root: str | Path | None = None) -> dict[str, Any]:
             findings.append({"code":"GOLDEN_REGRESSION_CASES_INSUFFICIENT"})
     except (OSError, json.JSONDecodeError) as exc:
         findings.append({"code":"GOLDEN_AUXILIARY_REGRESSION_DATASET_INVALID", "detail":str(exc)})
+    twisted_pair_regression_case_count = 0
+    twisted_pair_path = base / "regression" / "twisted_pair_4core.json"
+    try:
+        twisted_pair = json.loads(twisted_pair_path.read_text(encoding="utf-8"))
+        twisted_cases = twisted_pair.get("cases", [])
+        twisted_ids = [str(x.get("case_id", "")) for x in twisted_cases]
+        if len(twisted_ids) != len(set(twisted_ids)):
+            findings.append({"code":"GOLDEN_TWISTED_PAIR_CASE_ID_DUPLICATE"})
+        for item in twisted_cases:
+            required = ("case_id", "raw_model", "quantity", "unit", "expected_model", "expected_quantity", "expected_model_rule", "expected_quantity_factor")
+            if any(key not in item for key in required):
+                findings.append({"code":"GOLDEN_TWISTED_PAIR_CASE_INVALID", "case_id":item.get("case_id")})
+                continue
+            if "2×2×" in str(item.get("expected_model", "")):
+                findings.append({"code":"GOLDEN_TWISTED_PAIR_NESTED_MODEL_FORBIDDEN", "case_id":item.get("case_id")})
+            try:
+                Decimal(str(item["quantity"]))
+                Decimal(str(item["expected_quantity"]))
+                if str(item["expected_quantity_factor"]) not in {"1", "2"}:
+                    raise InvalidOperation
+            except (InvalidOperation, ValueError):
+                findings.append({"code":"GOLDEN_TWISTED_PAIR_QUANTITY_INVALID", "case_id":item.get("case_id")})
+        twisted_pair_regression_case_count = len(twisted_cases)
+        if twisted_pair_regression_case_count < 4:
+            findings.append({"code":"GOLDEN_TWISTED_PAIR_CASES_INSUFFICIENT"})
+    except (OSError, json.JSONDecodeError) as exc:
+        findings.append({"code":"GOLDEN_TWISTED_PAIR_DATASET_INVALID", "detail":str(exc)})
+
     checked_cases = []
     for case_path in cases:
         try:
@@ -116,4 +144,5 @@ def audit_golden_dataset(root: str | Path | None = None) -> dict[str, Any]:
     return {"status":"PASS" if not findings else "BLOCK","findings":findings,
             "source_count":len(sources),"case_count":len(checked_cases),
             "auxiliary_regression_case_count":regression_case_count,
+            "twisted_pair_regression_case_count":twisted_pair_regression_case_count,
             "checked_cases":checked_cases}

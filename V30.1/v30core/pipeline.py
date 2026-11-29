@@ -11,6 +11,8 @@ from v30core.validation.voltage_matrix import validate_voltage_matrix
 from v30core.validation.voltage_independent_validator import validate_voltage_completeness_independently
 from v30core.validation.runtime_alignment import audit_runtime_alignment
 from v30core.validation.golden_dataset_audit import audit_golden_dataset
+from v30core.validation.auxiliary_section_validator import validate_auxiliary_sections
+from v30core.validation.auxiliary_section_independent_validator import audit_auxiliary_sections_independently
 from v30core.iterative_agent_loop import run_iterative_loop, LoopConfig, Executor
 
 def _audit_inputs(result: dict[str, Any]):
@@ -35,6 +37,11 @@ def _validation_findings(result):
     findings.extend(validate_prefixes_independently(source, result["aggregated_rows"]))
     findings.extend(validate_voltage_matrix(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))["findings"])
     findings.extend(validate_voltage_completeness_independently(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", [])))
+    auxiliary = validate_auxiliary_sections(result["aggregated_rows"], role_overrides=result.get("auxiliary_role_overrides", []))
+    auxiliary_independent = audit_auxiliary_sections_independently(result["aggregated_rows"], role_overrides=result.get("auxiliary_role_overrides", []))
+    # WARN remains visible in the audit report but does not block release.
+    findings.extend(x for x in auxiliary["findings"] if x.get("severity") in {"BLOCK", "HOLD"})
+    findings.extend(x for x in auxiliary_independent if x.get("severity") in {"BLOCK", "HOLD"})
     for group in result["aggregated_rows"]: findings.extend(validate_required_structure(group["model"]))
     reverse = reverse_audit(source, output)
     if reverse["status"] != "PASS": findings.extend(reverse["findings"])
@@ -52,6 +59,7 @@ def _regression_smoke(_result):
 def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     result = Executor().execute(lambda: core.run_pipeline(payload))
     result["voltage_overrides"] = payload.get("voltage_overrides", [])
+    result["auxiliary_role_overrides"] = payload.get("auxiliary_role_overrides", [])
     loop = run_iterative_loop(result, [("mandatory_release_validators", _validation_findings)], _regression_smoke,
                               LoopConfig(max_iterations=4,max_no_improvement_rounds=2))
     status = loop.status
@@ -71,10 +79,12 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     reverse = reverse_audit(source, output)
     voltage = validate_voltage_matrix(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))
     voltage_independent = validate_voltage_completeness_independently(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))
+    auxiliary = validate_auxiliary_sections(result["aggregated_rows"], role_overrides=result.get("auxiliary_role_overrides", []))
+    auxiliary_independent = audit_auxiliary_sections_independently(result["aggregated_rows"], role_overrides=result.get("auxiliary_role_overrides", []))
     registry_alignment = audit_runtime_alignment()
     golden_audit = audit_golden_dataset()
     result["validation"] = {"status":"PASS" if status == "RELEASED" else status,
-        "voltage_matrix":voltage,"voltage_independent_findings":voltage_independent,"rule_registry_alignment":registry_alignment,"golden_dataset_audit":golden_audit,
+        "voltage_matrix":voltage,"voltage_independent_findings":voltage_independent,"auxiliary_section_audit":auxiliary,"auxiliary_section_independent_findings":auxiliary_independent,"rule_registry_alignment":registry_alignment,"golden_dataset_audit":golden_audit,
         "rule_coverage":coverage,"independent_findings":independent,"reverse_audit":reverse,
         "findings":loop.state.unresolved_issues,"regression_results":loop.state.regression_results}
     return result

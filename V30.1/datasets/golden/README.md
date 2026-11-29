@@ -25,6 +25,10 @@ Only `ADJUDICATED` cases enter scored golden evaluation. Baseline characterizati
 
 - `GOLD-IMG-20261128-001`: 17 source rows, 10 canonical output rows, user-confirmed voltage/profile and 100m roll conversion. Public fixture uses anonymized equipment labels. The decision applies only to this image case, not as a global rule.
 
+## Executable integrity gate
+
+`v30core.validation.golden_dataset_audit` validates source hashes and manifest linkage, adjudication status and decision evidence, unique source row IDs, canonical model/unit aggregation keys and Decimal output totals. The audit runs as a mandatory V30.1 release check. Manifest source IDs must be unique; one source image has one current adjudication record, with its history represented in version control rather than duplicate conflicting rows.
+
 ## Required invariants
 
 - Preserve exact raw input and source message IDs or upload reference.

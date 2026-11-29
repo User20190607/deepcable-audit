@@ -50,7 +50,7 @@ class AuxiliarySectionValidatorTests(unittest.TestCase):
 
     def test_oversized_warns_without_failing_or_rewriting(self):
         model = "ZC-YJV-0.6/1kV 3×150+2×95"
-        result = validate_auxiliary_sections([{"model":model}])
+        result = validate_auxiliary_sections([{"model":model,"auxiliary_conductor_roles":["N","PE"]}])
         self.assertEqual(result["status"], "WARN")
         self.assertEqual(result["findings"][0]["code"], "AUX_SECTION_OVERSIZED")
         self.assertEqual(result["findings"][0]["required_auxiliary_section"], "70")

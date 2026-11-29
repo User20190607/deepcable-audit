@@ -1,4 +1,5 @@
 import unittest
+from decimal import Decimal
 from v30core.validation.voltage_matrix import (
     validate_voltage_matrix, identify_voltage_family, _section
 )
@@ -101,7 +102,7 @@ class VoltageMatrixTests(unittest.TestCase):
         self.assertEqual(result["findings"][0]["code"], "VOLTAGE_POWER_SMALL_SECTION_HOLD")
 
     def test_auxiliary_section_does_not_replace_main_section(self):
-        self.assertEqual(_section("ZC-YJV-0.6/1kV 4×1.0+1×0.75").as_tuple(), (1, 0, 0))
+        self.assertEqual(_section("ZC-YJV-0.6/1kV 4×1.0+1×0.75"), Decimal("1.0"))
 
     def test_weak_current_does_not_receive_power_voltage(self):
         result = self.check("CAT6")

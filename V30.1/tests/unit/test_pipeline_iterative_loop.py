@@ -67,6 +67,7 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertIn("WDZBN-RYS-B1-300/300V 2×1.5\tm\t24170.3",result["tsv5"])
         self.assertNotIn("2×2×",result["tsv5"])
         self.assertEqual(result["validation"]["twisted_pair_independent_findings"],[])
+        self.assertEqual(result["validation"]["model_quantity_separation_findings"],[])
 
     def test_independent_validator_blocks_nested_2x2_model_at_release_gate(self):
         original=core.run_pipeline
@@ -82,4 +83,16 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertEqual(result["release_gate"]["status"],"BLOCKED")
         self.assertIsNone(result["tsv5"])
         self.assertIn("INDEPENDENT_TWISTED_MODEL_STRUCTURE_INVALID",{x.get("code") for x in result["validation"]["findings"]})
+    def test_cross_field_model_quantity_audit_mutation_blocks_release(self):
+        original=core.run_pipeline
+        def corrupt_audit(payload):
+            result=original(payload)
+            result["source_rows"][0]["model_rule_audit"]["factor"]="2"
+            return result
+        payload={"batch_id":"REG-MODEL-QUANTITY-SEPARATION-BAD","rows":[{"row_id":"A1","model":"ZC-YJV-0.6/1kV 1×2.5","quantity":"10","unit":"m"}]}
+        with patch("v30core.pipeline.core.run_pipeline",side_effect=corrupt_audit):
+            result=run_pipeline(payload)
+        self.assertEqual(result["release_gate"]["status"],"BLOCKED")
+        self.assertIsNone(result["tsv5"])
+        self.assertIn("MODEL_RULE_MUTATES_QUANTITY_FIELD",{x.get("code") for x in result["validation"]["findings"]})
 if __name__=="__main__": unittest.main()

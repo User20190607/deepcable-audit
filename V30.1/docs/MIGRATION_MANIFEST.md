@@ -61,6 +61,15 @@
 - [ ] Optional model planner adapter behind strict schema validation
 - [ ] Production telemetry, idempotency and recovery tests
 
+### Level 3 Research — Recurrent Computation and KV Memory
+- [x] Three-layer research model documented: shared-parameter loop, extra computation depth, recurrent KV-state reuse.
+- [x] Model-level loop distinguished from external Agent Loop.
+- [x] KV cache/memory distinguished from explicit Experience Memory and Context Router.
+- [x] Evaluation and safety criteria documented; implementation deferred.
+- [ ] Complete and measure Level-2 end-to-end workflow before Level-3 experiments.
+- [ ] Establish non-looped vs shared-weight looped Transformer baselines.
+- [ ] Run controlled KV-state reuse ablations with memory, latency and quality measurements.
+
 ### P1 Experience Memory
 - [ ] Append-only correction event
 - [ ] Candidate status and reviewer decision
@@ -95,4 +104,5 @@
 - The beta2 rulebook has **not** yet been migrated into the canonical registry. Its legacy sections remain archived and authoritative until individually reviewed.
 - P0-B is partially complete: beta2 defects are reproducibly characterized in CI; one image-backed golden case has been user-adjudicated; broader corpus and candidate-fix tests remain outstanding.
 - Level 2 initial kernel committed under `V30.1/v30core/agent_loop.py`; five tests cover orchestration mechanics. This is not yet a connected autonomous cable-processing agent.
+- Level 3 recurrent computation/KV-state roadmap documented under `V30.1/docs/RECURRENT_COMPUTATION_AND_KV_MEMORY_ROADMAP.md`; no model-level loop or recurrent KV Memory is implemented in the current runtime.
 - No production-ready claim is made.

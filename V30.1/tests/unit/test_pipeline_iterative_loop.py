@@ -7,7 +7,7 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         result=run_pipeline({"batch_id":"REG-PREFIX-001","rows":[{"row_id":"RYY-1","model":"RYY2×1.0","quantity":"100","unit":"m"}]})
         loop=result["iterative_loop"]
         self.assertEqual(result["validation"]["rule_registry_alignment"]["status"],"PASS")
-        self.assertEqual(result["validation"]["rule_registry_alignment"]["runtime_rule_count"],37)
+        self.assertEqual(result["validation"]["rule_registry_alignment"]["runtime_rule_count"],39)
         self.assertEqual(result["validation"]["golden_dataset_audit"]["status"],"PASS")
         self.assertEqual(result["release_gate"]["status"],"BLOCKED")
         self.assertIsNone(result["tsv5"])

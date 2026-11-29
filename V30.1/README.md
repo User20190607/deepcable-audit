@@ -5,3 +5,5 @@
 - P0-C release gate now checks runtime registry alignment and golden corpus integrity in addition to voltage, prefix, structure and reverse-lineage validators. These checks validate repository consistency; they do not establish statistical model accuracy or certify every cable standard.
 
 - PEN / N / PE: mandatory prompt module, two canonical Registry rules, Decimal deterministic validator, independent validator, six Golden Regression vectors and Release Gate integration are now added. See `docs/PEN_N_PE_AUXILIARY_SECTION_AUDIT.md`. True PEN is kept separate from N+PE; PEN remains HOLD until dedicated standards/design criteria are verified. The user-confirmed auxiliary section table is not misrepresented as verbatim national-standard text.
+
+- Four-core twisted-pair conversion is now split into two independently registered rules: model structure (`4×S` → `2×S`) and quantity multiplier (Decimal ×2). The independent validator, four-case Golden Regression Dataset and release gate are integrated. See `docs/TWISTED_PAIR_RULE_SEPARATION.md`.

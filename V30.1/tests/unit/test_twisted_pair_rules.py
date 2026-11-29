@@ -12,7 +12,7 @@ class TwistedPairRuleSeparationTests(unittest.TestCase):
         cases = [
             ("WDZBN-B1-RYS-4×1.5", "WDZBN-RYS-B1-300/300V 2×1.5"),
             ("WDZCN-B1-RYJS-4×1.5", "WDZCN-RYJS-B1-300/300V 2×1.5"),
-            ("WDZBN-B1-RVS-4×1.0", "WDZBN-RVS-B1-300/300V 2×1"),
+            ("WDZBN-B1-RVS-4×1.0", "WDZBN-RVS-B1-300/300V 2×1.0"),
         ]
         for raw, expected in cases:
             with self.subTest(raw=raw):

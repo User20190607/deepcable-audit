@@ -63,9 +63,9 @@ class Beta2BaselineRegressionTests(unittest.TestCase):
         self.assertNotIn("FRACTIONAL_METRE", {f["code"] for f in result["findings"]})
         self.assertEqual(result["status"], "PASS")
 
-    def test_007_chinese_metre_alias_is_not_normalized(self):
+    def test_007_chinese_metre_alias_normalizes_to_international_symbol(self):
         result = process_row(row("YJV 0.6/1kV 3×50", "45.6", "米"))
-        self.assertEqual(result["unit"], "米")
+        self.assertEqual(result["unit"], "m")
         self.assertEqual(result["status"], "PASS")
 
     def test_008_hundred_metre_unit_is_not_converted(self):

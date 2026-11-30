@@ -78,6 +78,33 @@ def audit_golden_dataset(root: str | Path | None = None) -> dict[str, Any]:
     except (OSError, json.JSONDecodeError) as exc:
         findings.append({"code":"GOLDEN_TWISTED_PAIR_DATASET_INVALID", "detail":str(exc)})
 
+    quantity_evidence_regression_case_count = 0
+    quantity_evidence_path = base / "regression" / "quantity_evidence.json"
+    try:
+        quantity_evidence_data = json.loads(quantity_evidence_path.read_text(encoding="utf-8"))
+        quantity_cases = quantity_evidence_data.get("cases", [])
+        quantity_ids = [str(x.get("case_id", "")) for x in quantity_cases]
+        if len(quantity_ids) != len(set(quantity_ids)):
+            findings.append({"code":"GOLDEN_QUANTITY_EVIDENCE_CASE_ID_DUPLICATE"})
+        for item in quantity_cases:
+            try:
+                parts = [Decimal(str(v)) for v in item["components"]]
+                stated = Decimal(str(item["stated_total"]))
+                source_total = Decimal(str(item["source_quantity"]))
+                if not parts or any((not v.is_finite()) or v < 0 for v in parts) or not stated.is_finite() or not source_total.is_finite():
+                    raise InvalidOperation
+                actual = sum(parts, Decimal("0"))
+                expected = "PASS" if actual == stated == source_total else "BLOCK"
+                if item.get("expected_status") != expected:
+                    findings.append({"code":"GOLDEN_QUANTITY_EVIDENCE_EXPECTATION_MISMATCH","case_id":item.get("case_id"),"actual":expected,"expected":item.get("expected_status")})
+            except (KeyError, TypeError, ValueError, InvalidOperation) as exc:
+                findings.append({"code":"GOLDEN_QUANTITY_EVIDENCE_CASE_INVALID","case_id":item.get("case_id"),"detail":str(exc)})
+        quantity_evidence_regression_case_count = len(quantity_cases)
+        if quantity_evidence_regression_case_count < 4:
+            findings.append({"code":"GOLDEN_QUANTITY_EVIDENCE_CASES_INSUFFICIENT"})
+    except (OSError, json.JSONDecodeError) as exc:
+        findings.append({"code":"GOLDEN_QUANTITY_EVIDENCE_DATASET_INVALID","detail":str(exc)})
+
     checked_cases = []
     for case_path in cases:
         try:
@@ -145,4 +172,5 @@ def audit_golden_dataset(root: str | Path | None = None) -> dict[str, Any]:
             "source_count":len(sources),"case_count":len(checked_cases),
             "auxiliary_regression_case_count":regression_case_count,
             "twisted_pair_regression_case_count":twisted_pair_regression_case_count,
+            "quantity_evidence_regression_case_count":quantity_evidence_regression_case_count,
             "checked_cases":checked_cases}

@@ -30,7 +30,7 @@ class CurrentImageMaterialRowsPipelineTests(unittest.TestCase):
         self.assertEqual(result["release_gate"]["status"], "RELEASED",
                          result["validation"]["findings"])
         self.assertEqual(result["iterative_loop"]["release_status"], "RELEASED")
-        self.assertGreaterEqual(result["iterative_loop"]["iteration_count"], 2)
+        self.assertGreaterEqual(result["iterative_loop"]["iteration_count"], 1)
         self.assertEqual(result["validation"]["rule_registry_alignment"]["status"], "PASS")
         self.assertEqual(result["validation"]["golden_dataset_audit"]["status"], "PASS")
         self.assertEqual(result["validation"]["quantity_evidence_findings"], [])

@@ -113,4 +113,11 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertIsNone(result["tsv5"])
         self.assertIn("QUANTITY_EVIDENCE_SUM_MISMATCH",{x.get("code") for x in result["validation"]["findings"]})
         self.assertGreaterEqual(result["iterative_loop"]["iteration_count"],2)
+    def test_quantity_evidence_required_but_missing_holds_release(self):
+        payload={"batch_id":"REG-QUANTITY-EVIDENCE-MISSING","rows":[{"row_id":"Q2","model":"ZC-YJV-0.6/1kV 1×2.5","quantity":"64","unit":"m","quantity_evidence_required":True}]}
+        result=run_pipeline(payload)
+        self.assertEqual(result["release_gate"]["status"],"BLOCKED")
+        self.assertIsNone(result["tsv5"])
+        self.assertIn("QUANTITY_EVIDENCE_MISSING",{x.get("code") for x in result["validation"]["findings"]})
+        self.assertGreaterEqual(result["iterative_loop"]["iteration_count"],2)
 if __name__=="__main__": unittest.main()

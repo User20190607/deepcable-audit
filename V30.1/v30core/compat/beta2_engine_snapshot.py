@@ -251,7 +251,8 @@ def process_row(src: dict[str, Any], mappings: Optional[list[dict[str, Any]]] = 
     findings = validate_ast(ast)
     quantity = decimal(src.get("quantity"))
     original_quantity, original_unit = quantity, str(src.get("unit", "m")).strip()
-    unit, pack_length = original_unit, src.get("pack_length_m")
+    # Canonicalize length-unit aliases for final procurement output while retaining original_unit for audit.
+    unit, pack_length = ({"米": "m", "M": "m", "m": "m"}.get(original_unit, original_unit)), src.get("pack_length_m")
     if unit in {"扎", "捆"}:
         quantity *= decimal(pack_length if pack_length is not None else default_bale_length, "pack_length_m")
         unit = "m"

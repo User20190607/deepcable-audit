@@ -1509,7 +1509,8 @@
         "test_quantity_evidence_audit.py::test_decimal_components_are_exact",
         "test_quantity_evidence_audit.py::test_source_lineage_must_preserve_evidence",
         "test_pipeline_iterative_loop.py::test_quantity_breakdown_evidence_is_preserved_and_passes_loop",
-        "test_pipeline_iterative_loop.py::test_quantity_breakdown_mismatch_blocks_loop_and_tsv"
+        "test_pipeline_iterative_loop.py::test_quantity_breakdown_mismatch_blocks_loop_and_tsv",
+        "test_pipeline_iterative_loop.py::test_quantity_evidence_required_but_missing_holds_release"
       ],
       "version": 1,
       "runtime": {

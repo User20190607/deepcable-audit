@@ -1,0 +1,51 @@
+{
+  "dataset_id": "QUANTITY-EVIDENCE-REGRESSION-001",
+  "version": "1.0",
+  "description": "Golden cases for source quantity breakdown arithmetic and source reconciliation. Values are test fixtures, not customer data.",
+  "cases": [
+    {
+      "case_id": "QE-36-28-64",
+      "components": [
+        "36",
+        "28"
+      ],
+      "stated_total": "64",
+      "source_quantity": "64",
+      "unit": "m",
+      "expected_status": "PASS"
+    },
+    {
+      "case_id": "QE-DECIMAL-64",
+      "components": [
+        "36.125",
+        "27.875"
+      ],
+      "stated_total": "64",
+      "source_quantity": "64",
+      "unit": "m",
+      "expected_status": "PASS"
+    },
+    {
+      "case_id": "QE-SUM-MISMATCH",
+      "components": [
+        "36",
+        "27"
+      ],
+      "stated_total": "64",
+      "source_quantity": "64",
+      "unit": "m",
+      "expected_status": "BLOCK"
+    },
+    {
+      "case_id": "QE-SOURCE-MISMATCH",
+      "components": [
+        "36",
+        "28"
+      ],
+      "stated_total": "64",
+      "source_quantity": "63",
+      "unit": "m",
+      "expected_status": "BLOCK"
+    }
+  ]
+}

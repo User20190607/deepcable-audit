@@ -45,3 +45,7 @@ The current generic Loop supports authorized metadata patches and repeats mandat
 ## Tests
 
 `tests/unit/test_transformation_separation_validator.py` verifies independent audit contracts, cross-field mutation rejection, Decimal arithmetic and lineage integrity. Runtime alignment registers this global rule and its executable test references.
+
+## Quantity breakdown evidence is a mandatory Loop validator
+
+`QUANTITY-EVIDENCE-AUDIT-001` is registered globally. Each source row may carry `quantity_evidence` with `components`, `operator=sum`, `stated_total`, optional original `unit`, `source_type` and `source_ref`. If a visible calculation has been identified, set `quantity_evidence_required=true`; missing or unreadable evidence remains HOLD. The deterministic and independent Decimal validators run in every mandatory release-validation iteration. They reconcile component sum, stated total and original source quantity, then verify evidence survives aggregation exactly once. Any arithmetic mismatch or broken lineage blocks TSV-5. Re-execution never edits the original evidence.

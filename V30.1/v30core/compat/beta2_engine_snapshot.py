@@ -279,6 +279,8 @@ def process_row(src: dict[str, Any], mappings: Optional[list[dict[str, Any]]] = 
         "model_rule_audit":model_rule_audit,
         "quantity_before_twisted_pair_multiplier":fmt(quantity_before_twisted_pair_multiplier),
         "quantity_rule_audit":quantity_rule_audit,
+        "quantity_evidence":src.get("quantity_evidence"),
+        "quantity_evidence_required":bool(src.get("quantity_evidence_required", False)),
         "mapping_audit":({"source_model":raw,"target_model":working,"authorization_ref":mapping["authorization_ref"],"scope":mapping.get("scope",scope)} if mapping else None)
     }
 
@@ -312,6 +314,8 @@ def aggregate_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                                  "quantity_after_conversion":row["quantity"],
                                  "model_rule_audit":row["model_rule_audit"],
                                  "quantity_rule_audit":row["quantity_rule_audit"],
+                                 "quantity_evidence":row.get("quantity_evidence"),
+                                 "quantity_evidence_required":row.get("quantity_evidence_required", False),
                                  "color":row["color"]})
         for f in row["findings"]:
             if f not in g["findings"]: g["findings"].append(f)

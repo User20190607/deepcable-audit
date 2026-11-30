@@ -56,3 +56,8 @@ Only `ADJUDICATED` cases enter scored golden evaluation. Baseline characterizati
 ## Four-core twisted-pair regression
 
 `regression/twisted_pair_4core.json` is the golden regression dataset for the two independent rules `CABLE-TWISTED-4CORE-MODEL-001` and `CABLE-TWISTED-4CORE-QUANTITY-002`. It covers RYS, RYJS and RVS 4-core inputs plus a 2-core no-op control. Expected model notation is `2×S`; expected quantity factor is 2 only for the 4-core source. Nested `2×2×S` is forbidden.
+
+
+## Quantity breakdown evidence regression
+
+`regression/quantity_evidence.json` is the Golden Regression Dataset for source quantity calculation evidence. It includes `36+28=64` PASS, exact Decimal component addition, a component-sum mismatch and a source-quantity mismatch. Runtime integrity is checked by `golden_dataset_audit`; actual validator behavior is tested by `test_quantity_evidence_audit.py` and the mandatory pipeline release-gate tests. Evidence schema: `components`, `operator=sum`, `stated_total`, optional `unit`, `source_type`, and `source_ref`. When `quantity_evidence_required=true`, missing evidence is HOLD. Both deterministic and independent validators must pass.

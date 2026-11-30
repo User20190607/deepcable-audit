@@ -95,4 +95,22 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertEqual(result["release_gate"]["status"],"BLOCKED")
         self.assertIsNone(result["tsv5"])
         self.assertIn("MODEL_RULE_MUTATES_QUANTITY_FIELD",{x.get("code") for x in result["validation"]["findings"]})
+    def test_quantity_breakdown_evidence_is_preserved_and_passes_loop(self):
+        evidence={"components":["36","28"],"operator":"sum","stated_total":"64","unit":"m","source_type":"handwritten_calculation","source_ref":"image-row-2"}
+        payload={"batch_id":"REG-QUANTITY-EVIDENCE-GOOD","rows":[{"row_id":"Q2","model":"ZC-YJV-0.6/1kV 1×2.5","quantity":"64","unit":"m","quantity_evidence":evidence,"quantity_evidence_required":True}]}
+        result=run_pipeline(payload)
+        self.assertEqual(result["release_gate"]["status"],"RELEASED")
+        self.assertEqual(result["validation"]["quantity_evidence_findings"],[])
+        self.assertEqual(result["validation"]["quantity_evidence_independent_findings"],[])
+        self.assertEqual(result["source_rows"][0]["quantity_evidence"],evidence)
+        self.assertEqual(result["aggregated_rows"][0]["source_rows"][0]["quantity_evidence"],evidence)
+
+    def test_quantity_breakdown_mismatch_blocks_loop_and_tsv(self):
+        evidence={"components":["36","27"],"operator":"sum","stated_total":"64","unit":"m","source_type":"handwritten_calculation","source_ref":"image-row-2"}
+        payload={"batch_id":"REG-QUANTITY-EVIDENCE-BAD","rows":[{"row_id":"Q2","model":"ZC-YJV-0.6/1kV 1×2.5","quantity":"64","unit":"m","quantity_evidence":evidence,"quantity_evidence_required":True}]}
+        result=run_pipeline(payload)
+        self.assertEqual(result["release_gate"]["status"],"BLOCKED")
+        self.assertIsNone(result["tsv5"])
+        self.assertIn("QUANTITY_EVIDENCE_SUM_MISMATCH",{x.get("code") for x in result["validation"]["findings"]})
+        self.assertGreaterEqual(result["iterative_loop"]["iteration_count"],2)
 if __name__=="__main__": unittest.main()

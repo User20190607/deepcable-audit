@@ -1469,6 +1469,57 @@
         "module": "v30core.validation.transformation_separation_validator",
         "symbol": "validate_model_quantity_separation"
       }
+    },
+    {
+      "rule_id": "QUANTITY-EVIDENCE-AUDIT-001",
+      "name": "Source quantity breakdown evidence audit",
+      "domain": "quantity_evidence",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "applies_to": "rows with supplied quantity calculation evidence"
+      },
+      "constraint": {
+        "calculation": "sum(components) == stated_total == original_source_quantity",
+        "arithmetic": "Decimal",
+        "evidence_schema": {
+          "components": "decimal string array",
+          "operator": "sum",
+          "stated_total": "decimal string",
+          "unit": "optional original unit",
+          "source_type": "evidence origin",
+          "source_ref": "source row or image reference"
+        },
+        "required_when": "quantity_evidence_required=true",
+        "preserve_source_lineage": true,
+        "independent_validator_required": true,
+        "mandatory_iterative_loop": true
+      },
+      "source": {
+        "type": "user_confirmed_workflow_requirement",
+        "reference": "User instruction to include quantity detail audit in mandatory V30.1 Loop"
+      },
+      "tests": [
+        "test_quantity_evidence_audit.py::test_36_plus_28_equals_64_passes_both_validators",
+        "test_quantity_evidence_audit.py::test_component_sum_mismatch_blocks",
+        "test_quantity_evidence_audit.py::test_evidence_total_must_match_source_quantity",
+        "test_quantity_evidence_audit.py::test_required_evidence_cannot_be_missing",
+        "test_quantity_evidence_audit.py::test_decimal_components_are_exact",
+        "test_quantity_evidence_audit.py::test_source_lineage_must_preserve_evidence",
+        "test_pipeline_iterative_loop.py::test_quantity_breakdown_evidence_is_preserved_and_passes_loop",
+        "test_pipeline_iterative_loop.py::test_quantity_breakdown_mismatch_blocks_loop_and_tsv"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.quantity_evidence_validator",
+        "symbol": "validate_quantity_evidence"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.quantity_evidence_independent_validator",
+        "symbol": "audit_quantity_evidence_independently"
+      }
     }
   ]
 }

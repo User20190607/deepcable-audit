@@ -10,7 +10,7 @@ class QuantityEvidenceAuditTests(unittest.TestCase):
                  "source_ref": "image-row-2"}
         row = {"row_id": "Q2", "original_quantity": source, "original_unit": "m",
                "quantity_evidence": proof, "quantity_evidence_required": required}
-        link = {"row_id": "Q2", "quantity_evidence": proof}
+        link = {"row_id": "Q2", "quantity_evidence": {"components": list(proof["components"]), **{k:v for k,v in proof.items() if k != "components"}}}
         return [row], [{"model": "ZC-YJV-0.6/1kV 3×50+2×25", "source_rows": [link]}]
 
     def test_36_plus_28_equals_64_passes_both_validators(self):

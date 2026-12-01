@@ -184,4 +184,4 @@ def validate_auxiliary_sections(
     else:
         status = "PASS"
     return {"status": status, "checks": checks, "findings": findings,
-            "checked_count": len(checks), "table_version": "V30.1-AUX-SECTION-1.1-ADVISORY"}
+            "checked_count": len(checks), "table_version": "V30.1-AUX-SECTION-1.2-REVIEW-GATE"}

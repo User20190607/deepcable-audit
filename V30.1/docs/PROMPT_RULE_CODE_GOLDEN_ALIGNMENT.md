@@ -77,3 +77,11 @@ Latest verified workflow: 54 unit tests and 29 regression tests passed.
 ## PEN / N / PE rule migration (2026-11-29)
 
 The mandatory prompt module `prompts/V30.1_MASTER_PROMPT_PEN_N_PE.md` has been added. Canonical Registry now includes `CABLE-AUX-SECTION-TABLE-001` and `CABLE-PEN-IDENTITY-001`. The Decimal deterministic validator and separately implemented independent validator are integrated into the iterative release pipeline. Six Golden Regression vectors cover PASS/BLOCK/WARN/HOLD. Runtime alignment now covers 39 rules and 51 test references. BLOCK/HOLD suppress TSV-5; WARN is retained in the validation report without automatic model correction. True PEN remains HOLD until its dedicated current-standard and design criteria are configured; the user's N/PE auxiliary table is not used to certify PEN.
+
+
+## User-confirmed YJY prefix completion and product mappings (2026-12-01)
+
+- The YJY power-cable family receives a WDZ prefix when the source omits the low-smoke halogen-free prefix, while preserving the source fire grade: bare `YJY` → `WDZ-YJY`; `N-YJY` → `WDZN-YJY`; `ZA-YJY` → `WDZA-YJY`; `ZAN-YJY` → `WDZAN-YJY`; `ZB-YJY` → `WDZB-YJY`; `ZC-YJY` → `WDZC-YJY`.
+- User-confirmed product-code corrections: `YJRV` → `YJVR`; `YJ(F)E` → `WDZ-YJ(F)Y`; `YJFER` → `YJ(F)YR`; `YJY22` → `YJY23` followed by the applicable WDZ-prefix completion.
+- Existing `N-NH` → `N-` preprocessing remains in place. `N-YJLV` is a valid user-confirmed product family and must not be blocked solely for its aluminium conductor.
+- Every transformation is model-only; it must not alter quantity, unit, source order or row lineage. The YJY prefix policy is registered, independently checked by source-row lineage and covered by positive/negative regression cases.

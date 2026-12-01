@@ -38,13 +38,21 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertIsNone(result["tsv5"])
         self.assertIn("GOLDEN_DATASET_AUDIT_BLOCK", result["release_gate"]["errors"])
 
-    def test_auxiliary_common_pairing_deviation_warns_without_blocking(self):
-        payload={"batch_id":"PEN-AUX-REFERENCE-WARN","rows":[{"row_id":"A1","model":"ZC-YJV-0.6/1kV 3×240+2×95","quantity":"10","unit":"m"}],
+    def test_auxiliary_below_common_pairing_holds_release(self):
+        payload={"batch_id":"PEN-AUX-REFERENCE-HOLD","rows":[{"row_id":"A1","model":"ZC-YJV-0.6/1kV 3×240+2×95","quantity":"10","unit":"m"}],
                  "auxiliary_role_overrides":[{"target_model":"ZC-YJV-0.6/1kV 3×240+2×95","roles":["N","PE"],"authorization_ref":"USER-CONFIRMED-N-PE"}]}
         result=run_pipeline(payload)
-        self.assertEqual(result["release_gate"]["status"],"RELEASED")
-        self.assertIsNotNone(result["tsv5"])
-        self.assertIn("AUX_SECTION_BELOW_COMMON_REFERENCE", {x.get("code") for x in result["validation"]["auxiliary_section_audit"]["findings"]})
+        self.assertEqual(result["release_gate"]["status"],"BLOCKED")
+        self.assertIsNone(result["tsv5"])
+        self.assertIn("AUX_SECTION_BELOW_COMMON_REFERENCE", {x.get("code") for x in result["validation"]["findings"]})
+
+    def test_four_by_ten_plus_one_by_four_is_held_by_auxiliary_gate(self):
+        payload={"batch_id":"REG-4X10-1X4-AUX-HOLD","rows":[{"row_id":"AUX-4X10","model":"ZC-YJV-0.6/1kV 4×10+1×4","quantity":"18","unit":"m"}]}
+        result=run_pipeline(payload)
+        self.assertEqual(result["release_gate"]["status"],"BLOCKED")
+        self.assertIsNone(result["tsv5"])
+        self.assertIn("AUX_SECTION_BELOW_COMMON_REFERENCE", {x.get("code") for x in result["validation"]["findings"]})
+        self.assertIn("INDEPENDENT_AUX_SECTION_BELOW_COMMON_REFERENCE", {x.get("code") for x in result["validation"]["findings"]})
 
     def test_three_plus_two_without_roles_holds_tsv_release(self):
         payload={"batch_id":"PEN-AUX-ROLE-HOLD","rows":[{"row_id":"A1","model":"ZC-YJV-0.6/1kV 3×35+2×16","quantity":"10","unit":"m"}]}
@@ -60,6 +68,15 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertEqual(result["validation"]["auxiliary_section_audit"]["status"],"WARN")
         self.assertIn("AUX_SECTION_OVERSIZED", {x.get("code") for x in result["validation"]["auxiliary_section_audit"]["findings"]})
         self.assertEqual(result["validation"]["auxiliary_section_audit"]["checks"][0]["model"],payload["rows"][0]["model"])
+
+    def test_bvr_rolls_convert_to_metres_with_100m_default(self):
+        result=run_pipeline({"batch_id":"REG-BVR-ROLL-100M","rows":[{"row_id":"BVR-6-ROLL","model":"BVR 1×6","quantity":"4","unit":"卷"}]})
+        self.assertEqual(result["release_gate"]["status"],"RELEASED")
+        self.assertIn("BVR-450/750V 1×6\\tm\\t400",result["tsv5"])
+        source=result["aggregated_rows"][0]["source_rows"][0]
+        self.assertEqual(source["original_quantity"],"4")
+        self.assertEqual(source["original_unit"],"卷")
+        self.assertEqual(source["quantity_after_conversion"],"400")
 
     def test_four_core_twisted_pair_pipeline_emits_2core_model_and_doubled_quantity(self):
         result=run_pipeline({"batch_id":"REG-TWISTED-4CORE-GOOD","rows":[{"row_id":"RYS-4","model":"WDZBN-B1-RYS-4×1.5","quantity":"12085.15","unit":"m"}]})

@@ -108,6 +108,10 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     separation_findings = validate_model_quantity_separation(result["source_rows"], result["aggregated_rows"])
     quantity_evidence_findings = validate_quantity_evidence(result["source_rows"], result["aggregated_rows"])
     quantity_evidence_independent = audit_quantity_evidence_independently(result["source_rows"], result["aggregated_rows"])
+    nominal_sizes = validate_conductor_nominal_sizes(result["aggregated_rows"])
+    auxiliary_sizing_reference = validate_auxiliary_core_sizing(result["aggregated_rows"])
+    nominal_independent = audit_nominal_sizes_independently(result["aggregated_rows"])
+    auxiliary_sizing_independent = audit_auxiliary_pairings_independently(result["aggregated_rows"])
     registry_alignment = audit_runtime_alignment()
     golden_audit = audit_golden_dataset()
     result["validation"] = {"status":"PASS" if status == "RELEASED" else status,

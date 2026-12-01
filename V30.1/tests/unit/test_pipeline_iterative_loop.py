@@ -69,6 +69,31 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertIn("AUX_SECTION_OVERSIZED", {x.get("code") for x in result["validation"]["auxiliary_section_audit"]["findings"]})
         self.assertEqual(result["validation"]["auxiliary_section_audit"]["checks"][0]["model"],payload["rows"][0]["model"])
 
+    def test_handwritten_image_batch_voltage_units_and_auxiliary_audit(self):
+        payload={"batch_id":"IMG-HANDWRITTEN-20261201","rows":[
+            {"row_id":"IMG-01","model":"ZC-YJV 3×35+2×16","quantity":"55","unit":"m"},
+            {"row_id":"IMG-02","model":"ZC-YJV 3×16+2×10","quantity":"10","unit":"m"},
+            {"row_id":"IMG-03","model":"ZC-YJV 4×10+1×4","quantity":"18","unit":"m"},
+            {"row_id":"IMG-04","model":"BVR 1×6","quantity":"4","unit":"卷"},
+            {"row_id":"IMG-05","model":"BVR 1×4","quantity":"4","unit":"卷"},
+            {"row_id":"IMG-06","model":"BVR 1×2.5","quantity":"2","unit":"卷","remark":"地线"},
+        ]}
+        result=run_pipeline(payload)
+        self.assertEqual(result["release_gate"]["status"],"BLOCKED")
+        self.assertIsNone(result["tsv5"])
+        rows={r["model"]:(r["unit"],r["quantity_decimal"]) for r in result["aggregated_rows"]}
+        self.assertEqual(rows["ZC-YJV-0.6/1kV 3×35+2×16"],("m",55))
+        self.assertEqual(rows["ZC-YJV-0.6/1kV 3×16+2×10"],("m",10))
+        self.assertEqual(rows["ZC-YJV-0.6/1kV 4×10+1×4"],("m",18))
+        self.assertEqual(rows["BVR-450/750V 1×6"],("m",400))
+        self.assertEqual(rows["BVR-450/750V 1×4"],("m",400))
+        self.assertEqual(rows["BVR-450/750V 1×2.5"],("m",200))
+        codes={x.get("code") for x in result["validation"]["findings"]}
+        self.assertIn("AUX_SECTION_BELOW_COMMON_REFERENCE",codes)
+        self.assertIn("INDEPENDENT_AUX_SECTION_BELOW_COMMON_REFERENCE",codes)
+        self.assertIn("AUXILIARY_FUNCTION_UNCONFIRMED",codes)
+        self.assertGreaterEqual(result["iterative_loop"]["iteration_count"],2)
+
     def test_bvr_rolls_convert_to_metres_with_100m_default(self):
         result=run_pipeline({"batch_id":"REG-BVR-ROLL-100M","rows":[{"row_id":"BVR-6-ROLL","model":"BVR 1×6","quantity":"4","unit":"卷"}]})
         self.assertEqual(result["release_gate"]["status"],"RELEASED")

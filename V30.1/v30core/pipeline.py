@@ -17,6 +17,8 @@ from v30core.validation.twisted_pair_independent_validator import audit_four_cor
 from v30core.validation.transformation_separation_validator import validate_model_quantity_separation
 from v30core.validation.quantity_evidence_validator import validate_quantity_evidence
 from v30core.validation.quantity_evidence_independent_validator import audit_quantity_evidence_independently
+from v30core.validation.conductor_nominal_size_validator import validate_conductor_nominal_sizes
+from v30core.validation.auxiliary_core_sizing_validator import validate_auxiliary_core_sizing
 from v30core.iterative_agent_loop import run_iterative_loop, LoopConfig, Executor
 
 def _audit_inputs(result: dict[str, Any]):
@@ -51,6 +53,10 @@ def _validation_findings(result):
     findings.extend(quantity_evidence_findings)
     findings.extend(quantity_evidence_independent)
     findings.extend(twisted_pair_independent)
+    nominal_sizes = validate_conductor_nominal_sizes(result["aggregated_rows"])
+    auxiliary_sizing_reference = validate_auxiliary_core_sizing(result["aggregated_rows"])
+    findings.extend(nominal_sizes["findings"])
+    # Common auxiliary-core pairings are advisory only; never block release.
     # WARN remains visible in the audit report but does not block release.
     findings.extend(x for x in auxiliary["findings"] if x.get("severity") in {"BLOCK", "HOLD"})
     findings.extend(x for x in auxiliary_independent if x.get("severity") in {"BLOCK", "HOLD"})
@@ -100,7 +106,7 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
     registry_alignment = audit_runtime_alignment()
     golden_audit = audit_golden_dataset()
     result["validation"] = {"status":"PASS" if status == "RELEASED" else status,
-        "voltage_matrix":voltage,"voltage_independent_findings":voltage_independent,"auxiliary_section_audit":auxiliary,"auxiliary_section_independent_findings":auxiliary_independent,"twisted_pair_independent_findings":twisted_pair_independent,"model_quantity_separation_findings":separation_findings,"quantity_evidence_findings":quantity_evidence_findings,"quantity_evidence_independent_findings":quantity_evidence_independent,"rule_registry_alignment":registry_alignment,"golden_dataset_audit":golden_audit,
+        "voltage_matrix":voltage,"voltage_independent_findings":voltage_independent,"auxiliary_section_audit":auxiliary,"auxiliary_section_independent_findings":auxiliary_independent,"twisted_pair_independent_findings":twisted_pair_independent,"model_quantity_separation_findings":separation_findings,"quantity_evidence_findings":quantity_evidence_findings,"quantity_evidence_independent_findings":quantity_evidence_independent,"conductor_nominal_size_audit":nominal_sizes,"auxiliary_core_sizing_reference":auxiliary_sizing_reference,"rule_registry_alignment":registry_alignment,"golden_dataset_audit":golden_audit,
         "rule_coverage":coverage,"independent_findings":independent,"reverse_audit":reverse,
         "findings":loop.state.unresolved_issues,"regression_results":loop.state.regression_results}
     return result

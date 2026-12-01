@@ -14,6 +14,7 @@ PREFIX_RULES = {
     "YJY": {"rule_id": "PREFIX-WDZ-YJY", "required_prefix": "SOURCE_GRADE_PRESERVING_WDZ"},
 }
 MODEL_MAPPING_RULES = {
+    "YJE-TO-YJY": {"rule_id": "MODEL-MAP-YJE-TO-YJY", "source_product": "YJE", "target_product": "YJY", "scope": "power_cable_only"},
     "WDZ-YJV-TO-YJY": {
         "rule_id": "MODEL-MAP-WDZ-YJV-TO-YJY",
         "source_prefixes": ("WDZ", "WDZA", "WDZN", "WDZAN", "WDZB"),

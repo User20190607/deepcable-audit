@@ -1,6 +1,6 @@
 {
   "rulebook_id": "V30.1-CANONICAL",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "rules": [
     {
       "rule_id": "VOLT-RVV-300-500",
@@ -1682,6 +1682,47 @@
         "module": "v30core.compat.beta2_engine_snapshot",
         "symbol": "preprocess_model_text",
         "key": "WDZ*_YJV"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.independent_validator",
+        "symbol": "validate_prefixes_independently"
+      }
+    },
+    {
+      "rule_id": "MODEL-MAP-YJE-TO-YJY",
+      "name": "Authorized global YJE to YJY mapping with source-grade prefix completion",
+      "domain": "product_code_mapping",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "product_family": "YJE",
+        "product_scope": "power_cable_only",
+        "match": "exact_product_token"
+      },
+      "constraint": {
+        "target_product": "YJY",
+        "preserve_existing_grade_prefix": true,
+        "complete_wdz_prefix_by_existing_yjy_rule": true,
+        "preserve_voltage_and_core_spec": true,
+        "exclude_similar_products": [
+          "YJ(F)E",
+          "YJFER"
+        ]
+      },
+      "source": {
+        "type": "user_confirmation",
+        "reference": "User explicitly authorized global YJE→YJY and WDZ prefix completion under existing material/fire-grade rules on 2026-12-02."
+      },
+      "tests": [
+        "test_standards_prefixes_armor_and_control.py::test_yje_to_yjy_authorized_mapping_and_prefix_completion"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.compat.beta2_engine_snapshot",
+        "symbol": "preprocess_model_text",
+        "key": "YJE"
       },
       "independent_runtime": {
         "module": "v30core.validation.independent_validator",

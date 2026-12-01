@@ -33,3 +33,11 @@ The YJY product family is PE/polyolefin-sheathed. The prefix completion preserve
 - Independent prefix validation checks each YJY source row against the prefix derived from its source grade and output lineage.
 - Positive, negative, armor-correction and product-mapping cases are included in V30.1 tests.
 - No quantity transformation is coupled to any of these model mappings.
+
+
+## Additional user authorization — 2026-12-02
+
+- Global power-cable mapping: `YJE` → `YJY`.
+- Apply the existing YJY prefix-completion rule after mapping: bare `YJE` receives `WDZ-`; source grades such as `N`, `ZA`, `ZAN`, `ZB`, and `ZC` retain their grade and receive the corresponding `WDZ` prefix; already complete `WDZ*`/`WDU*` prefixes are preserved.
+- Preserve voltage, core count, conductor section, quantity, unit, row order, and source lineage.
+- Exact product-token mapping only; `YJ(F)E` and `YJFER` remain separate mappings.

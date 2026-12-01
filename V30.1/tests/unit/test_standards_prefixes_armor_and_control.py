@@ -104,3 +104,16 @@ class TestStandardsPrefixesArmorAndControl(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_yje_to_yjy_authorized_mapping_and_prefix_completion(self):
+        cases = [
+            ("YJE-0.6/1kV 3*6", "WDZ-YJY-0.6/1kV 3×6"),
+            ("N-YJE-0.6/1kV 4*4", "WDZN-YJY-0.6/1kV 4×4"),
+            ("ZA-YJE-0.6/1kV 3*50", "WDZA-YJY-0.6/1kV 3×50"),
+            ("ZAN-YJE23-0.6/1kV 3*4", "WDZAN-YJY23-0.6/1kV 3×4"),
+            ("WDZB-YJE-0.6/1kV 5*10", "WDZB-YJY-0.6/1kV 5×10"),
+        ]
+        for raw, expected in cases:
+            ast = parse_model(raw)
+            self.assertEqual(ast.unknown_tokens, [], msg=f"{raw}: {ast.unknown_tokens}")
+            self.assertEqual(canonical_model(ast), expected, msg=raw)

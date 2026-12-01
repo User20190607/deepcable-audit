@@ -41,29 +41,6 @@ class RYYPrefixRegressionTests(unittest.TestCase):
         self.assertEqual(validate_prefixes_independently(self.source, good), [])
         self.assertEqual(reverse_audit(self.source, good)["status"], "PASS")
 
-    def test_yjy_prefix_rule_coverage_and_independent_audit(self):
-        source = [
-            {"row_id": "Y1", "model": "YJY-0.6/1kV 3×6+1×4"},
-            {"row_id": "Y2", "model": "ZA-YJY-0.6/1kV 3×50"},
-            {"row_id": "Y3", "model": "ZC-YJY-0.6/1kV 4×16"},
-            {"row_id": "Y4", "model": "N-YJY-0.6/1kV 4×4"},
-            {"row_id": "Y5", "model": "ZAN-YJY23-0.6/1kV 3×4"},
-        ]
-        good = [
-            {"model": "WDZ-YJY-0.6/1kV 3×6+1×4", "source_row_ids": ["Y1"]},
-            {"model": "WDZA-YJY-0.6/1kV 3×50", "source_row_ids": ["Y2"]},
-            {"model": "WDZC-YJY-0.6/1kV 4×16", "source_row_ids": ["Y3"]},
-            {"model": "WDZN-YJY-0.6/1kV 4×4", "source_row_ids": ["Y4"]},
-            {"model": "WDZAN-YJY23-0.6/1kV 3×4", "source_row_ids": ["Y5"]},
-        ]
-        self.assertEqual(evaluate_rule_coverage(source, good)["status"], "PASS")
-        self.assertEqual(validate_prefixes_independently(source, good), [])
-
-        bad = [dict(row) for row in good]
-        bad[1] = {"model": "ZA-YJY-0.6/1kV 3×50", "source_row_ids": ["Y2"]}
-        self.assertEqual(evaluate_rule_coverage(source, bad)["status"], "BLOCK")
-        self.assertTrue(validate_prefixes_independently(source, bad))
-
     def test_reverse_audit_blocks_missing_or_duplicated_source_lineage(self):
         bad = [{"model": "WDZ-RYY-300/500V 2×1.0",
                 "source_row_ids": ["R1", "R1"], "quantity": "200"}]

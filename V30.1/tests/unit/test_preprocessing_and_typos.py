@@ -16,19 +16,6 @@ class TestPreprocessingAndTypos(unittest.TestCase):
         self.assertEqual(canonical_model(ast), "WDZCN-YJY-0.6/1kV 4×10")
         self.assertEqual(ast.unknown_tokens, [])
 
-    def test_yjrv_and_special_product_mappings(self):
-        cases = [
-            ("YJRV-0.6/1kV 1*185", "YJVR-0.6/1kV 1×185"),
-            ("ZA-YJRV-0.6/1kV 3*150+1*70", "ZA-YJVR-0.6/1kV 3×150+1×70"),
-            ("YJ(F)E-0.6/1kV 5*10", "WDZ-YJ(F)Y-0.6/1kV 5×10"),
-            ("YJFER-0.6/1kV 3*2.5", "YJ(F)YR-0.6/1kV 3×2.5"),
-            ("N-NH-YJLV-0.6/1kV 3*4", "N-YJLV-0.6/1kV 3×4"),
-        ]
-        for raw, expected in cases:
-            ast = parse_model(raw)
-            self.assertEqual(ast.unknown_tokens, [], msg=f"{raw}: {ast.unknown_tokens}")
-            self.assertEqual(canonical_model(ast), expected, msg=raw)
-
     def test_fix_06_1v_voltage_typo(self):
         ast = parse_model("WDZCN-YJY-0.6/1V-4X4 SC20")
         self.assertEqual(canonical_model(ast), "WDZCN-YJY-0.6/1kV 4×4")

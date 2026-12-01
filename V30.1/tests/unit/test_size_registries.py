@@ -35,6 +35,16 @@ class SeparateSizeRegistryTests(unittest.TestCase):
         self.assertEqual(result["findings"][0]["severity"],"WARN")
         self.assertEqual(audit_auxiliary_pairings_independently(rows)[0]["severity"],"WARN")
 
+    def test_below_common_auxiliary_pairing_holds_for_review(self):
+        rows=[{"model":"ZC-YJV-0.6/1kV 4×10+1×4","source_row_ids":["IMG-ROW-3"]}]
+        result=validate_auxiliary_core_sizing(rows)
+        self.assertEqual(result["status"],"HOLD",result)
+        self.assertEqual(result["findings"][0]["severity"],"HOLD")
+        self.assertEqual(result["findings"][0]["actual_auxiliary_section_each_mm2"],"4")
+        self.assertEqual(result["findings"][0]["reference_auxiliary_section_each_mm2"],"6")
+        independent=audit_auxiliary_pairings_independently(rows)
+        self.assertEqual(independent[0]["severity"],"HOLD")
+
     def test_unknown_main_size_holds_for_review_not_autocorrect(self):
         rows=[{"model":"ZC-YJV-0.6/1kV 3×500+2×240","source_row_ids":["E"]}]
         result=validate_auxiliary_core_sizing(rows)

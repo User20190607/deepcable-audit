@@ -73,10 +73,12 @@ class Beta2BaselineRegressionTests(unittest.TestCase):
         self.assertEqual(result["unit"], "百米")
         self.assertEqual(result["quantity"], "661")
 
-    def test_009_roll_without_pack_factor_remains_roll(self):
+    def test_009_bvr_roll_without_explicit_pack_factor_defaults_to_100m(self):
         result = process_row(row("BVR-450/750V 1×2.5", "22", "卷"))
-        self.assertEqual(result["unit"], "卷")
-        self.assertEqual(result["quantity"], "22")
+        self.assertEqual(result["unit"], "m")
+        self.assertEqual(result["quantity"], "2200")
+        self.assertEqual(result["original_unit"], "卷")
+        self.assertEqual(result["original_quantity"], "22")
 
     def test_010_mapping_requires_authorization_reference(self):
         mappings = [{

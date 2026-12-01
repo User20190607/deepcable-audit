@@ -13,7 +13,7 @@ class GoldenDatasetAuditTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS", result)
         self.assertEqual(result["source_count"], 4)
         self.assertEqual(result["case_count"], 1)
-        self.assertEqual(result["auxiliary_regression_case_count"], 6)
+        self.assertEqual(result["auxiliary_regression_case_count"], 7)
         self.assertEqual(result["twisted_pair_regression_case_count"], 4)
         self.assertEqual(result["checked_cases"][0]["source_row_count"], 17)
         self.assertEqual(result["checked_cases"][0]["output_row_count"], 10)

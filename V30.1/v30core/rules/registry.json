@@ -1,6 +1,6 @@
 {
   "rulebook_id": "V30.1-CANONICAL",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "rules": [
     {
       "rule_id": "VOLT-RVV-300-500",
@@ -1600,6 +1600,40 @@
       "independent_runtime": {
         "module": "v30core.validation.size_registry_independent_validator",
         "symbol": "audit_auxiliary_pairings_independently"
+      }
+    },
+    {
+      "rule_id": "PREFIX-WDZ-YJY",
+      "name": "Required WDZ prefix for YJY family, preserving source fire grade",
+      "domain": "model_prefix",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "YJY",
+        "product_sheath": "cross-linked polyolefin/PE"
+      },
+      "constraint": {
+        "required_prefix": "WDZ derived from source grade; bare YJY→WDZ; N→WDZN; ZA→WDZA; ZAN→WDZAN; ZB→WDZB; ZC→WDZC"
+      },
+      "source": {
+        "type": "user_confirmation",
+        "reference": "User-confirmed V30.1 reverse-prefix completion rule; 2026-12-01"
+      },
+      "tests": [
+        "test_standards_prefixes_armor_and_control.py::test_yjy_prefix_completion_and_armor_mapping",
+        "test_rule_coverage_reverse_audit.py::test_yjy_prefix_rule_coverage_and_independent_audit"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.rule_coverage",
+        "symbol": "PREFIX_RULES",
+        "key": "YJY"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.independent_validator",
+        "symbol": "validate_prefixes_independently"
       }
     }
   ]

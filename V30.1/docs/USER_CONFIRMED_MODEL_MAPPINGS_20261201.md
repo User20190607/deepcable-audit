@@ -1,0 +1,35 @@
+# User-confirmed model mappings — 2026-12-01
+
+## Scope
+
+These are user-confirmed global model normalization rules for the V30.1 cable-list workflow. They transform model text only. They do not change conductor sections, voltage unless explicitly shown by the mapping, quantities, units, row order, or source-row lineage.
+
+## YJY prefix completion
+
+| Source form | Canonical prefix | Example |
+|---|---|---|
+| `YJY` | `WDZ-` | `WDZ-YJY-0.6/1kV 3×6+1×4` |
+| `N-YJY` | `WDZN-` | `WDZN-YJY-0.6/1kV 4×4` |
+| `ZA-YJY` | `WDZA-` | `WDZA-YJY-0.6/1kV 3×50` |
+| `ZAN-YJY` | `WDZAN-` | `WDZAN-YJY23-0.6/1kV 3×4` |
+| `ZB-YJY` | `WDZB-` | preserve grade and add WDZ |
+| `ZC-YJY` | `WDZC-` | `WDZC-YJY-0.6/1kV 4×16` |
+
+The YJY product family is PE/polyolefin-sheathed. The prefix completion preserves the source fire grade and does not authorize unrelated product families to receive a WDZ prefix.
+
+## Product-code corrections
+
+- `YJRV` → `YJVR` (user-confirmed soft-conductor designation).
+- `YJ(F)E` → `WDZ-YJ(F)Y`.
+- `YJFER` → `YJ(F)YR`.
+- `YJY22` → `YJY23`, followed by the applicable prefix completion.
+- Existing `N-NH` → `N-` preprocessing remains authoritative.
+- `N-YJLV` is a valid user-confirmed fire-resistant aluminium-conductor cable designation; do not reject it solely because its conductor is aluminium.
+
+## Governance and validation
+
+- Rule Registry ID: `PREFIX-WDZ-YJY`.
+- Runtime preprocessing records each applied mapping in `preprocessing_audit`.
+- Independent prefix validation checks each YJY source row against the prefix derived from its source grade and output lineage.
+- Positive, negative, armor-correction and product-mapping cases are included in V30.1 tests.
+- No quantity transformation is coupled to any of these model mappings.

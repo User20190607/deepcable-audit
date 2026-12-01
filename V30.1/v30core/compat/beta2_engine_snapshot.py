@@ -33,7 +33,7 @@ PREFIXES = {
 PRODUCTS = {
     "RYJSP","RYJYP","RYJY","RYJS","RYJP","RYSP","RVVSP","RVVPS","RVVP","RVV","RVSP","RVS","N-RVS","RV",
     "RYYSP","RYYP","RYY","RYS","RYJ","RY",
-    "YJLHV","YJLHY","YJLV","YJLY","YJRV","YJVP","YJ(F)E","YJFE","YJFER","YJV","YJY","VLV","VV","YY","BLVV",
+    "YJLHV","YJLHY","YJLV","YJLY","YJVR","YJVP","YJ(F)Y","YJFE","YJ(F)YR","YJV","YJY","VLV","VV","YY","BLVV",
     "NG-A","YTTW","PV1-F","DJYPV","DJYYP","DJYVP","DJYPVP","DJYJPV","BYJR","BYJS","BYJ","BYR","BVR","BVV","BV",
     "KVVRP3","KVVRP2","KVVRP","KVVR","KVVP4","KVVP3","KVVP2","KVVP","KVV",
     "KYJVRP3","KYJVRP2","KYJVRP","KYJVR","KYJVP4","KYJVP3","KYJVP2","KYJVP","KYJV",
@@ -44,13 +44,13 @@ PRODUCTS = {
 PRODUCTS_BY_LENGTH = sorted(PRODUCTS, key=len, reverse=True)
 WIRE_PRODUCTS = {"BV","BVR","BYJ","BYR","BYJR","BYJS","RYJ"}
 PVC_PRODUCTS = {
-    "YJV","YJLV","VLV","YJLHV","YJRV","YJVP","VV","BV","BVR","BVV",
+    "YJV","YJLV","VLV","YJLHV","YJVR","YJVP","YJ(F)YR","VV","BV","BVR","BVV",
     "RV","RVV","RVS","RVVP","RVSP","RVVSP","RVVPS",
     "KVV","KVVP","KVVR","KVVRP","KVVP2","KVVP3","KVVP4","KVVRP2","KVVRP3",
     "KYJV","KYJVR","KYJVP","KYJVRP","KYJVP2","KYJVP3","KYJVP4","KYJVRP2","KYJVRP3",
 }
 PE_SHEATH_PRODUCTS = {
-    "YJY","YJLY","YJLHY","YY","RYJY","RYY","RYYP",
+    "YJY","YJLY","YJLHY","YJ(F)Y","YJ(F)YR","YY","RYJY","RYY","RYYP",
     "KYJY","KYJYR","KYJYP","KYJYRP","KYJYP2","KYJYP3","KYJYP4","KYJYRP2","KYJYRP3",
     "KYY","KYYR","KYYP","KYYRP","KYYP2","KYYP3",
 }
@@ -58,7 +58,7 @@ FLEXIBLE_OR_WIRE_NO_ARMOR = {
     "BV","BVR","BVV","RV","RVS","RVV","RVVP","RVSP","RVVSP","RVVPS",
     "BYJ","BYR","BYJR","BYJS","RY","RYJ","RYS","RYY","RYYP","RYSP","RYJS","RYJP","RYJY","RYJYP","RYJSP","RYYSP",
 }
-POWER_PRODUCTS = {"YJV","YJY","YJLV","YJLY","YJLHV","YJLHY","VLV","VV","YY","YJRV","YJVP","YJ(F)E","YJFE","YJFER"}
+POWER_PRODUCTS = {"YJV","YJY","YJLV","YJLY","YJLHV","YJLHY","VLV","VV","YY","YJVR","YJVP","YJ(F)Y","YJ(F)YR","YJFE"}
 CONTROL_PRODUCTS = {
     "KVV","KVVP","KVVR","KVVRP","KVVP2","KVVP3","KVVP4","KVVRP2","KVVRP3",
     "KYJV","KYJVR","KYJVP","KYJVRP","KYJVP2","KYJVP3","KYJVP4","KYJVRP2","KYJVRP3",
@@ -242,6 +242,34 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
     if nnh_m:
         audit["dedup_prefix"] = "N-NH->N"
         working = "N-" + working[nnh_m.end():]
+
+    # User-confirmed product-code corrections; model-only transformations.
+    if re.match(r"^\s*YJ\(F\)E(?=-|\s|$)", working, re.I):
+        working = re.sub(r"^\s*YJ\(F\)E", "WDZ-YJ(F)Y", working, count=1, flags=re.I)
+        audit["product_mapping"] = "YJ(F)E->WDZ-YJ(F)Y"
+    elif re.match(r"^\s*YJFER(?=-|\s|$)", working, re.I):
+        working = re.sub(r"^\s*YJFER", "YJ(F)YR", working, count=1, flags=re.I)
+        audit["product_mapping"] = "YJFER->YJ(F)YR"
+    if re.search(r"(?<![A-Z0-9])YJRV(?=-|\s|$)", working, re.I):
+        working = re.sub(r"(?<![A-Z0-9])YJRV(?=-|\s|$)", "YJVR", working, count=1, flags=re.I)
+        audit["product_mapping"] = "YJRV->YJVR"
+
+    # YJY power-cable family: complete WDZ prefix and preserve the source fire grade.
+    yjy_m = re.match(r"^\s*(?:(?P<prefix>[A-Za-z0-9]+)-)?YJY(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)", working, re.I)
+    if yjy_m:
+        prefix = (yjy_m.group("prefix") or "").upper()
+        armor = yjy_m.group("armor") or ""
+        prefix_map = {"": "WDZ", "N": "WDZN", "ZA": "WDZA", "ZAN": "WDZAN", "ZB": "WDZB", "ZC": "WDZC"}
+        target_prefix = prefix_map.get(prefix)
+        if prefix.startswith(("WDZ", "WDU")):
+            target_prefix = prefix
+        if armor == "22":
+            armor = "23"
+            audit["armor_mapping"] = "YJY22->YJY23"
+        if target_prefix:
+            working = f"{target_prefix}-YJY{armor}" + working[yjy_m.end():]
+            if prefix != target_prefix:
+                audit["yjy_prefix_completed"] = f"{prefix or '(none)'}->{target_prefix}"
     return working, audit
 
 def parse_model(text: str) -> ModelAST:

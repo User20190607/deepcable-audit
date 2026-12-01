@@ -91,7 +91,7 @@ def audit_auxiliary_sections_independently(rows, role_overrides=None):
                   "auxiliary_core_count": parsed["aux_count"], "roles": roles}
         if actual < target:
             results.append({**item, **common, "code": "INDEPENDENT_AUX_SECTION_BELOW_COMMON_REFERENCE",
-                            "severity": "WARN"})
+                            "severity": "HOLD"})
         elif actual > target:
             results.append({**item, **common, "code": "INDEPENDENT_AUX_SECTION_OVERSIZED",
                             "severity": "WARN"})

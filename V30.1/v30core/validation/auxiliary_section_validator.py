@@ -147,14 +147,14 @@ def validate_auxiliary_sections(
         status = "PASS"
         size_finding = None
         if actual < required:
-            status = "WARN"
-            size_finding = {**base, "code": "AUX_SECTION_BELOW_COMMON_REFERENCE", "severity": "WARN",
+            status = "HOLD"
+            size_finding = {**base, "code": "AUX_SECTION_BELOW_COMMON_REFERENCE", "severity": "HOLD",
                             "structure": parsed["structure"], "main_section": str(parsed["main_section"]),
                             "required_auxiliary_section": str(required),
                             "actual_auxiliary_section_each": str(actual),
                             "auxiliary_core_count": parsed["auxiliary_core_count"],
                             "roles": roles,
-                            "message": "辅助芯截面低于用户提供的常见搭配参考；该表不是国家标准强制要求，仅提示设计复核，不自动判不合格或改写。"}
+                            "message": "辅助芯截面低于用户提供的常见搭配参考；必须暂停交付并核对设计依据。这是工作流复核门禁，不等同于国家标准不合格判定，不自动改写。"}
         elif actual > required:
             status = "WARN"
             size_finding = {**base, "code": "AUX_SECTION_OVERSIZED", "severity": "WARN",

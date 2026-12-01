@@ -57,7 +57,8 @@ def validate_auxiliary_core_sizing(rows, registry_path=None):
         checks.append(check)
         if actual != expected:
             findings.append({"rule_id":"CABLE-AUX-SIZING-REFERENCE-001","code":"AUXILIARY_SIZE_DIFFERS_FROM_COMMON_REFERENCE","severity":"WARN","message":"仅提示与用户提供的常见搭配表不同；不得据此单独判定不合格、阻断发布或自动改写型号。","registry_id":registry["registry_id"],**check})
-    return {"status":"WARN" if findings else "PASS","registry_id":registry["registry_id"],"registry_version":registry["version"],"source_status":registry["source_status"],"checks":checks,"findings":findings}
+    status = "HOLD" if any(x.get("severity") == "HOLD" for x in findings) else ("WARN" if findings else "PASS")
+    return {"status":status,"registry_id":registry["registry_id"],"registry_version":registry["version"],"source_status":registry["source_status"],"checks":checks,"findings":findings}
 
 
 if __name__ == "__main__":

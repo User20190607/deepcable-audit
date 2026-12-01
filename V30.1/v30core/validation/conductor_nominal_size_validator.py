@@ -16,7 +16,7 @@ RULES = {
         "status": "active",
     }
 }
-_COMPONENT = re.compile(r"(?P<count>\\d+)\\s*[×xX*]\\s*(?P<size>\\d+(?:\\.\\d+)?)")
+_COMPONENT = re.compile(r"(?P<count>\d+)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
 
 
 def _registry(path=None):

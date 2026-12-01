@@ -53,5 +53,5 @@ def audit_auxiliary_pairings_independently(rows):
         if expected is None:
             findings.append({"rule_id":"CABLE-AUX-SIZING-REFERENCE-001","code":"INDEPENDENT_AUX_REFERENCE_MAIN_SIZE_UNMAPPED","severity":"HOLD","model":model,"source_row_ids":list(row.get("source_row_ids",[])),"main_section_mm2":str(main)})
         elif actual!=expected:
-            findings.append({"rule_id":"CABLE-AUX-SIZING-REFERENCE-001","code":"INDEPENDENT_AUXILIARY_SIZE_DIFFERS_FROM_COMMON_REFERENCE","severity":"WARN","model":model,"source_row_ids":list(row.get("source_row_ids",[])),"reference_auxiliary_section_each_mm2":str(expected),"actual_auxiliary_section_each_mm2":str(actual),"normative_status":"NOT_A_NATIONAL_STANDARD_REQUIREMENT"})
+            findings.append({"rule_id":"CABLE-AUX-SIZING-REFERENCE-001","code":"INDEPENDENT_AUXILIARY_SIZE_BELOW_COMMON_REFERENCE_HOLD" if actual < expected else "INDEPENDENT_AUXILIARY_SIZE_ABOVE_COMMON_REFERENCE_WARN","severity":"HOLD" if actual < expected else "WARN","model":model,"source_row_ids":list(row.get("source_row_ids",[])),"reference_auxiliary_section_each_mm2":str(expected),"actual_auxiliary_section_each_mm2":str(actual),"normative_status":"NOT_A_NATIONAL_STANDARD_REQUIREMENT"})
     return findings

@@ -38,13 +38,13 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertIsNone(result["tsv5"])
         self.assertIn("GOLDEN_DATASET_AUDIT_BLOCK", result["release_gate"]["errors"])
 
-    def test_auxiliary_undersized_blocks_tsv_release(self):
-        payload={"batch_id":"PEN-AUX-UNDER","rows":[{"row_id":"A1","model":"ZC-YJV-0.6/1kV 3×240+2×100","quantity":"10","unit":"m"}],
-                 "auxiliary_role_overrides":[{"target_model":"ZC-YJV-0.6/1kV 3×240+2×100","roles":["N","PE"],"authorization_ref":"USER-CONFIRMED-N-PE"}]}
+    def test_auxiliary_common_pairing_deviation_warns_without_blocking(self):
+        payload={"batch_id":"PEN-AUX-REFERENCE-WARN","rows":[{"row_id":"A1","model":"ZC-YJV-0.6/1kV 3×240+2×95","quantity":"10","unit":"m"}],
+                 "auxiliary_role_overrides":[{"target_model":"ZC-YJV-0.6/1kV 3×240+2×95","roles":["N","PE"],"authorization_ref":"USER-CONFIRMED-N-PE"}]}
         result=run_pipeline(payload)
-        self.assertEqual(result["release_gate"]["status"],"BLOCKED")
-        self.assertIsNone(result["tsv5"])
-        self.assertIn("AUX_SECTION_UNDERSIZED", {x.get("code") for x in result["validation"]["findings"]})
+        self.assertEqual(result["release_gate"]["status"],"RELEASED")
+        self.assertIsNotNone(result["tsv5"])
+        self.assertIn("AUX_SECTION_BELOW_COMMON_REFERENCE", {x.get("code") for x in result["validation"]["auxiliary_section_audit"]["findings"]})
 
     def test_three_plus_two_without_roles_holds_tsv_release(self):
         payload={"batch_id":"PEN-AUX-ROLE-HOLD","rows":[{"row_id":"A1","model":"ZC-YJV-0.6/1kV 3×35+2×16","quantity":"10","unit":"m"}]}

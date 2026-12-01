@@ -60,7 +60,8 @@ def _validation_findings(result):
     nominal_independent = audit_nominal_sizes_independently(result["aggregated_rows"])
     auxiliary_sizing_independent = audit_auxiliary_pairings_independently(result["aggregated_rows"])
     findings.extend(nominal_independent)
-    findings.extend(x for x in auxiliary_sizing_independent if x.get("severity") == "HOLD")
+    findings.extend(x for x in auxiliary_sizing_reference["findings"] if x.get("severity") in {"BLOCK", "HOLD"})
+    findings.extend(x for x in auxiliary_sizing_independent if x.get("severity") in {"BLOCK", "HOLD"})
     # Common auxiliary-core pairings are advisory only; never block release.
     # WARN remains visible in the audit report but does not block release.
     findings.extend(x for x in auxiliary["findings"] if x.get("severity") in {"BLOCK", "HOLD"})

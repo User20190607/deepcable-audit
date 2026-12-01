@@ -244,12 +244,15 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
         working = "N-" + working[nnh_m.end():]
 
     # User-confirmed product-code corrections; model-only transformations.
-    if re.match(r"^\s*YJ\(F\)E(?=-|\s|$)", working, re.I):
-        working = re.sub(r"^\s*YJ\(F\)E", "WDZ-YJ(F)Y", working, count=1, flags=re.I)
+    yjfe_m = re.match(r"^\s*(?:(?:WDZ-)+)?YJ\(F\)E(?=-|\s|$)", working, re.I)
+    if yjfe_m:
+        working = "WDZ-YJ(F)Y" + working[yjfe_m.end():]
         audit["product_mapping"] = "YJ(F)E->WDZ-YJ(F)Y"
-    elif re.match(r"^\s*YJFER(?=-|\s|$)", working, re.I):
-        working = re.sub(r"^\s*YJFER", "YJ(F)YR", working, count=1, flags=re.I)
-        audit["product_mapping"] = "YJFER->YJ(F)YR"
+    else:
+        yjfer_m = re.match(r"^\s*(?:(?:WDZ-)+)?YJFER(?=-|\s|$)", working, re.I)
+        if yjfer_m:
+            working = "YJ(F)YR" + working[yjfer_m.end():]
+            audit["product_mapping"] = "YJFER->YJ(F)YR"
     if re.search(r"(?<![A-Z0-9])YJRV(?=-|\s|$)", working, re.I):
         working = re.sub(r"(?<![A-Z0-9])YJRV(?=-|\s|$)", "YJVR", working, count=1, flags=re.I)
         audit["product_mapping"] = "YJRV->YJVR"

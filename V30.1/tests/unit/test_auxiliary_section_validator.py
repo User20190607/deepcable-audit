@@ -41,9 +41,9 @@ class AuxiliarySectionValidatorTests(unittest.TestCase):
         model = "ZC-YJV-0.6/1kV 3×240+2×100"
         result = validate_auxiliary_sections([{"model":model,"source_row_ids":["R1"]}],
                                              role_overrides=[{"target_model":model,"roles":["N","PE"],"authorization_ref":"USER-CONFIRMATION"}])
-        self.assertEqual(result["status"], "BLOCK")
+        self.assertEqual(result["status"], "WARN")
         finding = result["findings"][0]
-        self.assertEqual(finding["code"], "AUX_SECTION_UNDERSIZED")
+        self.assertEqual(finding["code"], "AUX_SECTION_BELOW_COMMON_REFERENCE")
         self.assertEqual(finding["required_auxiliary_section"], "120")
         self.assertEqual(finding["actual_auxiliary_section_each"], "100")
         self.assertEqual(finding["source_row_ids"], ["R1"])

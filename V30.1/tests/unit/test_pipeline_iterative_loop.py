@@ -86,7 +86,7 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         self.assertEqual(rows["ZC-YJV-0.6/1kV 3×16+2×10"],("m","10"))
         self.assertEqual(rows["ZC-YJV-0.6/1kV 4×10+1×4"],("m","18"))
         self.assertEqual(rows["BVR-450/750V 1×6"],("m","400"))
-        self.assertEqual(rows["BVR-450/750V 1×4"],("m",400))
+        self.assertEqual(rows["BVR-450/750V 1×4"],("m","400"))
         self.assertEqual(rows["BVR-450/750V 1×2.5"],("m","200"))
         codes={x.get("code") for x in result["validation"]["findings"]}
         self.assertIn("AUX_SECTION_BELOW_COMMON_REFERENCE",codes)

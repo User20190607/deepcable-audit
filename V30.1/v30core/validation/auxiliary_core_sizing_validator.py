@@ -51,7 +51,7 @@ def validate_auxiliary_core_sizing(rows, registry_path=None):
             findings.append({"rule_id":"CABLE-AUX-SIZING-REFERENCE-001","code":"AUX_REFERENCE_MAIN_SIZE_UNMAPPED","severity":"HOLD","model":model,"source_row_ids":source_ids,"main_section_mm2":str(main)})
             continue
         status="REFERENCE_MATCH"
-        if actual < expected: status="BELOW_COMMON_REFERENCE"
+        if actual < expected: status="BELOW_COMMON_REFERENCE_HOLD"
         elif actual > expected: status="ABOVE_COMMON_REFERENCE"
         check={"model":model,"source_row_ids":source_ids,"structure":shape,"main_section_mm2":str(main),"reference_auxiliary_section_each_mm2":str(expected),"actual_auxiliary_section_each_mm2":str(actual),"comparison":status,"normative_status":"NOT_A_NATIONAL_STANDARD_REQUIREMENT"}
         checks.append(check)

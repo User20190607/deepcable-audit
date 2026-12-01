@@ -1564,7 +1564,7 @@
       "status": "active",
       "provenance": "USER_CONFIRMED",
       "scope": "global",
-      "severity": "WARN",
+      "severity": "HOLD",
       "condition": {
         "structures": [
           "3+1",
@@ -1574,7 +1574,10 @@
         "field": "auxiliary_section_each_mm2"
       },
       "constraint": {
-        "deviation_severity": "WARN",
+        "deviation_severity": {
+          "below_reference": "HOLD",
+          "above_reference": "WARN"
+        },
         "normative": false,
         "no_autocorrection": true,
         "source_is_common_pairing_reference": true
@@ -1585,7 +1588,9 @@
       },
       "tests": [
         "test_size_registries.py::test_common_auxiliary_pairing_is_reference_not_normative",
-        "test_size_registries.py::test_deviation_from_common_pairing_warns_but_does_not_block"
+        "test_size_registries.py::test_deviation_from_common_pairing_warns_but_does_not_block",
+        "test_size_registries.py::test_below_common_auxiliary_pairing_holds_for_review",
+        "test_pipeline_iterative_loop.py::test_four_by_ten_plus_one_by_four_is_held_by_auxiliary_gate"
       ],
       "version": 1,
       "runtime": {

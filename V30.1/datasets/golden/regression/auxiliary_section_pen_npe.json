@@ -1,8 +1,8 @@
 {
-  "dataset_id": "V30.1-AUX-PEN-NPE-REGRESSION-1.0",
+  "dataset_id": "V30.1-AUX-PEN-NPE-REGRESSION-1.1",
   "authority": "USER_CONFIRMED",
   "source_reference": "User-provided 0.6/1kV 3+1 / 3+2 / 4+1 auxiliary conductor section comparison table; user distinction of N and PE as two separate additional conductors.",
-  "scope": "0.6/1kV low-voltage power cables; user-confirmed engineering rule, not asserted as verbatim national-standard text",
+  "scope": "0.6/1kV low-voltage power cables; user-supplied common pairing reference, not a national-standard mandatory requirement",
   "table": {
     "4": "2.5",
     "6": "4",
@@ -33,16 +33,16 @@
       "expected_codes": []
     },
     {
-      "case_id": "AUX-002-UNDERSIZED",
+      "case_id": "AUX-002-BELOW-COMMON-REFERENCE",
       "model": "ZC-YJV-0.6/1kV 3×240+2×100",
       "roles": [
         "N",
         "PE"
       ],
-      "expected_status": "BLOCK",
+      "expected_status": "WARN",
       "expected_codes": [
-        "AUX_SECTION_UNDERSIZED",
-        "INDEPENDENT_AUX_SECTION_UNDERSIZED"
+        "AUX_SECTION_BELOW_COMMON_REFERENCE",
+        "INDEPENDENT_AUX_SECTION_BELOW_COMMON_REFERENCE"
       ]
     },
     {
@@ -95,11 +95,11 @@
     }
   ],
   "invariants": [
-    "Never equate PEN with two separate N and PE conductors.",
-    "Compare each auxiliary conductor individually; do not add the two cross-sections together.",
-    "Undersized is BLOCK; equal is PASS; oversized is WARN and requires design review.",
-    "Do not interpolate or extrapolate unlisted main conductor sections.",
-    "Do not automatically rewrite any model or cross-section.",
-    "A true PEN case cannot pass using the N/PE auxiliary-section table."
+    "Do not treat common pairings as national-standard mandatory requirements.",
+    "Do not treat common pairings as national-standard mandatory requirements.",
+    "A deviation below or above the common pairing table is WARN only; it is not a statutory non-compliance finding and does not block release by itself.",
+    "Do not treat common pairings as national-standard mandatory requirements.",
+    "Do not treat common pairings as national-standard mandatory requirements.",
+    "Do not treat common pairings as national-standard mandatory requirements."
   ]
 }

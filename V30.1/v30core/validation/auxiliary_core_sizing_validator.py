@@ -16,7 +16,7 @@ RULES = {
         "status":"active",
     }
 }
-_TAIL = re.compile(r"(?P<n1>\\d+)\\s*[×xX*]\\s*(?P<s1>\\d+(?:\\.\\d+)?)\\s*\\+\\s*(?P<n2>\\d+)\\s*[×xX*]\\s*(?P<s2>\\d+(?:\\.\\d+)?)\\s*$")
+_TAIL = re.compile(r"(?P<n1>\d+)\s*[×xX*]\s*(?P<s1>\d+(?:\.\d+)?)\s*\+\s*(?P<n2>\d+)\s*[×xX*]\s*(?P<s2>\d+(?:\.\d+)?)\s*$")
 
 
 def _d(v):

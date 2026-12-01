@@ -16,6 +16,8 @@ from v30core.validation.auxiliary_section_validator import PEN_RULES
 from v30core.validation.twisted_pair_model_rule import TWISTED_PAIR_RULES
 from v30core.validation.transformation_separation_validator import SEPARATION_RULES
 from v30core.validation.quantity_evidence_validator import QUANTITY_EVIDENCE_RULES
+from v30core.validation.conductor_nominal_size_validator import RULES as NOMINAL_SIZE_RULES
+from v30core.validation.auxiliary_core_sizing_validator import RULES as AUXILIARY_SIZING_RULES
 
 
 def default_registry_path() -> Path:
@@ -42,6 +44,10 @@ def audit_runtime_alignment(registry_path: str | Path | None = None) -> dict[str
         item["rule_id"] for item in SEPARATION_RULES.values()
     } | {
         item["rule_id"] for item in QUANTITY_EVIDENCE_RULES.values()
+    } | {
+        item["rule_id"] for item in NOMINAL_SIZE_RULES.values()
+    } | {
+        item["rule_id"] for item in AUXILIARY_SIZING_RULES.values()
     }
     registered_ids = set(registry.rules)
     active_ids = {rid for rid, rule in registry.rules.items()

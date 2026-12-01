@@ -13,7 +13,7 @@ class AuxiliarySectionValidatorTests(unittest.TestCase):
             ("3×2.5+1×1.5", "PASS"), ("3×4+2×2.5", "PASS"),
             ("3×6+2×4", "PASS"), ("3×10+2×6", "PASS"),
             ("3×16+2×10", "PASS"), ("3×25+2×16", "PASS"),
-            ("3×35+2×16", "PASS"), ("3×50+2×25", "PASS"),
+            ("3×35+2×16", "PASS"), ("3×50+2×25", "PASS"),\n            ("4×10+1×4", "HOLD"),
             ("3×70+2×35", "PASS"), ("3×95+2×50", "PASS"),
             ("3×120+2×70", "PASS"), ("3×150+2×70", "PASS"),
             ("3×185+2×95", "PASS"), ("3×240+2×120", "PASS"),
@@ -41,9 +41,9 @@ class AuxiliarySectionValidatorTests(unittest.TestCase):
         model = "ZC-YJV-0.6/1kV 3×240+2×100"
         result = validate_auxiliary_sections([{"model":model,"source_row_ids":["R1"]}],
                                              role_overrides=[{"target_model":model,"roles":["N","PE"],"authorization_ref":"USER-CONFIRMATION"}])
-        self.assertEqual(result["status"], "WARN")
+        self.assertEqual(result["status"], "HOLD")
         finding = result["findings"][0]
-        self.assertEqual(finding["code"], "AUX_SECTION_BELOW_COMMON_REFERENCE")
+        self.assertEqual(finding["code"], "AUX_SECTION_BELOW_COMMON_REFERENCE")\n        self.assertEqual(finding["severity"], "HOLD")
         self.assertEqual(finding["required_auxiliary_section"], "120")
         self.assertEqual(finding["actual_auxiliary_section_each"], "100")
         self.assertEqual(finding["source_row_ids"], ["R1"])

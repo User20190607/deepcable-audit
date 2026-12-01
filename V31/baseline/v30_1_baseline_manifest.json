@@ -1,0 +1,85 @@
+{
+  "manifest_id": "V31-V30.1-BASELINE-001",
+  "manifest_version": "0.1.0",
+  "status": "PINNED_INITIAL_BASELINE",
+  "repository": "User20190607/deepcable-audit",
+  "baseline_branch": "v30.1",
+  "baseline_commit": "9feeca6998c8064ccac451a7362d025b01bfb095",
+  "workflow": {
+    "path": ".github/workflows/v30.1-regression.yml",
+    "python_version": "3.11",
+    "commands": [
+      "python -m compileall -q V30.1",
+      "PYTHONPATH=V30.1 python -m unittest discover -s V30.1/tests/unit -p 'test_*.py' -v",
+      "PYTHONPATH=V30.1 python -m unittest discover -s V30.1/tests/regression -p 'test_*.py' -v"
+    ]
+  },
+  "adjudicated_golden": [
+    {
+      "case_id": "GOLD-IMG-20261128-001",
+      "source_rows": 17,
+      "expected_output_rows": 10,
+      "expected_total_m": "11038",
+      "status": "ADJUDICATED_GOLD",
+      "scope": "THIS_IMAGE_CASE_ONLY"
+    }
+  ],
+  "replay_candidates": [
+    {
+      "fixture": "V30.1/tests/unit/test_current_handwritten_zc_yjv_batch.py",
+      "source_rows": 10,
+      "status": "REPLAY_CANDIDATE",
+      "review_required": "Re-adjudicate all expected rows and handwritten quantity evidence against original source."
+    },
+    {
+      "fixture": "V30.1/tests/unit/test_current_image_cable_batch_20261130_05.py",
+      "source_rows": 5,
+      "status": "REPLAY_CANDIDATE",
+      "review_required": "Re-adjudicate original image transcription, voltage and all model fields."
+    },
+    {
+      "fixture": "V30.1/tests/unit/test_current_image_material_rows.py",
+      "source_rows": 2,
+      "status": "REPLAY_CANDIDATE",
+      "review_required": "Re-adjudicate exact source image and expected normalized output."
+    }
+  ],
+  "defect_characterization": {
+    "fixture": "V30.1/tests/regression/cases/beta2-known-findings.jsonl",
+    "cases": 10,
+    "status": "DEFECT_CHARACTERIZATION_NOT_GOLD"
+  },
+  "historical_sources": {
+    "september_export": {
+      "file_name": "chat-export-1792110211452.json",
+      "message_objects": 787,
+      "user_messages": 379,
+      "assistant_messages": 408,
+      "lexical_candidates": 158,
+      "high_priority_correction_candidates": 38,
+      "status": "RETRIEVED_CANDIDATES_UNREVIEWED",
+      "discrepancy": "Prior report stated 793 total / 385 user / 408 assistant; six-message difference unresolved."
+    },
+    "october_audit_source": {
+      "file_name": "2026-10_chat_export.txt",
+      "reported_characters": 92365,
+      "status": "NOT_RETRIEVED"
+    },
+    "october_non_group_export": {
+      "file_name": "2026-10_非群聊.txt",
+      "status": "RETRIEVED_SCOPE_UNCONFIRMED_NOT_A_SUBSTITUTE"
+    }
+  },
+  "privacy": {
+    "raw_customer_data_commit_allowed": false,
+    "use_anonymized_fixtures": true,
+    "source_hash_and_locator_required": true
+  },
+  "comparison_policy": {
+    "same_source_snapshot_for_both_versions": true,
+    "v30_1_is_control_until_v31_cutover_approval": true,
+    "unadjudicated_assistant_outputs_are_not_gold": true,
+    "ambiguous_or_missing_sources_are_unscored": true
+  },
+  "note": "This manifest pins the initial replay baseline. It is not a completed replay result or an accuracy claim."
+}

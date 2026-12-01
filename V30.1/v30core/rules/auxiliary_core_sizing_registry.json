@@ -162,11 +162,12 @@
     "400": "Source table marks this row 注3; footnote text was not supplied."
   },
   "enforcement_policy": {
-    "exact_match": "INFO",
-    "auxiliary_larger_than_reference": "INFO",
-    "auxiliary_smaller_than_reference": "WARN_REVIEW_ONLY",
+    "exact_match": "PASS",
+    "auxiliary_larger_than_reference": "WARN_REVIEW_ONLY",
+    "auxiliary_smaller_than_reference": "HOLD_FOR_DESIGN_REVIEW",
     "missing_main_section": "HOLD",
     "no_automatic_model_rewrite": true,
-    "never_claim_national_standard_compliance": true
+    "never_claim_national_standard_compliance": true,
+    "normative_note": "This HOLD is an internal workflow review gate, not a declaration of national-standard non-compliance. The table remains a user-supplied common pairing reference."
   }
 }

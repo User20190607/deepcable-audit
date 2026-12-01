@@ -40,10 +40,10 @@ def audit_golden_dataset(root: str | Path | None = None) -> dict[str, Any]:
         if len(regression_ids) != len(set(regression_ids)):
             findings.append({"code":"GOLDEN_REGRESSION_CASE_ID_DUPLICATE"})
         statuses = {str(x.get("expected_status")) for x in regression_cases}
-        if not {"PASS", "BLOCK", "WARN", "HOLD"}.issubset(statuses):
+        if not {"PASS", "WARN", "HOLD"}.issubset(statuses):
             findings.append({"code":"GOLDEN_REGRESSION_STATUS_COVERAGE_INCOMPLETE"})
         for item in regression_cases:
-            if not item.get("model") or item.get("expected_status") not in {"PASS", "BLOCK", "WARN", "HOLD"}:
+            if not item.get("model") or item.get("expected_status") not in {"PASS", "WARN", "HOLD"}:
                 findings.append({"code":"GOLDEN_REGRESSION_CASE_INVALID", "case_id":item.get("case_id")})
         regression_case_count = len(regression_cases)
         if regression_case_count < 6:

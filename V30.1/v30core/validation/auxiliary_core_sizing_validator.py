@@ -55,8 +55,10 @@ def validate_auxiliary_core_sizing(rows, registry_path=None):
         elif actual > expected: status="ABOVE_COMMON_REFERENCE"
         check={"model":model,"source_row_ids":source_ids,"structure":shape,"main_section_mm2":str(main),"reference_auxiliary_section_each_mm2":str(expected),"actual_auxiliary_section_each_mm2":str(actual),"comparison":status,"normative_status":"NOT_A_NATIONAL_STANDARD_REQUIREMENT"}
         checks.append(check)
-        if actual != expected:
-            findings.append({"rule_id":"CABLE-AUX-SIZING-REFERENCE-001","code":"AUXILIARY_SIZE_DIFFERS_FROM_COMMON_REFERENCE","severity":"WARN","message":"仅提示与用户提供的常见搭配表不同；不得据此单独判定不合格、阻断发布或自动改写型号。","registry_id":registry["registry_id"],**check})
+        if actual < expected:
+            findings.append({"rule_id":"CABLE-AUX-SIZING-REFERENCE-001","code":"AUXILIARY_SIZE_BELOW_COMMON_REFERENCE_HOLD","severity":"HOLD","message":"低于用户提供的常见搭配参考，必须暂停交付并核对设计依据；这是工作流复核门禁，不等同于国家标准不合格判定，不自动改写。","registry_id":registry["registry_id"],**check})
+        elif actual > expected:
+            findings.append({"rule_id":"CABLE-AUX-SIZING-REFERENCE-001","code":"AUXILIARY_SIZE_ABOVE_COMMON_REFERENCE_WARN","severity":"WARN","message":"高于用户提供的常见搭配参考，提示设计复核，不自动改写。","registry_id":registry["registry_id"],**check})
     status = "HOLD" if any(x.get("severity") == "HOLD" for x in findings) else ("WARN" if findings else "PASS")
     return {"status":status,"registry_id":registry["registry_id"],"registry_version":registry["version"],"source_status":registry["source_status"],"checks":checks,"findings":findings}
 

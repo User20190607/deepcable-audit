@@ -256,7 +256,7 @@ def process_row(src: dict[str, Any], mappings: Optional[list[dict[str, Any]]] = 
     if unit in {"扎", "捆"}:
         quantity *= decimal(pack_length if pack_length is not None else default_bale_length, "pack_length_m")
         unit = "m"
-    elif unit in {"卷", "圈"} and product in WIRE_PRODUCTS:
+    elif unit in {"卷", "圈"} and ast.product in WIRE_PRODUCTS:
         # Building wire rolls use the configured standard pack length (100 m by default).
         # An explicit pack_length_m on the source row overrides the default.
         quantity *= decimal(pack_length if pack_length is not None else default_bale_length, "pack_length_m")

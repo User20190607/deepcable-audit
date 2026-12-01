@@ -21,6 +21,7 @@ from v30core.validation.conductor_nominal_size_validator import validate_conduct
 from v30core.validation.auxiliary_core_sizing_validator import validate_auxiliary_core_sizing
 from v30core.validation.size_registry_independent_validator import audit_nominal_sizes_independently, audit_auxiliary_pairings_independently
 from v30core.iterative_agent_loop import run_iterative_loop, LoopConfig, Executor
+from v30core.mappings import build_hold_decision_table, resolve_project_mappings
 
 def _audit_inputs(result: dict[str, Any]):
     source = [{"row_id":r["row_id"],"model":r["raw_model"],"quantity":r["quantity"]} for r in result["source_rows"]]
@@ -81,9 +82,12 @@ def _regression_smoke(_result):
             {"case_id":"REG-PREFIX-001-GOOD","status":"PASS" if good_passed else "FAIL"}]
 
 def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
-    result = Executor().execute(lambda: core.run_pipeline(payload))
+    effective_mappings = resolve_project_mappings(payload.get("project_mappings"), payload.get("mapping_presets"))
+    effective_payload = {**payload, "project_mappings": effective_mappings} if effective_mappings != payload.get("project_mappings") else payload
+    result = Executor().execute(lambda: core.run_pipeline(effective_payload))
     result["voltage_overrides"] = payload.get("voltage_overrides", [])
     result["auxiliary_role_overrides"] = payload.get("auxiliary_role_overrides", [])
+    result["hold_decision_table"] = build_hold_decision_table(result["source_rows"])
     loop = run_iterative_loop(result, [("mandatory_release_validators", _validation_findings)], _regression_smoke,
                               LoopConfig(max_iterations=4,max_no_improvement_rounds=2))
     status = loop.status
@@ -124,9 +128,20 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
 def main() -> int:
     ap=argparse.ArgumentParser(description="V30.1 iterative gated cable-list pipeline")
     ap.add_argument("--input",required=True); ap.add_argument("--output"); ap.add_argument("--audit")
+    ap.add_argument("--mappings",help="Optional project_mappings JSON file")
+    ap.add_argument("--preset",action="append",default=[],help="Reusable mapping preset name (repeatable)")
+    ap.add_argument("--hold-template",help="Optional path to write deduplicated HOLD mapping template JSON")
     args=ap.parse_args(); payload=json.loads(Path(args.input).read_text(encoding="utf-8"))
+    if args.mappings:
+        raw_map=json.loads(Path(args.mappings).read_text(encoding="utf-8"))
+        extra=raw_map.get("project_mappings",raw_map) if isinstance(raw_map,dict) else raw_map
+        payload={**payload,"project_mappings":[*payload.get("project_mappings",[]),*extra]}
+    if args.preset:
+        payload={**payload,"mapping_presets":[*payload.get("mapping_presets",[]),*args.preset]}
     result=run_pipeline(payload)
     if args.audit: Path(args.audit).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
+    if args.hold_template:
+        Path(args.hold_template).write_text(json.dumps(result["hold_decision_table"],ensure_ascii=False,indent=2),encoding="utf-8")
     gate=result["release_gate"]
     if gate["status"]=="RELEASED":
         if args.output: Path(args.output).write_text(result["tsv5"]+"\\n",encoding="utf-8")

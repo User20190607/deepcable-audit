@@ -38,6 +38,13 @@ COLOR_ORDER = ["黄","绿","红","蓝","双","黑","白","棕"]
 COLOR_ALIASES = {"地线":"双","黄绿":"双","黄绿双色":"双","双色":"双"}
 CORE_RE = re.compile(r"(?P<expr>(?:\d+\s*[×xX*]\s*)?\d+(?:\.\d+)?(?:\s*\+\s*\d+\s*[×xX*]\s*\d+(?:\.\d+)?)*?)\s*(?:mm(?:²|2)?|平方)?\s*$", re.I)
 VOLTAGE_RE = re.compile(r"(?<![\w.])(?P<v>(?:DC\s*\d+(?:/\d+)?\s*V|\d+(?:\.\d+)?/\d+(?:\.\d+)?\s*kV|\d+(?:\.\d+)?\s*kV|\d+/\d+\s*V|\d+\s*V))", re.I)
+INSTALL_SUFFIX_RE = re.compile(
+    r"\s+(?P<inst>(?:(?:SC|JDG|KBG|MT|PC|PVC|RC|FPC|TC|CP)\d{1,3}|CT|MR|PR|SR|WC|CC|FC|WE|CE|FE|SCE|BC|CLC|ACC)"
+    r"(?:\s*/\s*(?:(?:SC|JDG|KBG|MT|PC|PVC|RC|FPC|TC|CP)\d{1,3}|CT|MR|PR|SR|WC|CC|FC|WE|CE|FE|SCE|BC|CLC|ACC))*)\s*$",
+    re.I,
+)
+PREFIX_TYPO_MAP = {"WDAZN": "WDZAN"}
+PREFIX_SUSPECT_MAP = {"DZCN": "WDZCN", "DZBN": "WDZBN", "DZAN": "WDZAN"}
 
 @dataclass
 class Component:
@@ -152,9 +159,40 @@ def default_voltage(product: Optional[str], comps: list[Component]) -> Optional[
         return "0.6/1kV"
     return None
 
+def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
+    """Strip installation/pairing markers and fix deterministic typos before parsing."""
+    working = str(text or "").strip()
+    audit: dict[str, Any] = {}
+    lead_m = re.match(r"^\s*([+＋]+)\s*(.+)$", working)
+    if lead_m:
+        audit["leading_plus"] = True
+        working = lead_m.group(2).strip()
+    suffixes: list[str] = []
+    while True:
+        m = INSTALL_SUFFIX_RE.search(working)
+        if not m or m.start() == 0:
+            break
+        suffixes.insert(0, m.group("inst").upper())
+        working = working[:m.start()].rstrip()
+    if suffixes:
+        audit["installation_suffixes"] = suffixes
+    fixed_v = re.sub(r"(?i)(?<![\w.])0\.6\s*/\s*1\s*v(?![a-z])", "0.6/1kV", working)
+    if fixed_v != working:
+        audit["voltage_typo_fixed"] = "0.6/1V->0.6/1kV"
+        working = fixed_v
+    pref_m = re.match(r"^\s*([A-Za-z]+)(?=-)", working)
+    if pref_m:
+        raw_pref = pref_m.group(1).upper()
+        if raw_pref in PREFIX_TYPO_MAP:
+            target_pref = PREFIX_TYPO_MAP[raw_pref]
+            audit["prefix_typo_fixed"] = f"{raw_pref}->{target_pref}"
+            working = target_pref + working[pref_m.end():]
+    return working, audit
+
 def parse_model(text: str) -> ModelAST:
     original = str(text or "").strip()
-    s = normalize_x(original)
+    preprocessed, _ = preprocess_model_text(original)
+    s = normalize_x(preprocessed)
     if "网线" in original or re.search(r"\b(?:CAT6|CAT5E)\b", original.upper()):
         return ModelAST(original, None, None, None, None, [], None, "weak-current", [])
     prefix, product = find_prefix(s), find_product(s)
@@ -221,7 +259,14 @@ def validate_ast(ast: ModelAST) -> list[dict[str, str]]:
         findings.append({"code":"UNKNOWN_PRODUCT","severity":"HOLD","field":"model","message":"无法识别产品型号，保留原文并等待确认。"})
         return findings
     if ast.unknown_tokens:
-        findings.append({"code":"UNKNOWN_TOKENS","severity":"HOLD","field":"model","message":f"型号中存在未解析字段：{ast.unknown_tokens}"})
+        suspect_hints = [f"{tok}->{PREFIX_SUSPECT_MAP[tok]}" for tok in ast.unknown_tokens if tok in PREFIX_SUSPECT_MAP]
+        msg = f"型号中存在未解析字段：{ast.unknown_tokens}"
+        if suspect_hints:
+            msg += f"（疑似前缀缺字，建议核对：{', '.join(suspect_hints)}）"
+        finding: dict[str, Any] = {"code":"UNKNOWN_TOKENS","severity":"HOLD","field":"model","message":msg}
+        if suspect_hints:
+            finding["suggested_prefix_fixes"] = suspect_hints
+        findings.append(finding)
     if ast.prefix and ast.prefix.startswith(("WDZ", "WDU")) and ast.product in PVC_PRODUCTS:
         findings.append({"code":"HALOGEN_FREE_PVC_CONFLICT","severity":"HOLD","field":"model","message":"低烟无卤前缀与当前识别的PVC材料产品代码存在冲突；需要完整、已授权的映射。"})
     if not ast.voltage:
@@ -246,6 +291,7 @@ def process_row(src: dict[str, Any], mappings: Optional[list[dict[str, Any]]] = 
     rid = str(src.get("row_id") or "ROW-" + hashlib.sha1((raw+"|"+str(src.get("quantity"))).encode()).hexdigest()[:12].upper())
     mapping = exact_mapping(raw, mappings, scope)
     working = str(mapping["target_model"]) if mapping else raw
+    _, prep_audit = preprocess_model_text(working)
     ast = parse_model(working)
     model_rule_audit = normalize_four_core_twisted_model(ast)
     findings = validate_ast(ast)
@@ -284,6 +330,7 @@ def process_row(src: dict[str, Any], mappings: Optional[list[dict[str, Any]]] = 
         "quantity_rule_audit":quantity_rule_audit,
         "quantity_evidence":src.get("quantity_evidence"),
         "quantity_evidence_required":bool(src.get("quantity_evidence_required", False)),
+        "preprocessing_audit":prep_audit,
         "mapping_audit":({"source_model":raw,"target_model":working,"authorization_ref":mapping["authorization_ref"],"scope":mapping.get("scope",scope)} if mapping else None)
     }
 

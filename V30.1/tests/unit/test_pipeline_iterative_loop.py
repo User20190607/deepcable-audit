@@ -81,13 +81,13 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
         result=run_pipeline(payload)
         self.assertEqual(result["release_gate"]["status"],"BLOCKED")
         self.assertIsNone(result["tsv5"])
-        rows={r["model"]:(r["unit"],r["quantity_decimal"]) for r in result["aggregated_rows"]}
-        self.assertEqual(rows["ZC-YJV-0.6/1kV 3×35+2×16"],("m",55))
-        self.assertEqual(rows["ZC-YJV-0.6/1kV 3×16+2×10"],("m",10))
-        self.assertEqual(rows["ZC-YJV-0.6/1kV 4×10+1×4"],("m",18))
-        self.assertEqual(rows["BVR-450/750V 1×6"],("m",400))
+        rows={r["model"]:(r["unit"],r["quantity"]) for r in result["aggregated_rows"]}
+        self.assertEqual(rows["ZC-YJV-0.6/1kV 3×35+2×16"],("m","55"))
+        self.assertEqual(rows["ZC-YJV-0.6/1kV 3×16+2×10"],("m","10"))
+        self.assertEqual(rows["ZC-YJV-0.6/1kV 4×10+1×4"],("m","18"))
+        self.assertEqual(rows["BVR-450/750V 1×6"],("m","400"))
         self.assertEqual(rows["BVR-450/750V 1×4"],("m",400))
-        self.assertEqual(rows["BVR-450/750V 1×2.5"],("m",200))
+        self.assertEqual(rows["BVR-450/750V 1×2.5"],("m","200"))
         codes={x.get("code") for x in result["validation"]["findings"]}
         self.assertIn("AUX_SECTION_BELOW_COMMON_REFERENCE",codes)
         self.assertIn("INDEPENDENT_AUX_SECTION_BELOW_COMMON_REFERENCE",codes)
@@ -97,7 +97,9 @@ class PipelineIterativeLoopIntegrationTests(unittest.TestCase):
     def test_bvr_rolls_convert_to_metres_with_100m_default(self):
         result=run_pipeline({"batch_id":"REG-BVR-ROLL-100M","rows":[{"row_id":"BVR-6-ROLL","model":"BVR 1×6","quantity":"4","unit":"卷"}]})
         self.assertEqual(result["release_gate"]["status"],"RELEASED")
-        self.assertIn("BVR-450/750V 1×6\\tm\\t400",result["tsv5"])
+        self.assertEqual(result["aggregated_rows"][0]["model"],"BVR-450/750V 1×6")
+        self.assertEqual(result["aggregated_rows"][0]["unit"],"m")
+        self.assertEqual(result["aggregated_rows"][0]["quantity"],"400")
         source=result["aggregated_rows"][0]["source_rows"][0]
         self.assertEqual(source["original_quantity"],"4")
         self.assertEqual(source["original_unit"],"卷")

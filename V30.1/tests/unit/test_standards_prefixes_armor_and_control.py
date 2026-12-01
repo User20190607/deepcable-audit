@@ -43,12 +43,31 @@ class TestStandardsPrefixesArmorAndControl(unittest.TestCase):
             "KVVP4-450/750V 4×1.5",
         ])
 
+    def test_yjy_prefix_completion_and_armor_mapping(self):
+        cases = [
+            ("YJY-0.6/1kV 3*6+1*4", "WDZ-YJY-0.6/1kV 3×6+1×4"),
+            ("ZA-YJY-0.6/1kV 3*50", "WDZA-YJY-0.6/1kV 3×50"),
+            ("ZC-YJY-0.6/1kV 4*16", "WDZC-YJY-0.6/1kV 4×16"),
+            ("N-YJY-0.6/1kV 4*4", "WDZN-YJY-0.6/1kV 4×4"),
+            ("ZAN-YJY23-0.6/1kV 3*4", "WDZAN-YJY23-0.6/1kV 3×4"),
+            ("YJY22-0.6/1kV 3*4", "WDZ-YJY23-0.6/1kV 3×4"),
+            ("WDZA-YJY22-0.6/1kV 3*50", "WDZA-YJY23-0.6/1kV 3×50"),
+        ]
+        for raw, expected in cases:
+            ast = parse_model(raw)
+            self.assertEqual(ast.unknown_tokens, [], msg=f"{raw}: {ast.unknown_tokens}")
+            self.assertEqual(canonical_model(ast), expected, msg=raw)
+
+        result = run_pipeline({"batch_id": "TEST-N-YJLV-VALID", "rows": [
+            {"row_id": "AL1", "model": "N-YJLV-0.6/1kV 3*4", "unit": "m", "quantity": "10"}
+        ]})
+        self.assertEqual(result["source_rows"][0]["status"], "PASS")
+        self.assertEqual(result["source_rows"][0]["model"], "N-YJLV-0.6/1kV 3×4")
+
     def test_merged_gb_validation_rules(self):
         cases = [
             ("WDZB-KYJV-450/750V 4*1.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
             ("WDZBN-KYJVP22-450/750V 2*2.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
-            ("WDZA-YJY22-0.6/1kV 4*4", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
-            ("YJY22-0.6/1kV 3*4", "HOLD", "SHEATH_ARMOR_MATERIAL_MISMATCH"),
             ("ZA-YJV22-0.6/1kV 1*16", "HOLD", "SINGLE_CORE_MAGNETIC_ARMOR"),
             ("RVSP22-300/500V 4*1.5", "HOLD", "WIRE_OR_CORD_ARMOR_CONFLICT"),
             ("WDZB2N-YJY-0.6/1kV 5*6", "WARN", "NONSTANDARD_GRADE_PREFIX_COMPOUND"),
@@ -59,6 +78,16 @@ class TestStandardsPrefixesArmorAndControl(unittest.TestCase):
             self.assertEqual(row["status"], expected_status, msg=f"{raw} -> {row['findings']}")
             codes = [f["code"] for f in row["findings"]]
             self.assertIn(expected_code, codes, msg=f"{raw} -> {codes}")
+
+        for raw, expected in [
+            ("YJY22-0.6/1kV 3*4", "WDZ-YJY23-0.6/1kV 3×4"),
+            ("WDZA-YJY22-0.6/1kV 4*4", "WDZA-YJY23-0.6/1kV 4×4"),
+        ]:
+            corrected = run_pipeline({"batch_id": "TEST-YJY22-CORRECTION", "rows": [
+                {"row_id": "Y1", "model": raw, "unit": "m", "quantity": "10"}
+            ]})
+            self.assertEqual(corrected["source_rows"][0]["status"], "PASS")
+            self.assertEqual(corrected["source_rows"][0]["model"], expected)
 
         res_v = run_pipeline({"batch_id": "TEST-VOLT-NORM", "rows": [{"row_id": "V1", "model": "N-NH-RVSP-0.3/0.5kV 2*2.5", "unit": "m", "quantity": "10"}]})
         self.assertEqual(res_v["source_rows"][0]["status"], "PASS")

@@ -1527,7 +1527,7 @@
       "name": "Conductor nominal size membership check",
       "domain": "conductor_nominal_size",
       "status": "active",
-      "provenance": "PROVISIONAL",
+      "provenance": "USER_CONFIRMED",
       "scope": "global",
       "severity": "HOLD",
       "condition": {

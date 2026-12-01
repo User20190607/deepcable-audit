@@ -1,6 +1,6 @@
 {
   "rulebook_id": "V30.1-CANONICAL",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "rules": [
     {
       "rule_id": "VOLT-RVV-300-500",
@@ -1630,6 +1630,58 @@
         "module": "v30core.validation.rule_coverage",
         "symbol": "PREFIX_RULES",
         "key": "YJY"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.independent_validator",
+        "symbol": "validate_prefixes_independently"
+      }
+    },
+    {
+      "rule_id": "MODEL-MAP-WDZ-YJV-TO-YJY",
+      "name": "Authorized same-grade WDZ power-cable mapping from YJV to YJY",
+      "domain": "product_code_mapping",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "product_family": "YJV",
+        "prefixes": [
+          "WDZ",
+          "WDZA",
+          "WDZN",
+          "WDZAN",
+          "WDZB"
+        ],
+        "product_scope": "power_cable_only",
+        "exclude_families": [
+          "KYJV",
+          "KYJVP",
+          "KYJVR",
+          "KYJVRP",
+          "KYJYP",
+          "KYJYRP"
+        ]
+      },
+      "constraint": {
+        "target_product": "YJY",
+        "preserve_prefix": true,
+        "preserve_voltage_and_core_spec": true,
+        "armor_follow_up": "YJY22->YJY23",
+        "control_cable_auto_mapping": false
+      },
+      "source": {
+        "type": "user_confirmation",
+        "reference": "User explicitly confirmed WDZA-YJV→WDZA-YJY; WDZN-YJV→WDZN-YJY; WDZAN-YJV→WDZAN-YJY; WDZ-YJV→WDZ-YJY; WDZB-YJV→WDZB-YJY. Control-cable families WDZA/WDZAN/WDZB remain excluded and require supplier technical documentation."
+      },
+      "tests": [
+        "test_standards_prefixes_armor_and_control.py::test_yjy_prefix_completion_and_armor_mapping"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.compat.beta2_engine_snapshot",
+        "symbol": "preprocess_model_text",
+        "key": "WDZ*_YJV"
       },
       "independent_runtime": {
         "module": "v30core.validation.independent_validator",

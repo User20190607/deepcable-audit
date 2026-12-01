@@ -20,6 +20,10 @@ PVC_TO_HALOGEN_FREE_PRODUCT = {
     "RV": "RY",
     "YJV": "YJY",
     "YJLV": "YJLY",
+    "KYJVRP": "KYJYRP",
+    "KYJVR": "KYJYR",
+    "KYJVP": "KYJYP",
+    "KYJV": "KYJY",
     "KVVRP": "KYYRP",
     "KVVR": "KYYR",
     "KVVP": "KYYP",
@@ -41,8 +45,9 @@ def resolve_project_mappings(
     explicit_mappings: Optional[list[dict[str, Any]]] = None,
     preset_names: Optional[list[str]] = None,
     presets_path: Optional[Path] = None,
+    rows: Optional[list[dict[str, Any]]] = None,
 ) -> list[dict[str, Any]]:
-    """Expand named presets and merge with explicit mappings (explicit wins)."""
+    """Expand named presets (including pattern rules) and merge with explicit mappings."""
     presets = load_presets(presets_path)
     merged: list[dict[str, Any]] = []
     seen_keys: set[str] = set()
@@ -71,6 +76,32 @@ def resolve_project_mappings(
             item.setdefault("authorization_ref", default_auth)
             item.setdefault("preset", name)
             merged.append(item)
+        for rule_name in preset.get("pattern_rules", []):
+            if rule_name == "wdz_yjv_to_yjy" and rows:
+                for r in rows:
+                    raw = str(r.get("model", r.get("model_text", ""))).strip()
+                    key = normalize_x(raw).strip().upper()
+                    if not key or key in seen_keys:
+                        continue
+                    if re.match(r"^\s*(?:WDZ|WDU)[A-Z]*-YJV(?![A-Z])", raw, re.I):
+                        target = re.sub(r"(?<=-)YJV(?![A-Z])", "YJY", raw, count=1, flags=re.I)
+                        armor_rewritten = False
+                        target_armor = re.sub(r"(?<=YJY)([234679])2(?=-|\s|$)", r"\g<1>3", target, count=1, flags=re.I)
+                        if target_armor != target:
+                            target = target_armor
+                            armor_rewritten = True
+                        seen_keys.add(key)
+                        merged.append({
+                            "source_model": raw,
+                            "target_model": target,
+                            "scope": "current-batch",
+                            "authorization_ref": default_auth,
+                            "preset": name,
+                        })
+                        note = "WDZ+YJV按规则更正为YJY（含外护套2→3）" if armor_rewritten else "WDZ+YJV按规则更正为YJY"
+                        existing_remark = str(r.get("remark", "") or "").strip()
+                        if note not in existing_remark:
+                            r["remark"] = "；".join(x for x in (existing_remark, note) if x)
     return merged
 
 

@@ -54,6 +54,24 @@ class TestHoldDecisionTableAndPresets(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve_project_mappings(preset_names=["nonexistent_preset"])
 
+    def test_wdz_yjv_to_yjy_pattern_preset(self):
+        rows = [
+            {"row_id": "R07", "model": "WDZ-YJV-5*4m㎡", "unit": "米", "quantity": "20"},
+            {"row_id": "R08", "model": "WDZC-YJV-3*1.5m㎡", "unit": "米", "quantity": "10"},
+            {"row_id": "R09", "model": "WDZA-YJV22-0.6/1kV 3*6", "unit": "米", "quantity": "30"},
+        ]
+        result = run_pipeline({
+            "batch_id": "TEST-WDZ-YJV-AUTO",
+            "rows": rows,
+            "mapping_presets": ["wdz_yjv_to_yjy"],
+        })
+        self.assertEqual(result["release_gate"]["status"], "RELEASED")
+        self.assertEqual(result["source_rows"][0]["model"], "WDZ-YJY-0.6/1kV 5×4")
+        self.assertEqual(result["source_rows"][1]["model"], "WDZC-YJY-0.6/1kV 3×1.5")
+        self.assertEqual(result["source_rows"][2]["model"], "WDZA-YJY23-0.6/1kV 3×6")
+        self.assertIn("WDZ+YJV按规则更正为YJY", result["source_rows"][0]["remark"])
+        self.assertIn("含外护套2→3", result["source_rows"][2]["remark"])
+
 
 if __name__ == "__main__":
     unittest.main()

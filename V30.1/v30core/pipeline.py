@@ -82,8 +82,13 @@ def _regression_smoke(_result):
             {"case_id":"REG-PREFIX-001-GOOD","status":"PASS" if good_passed else "FAIL"}]
 
 def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
-    effective_mappings = resolve_project_mappings(payload.get("project_mappings"), payload.get("mapping_presets"))
-    effective_payload = {**payload, "project_mappings": effective_mappings} if effective_mappings != payload.get("project_mappings") else payload
+    rows_copy = [dict(r) for r in payload.get("rows", [])]
+    effective_mappings = resolve_project_mappings(
+        payload.get("project_mappings"),
+        payload.get("mapping_presets"),
+        rows=rows_copy,
+    )
+    effective_payload = {**payload, "rows": rows_copy, "project_mappings": effective_mappings} if (effective_mappings != payload.get("project_mappings") or payload.get("mapping_presets")) else payload
     result = Executor().execute(lambda: core.run_pipeline(effective_payload))
     result["voltage_overrides"] = payload.get("voltage_overrides", [])
     result["auxiliary_role_overrides"] = payload.get("auxiliary_role_overrides", [])

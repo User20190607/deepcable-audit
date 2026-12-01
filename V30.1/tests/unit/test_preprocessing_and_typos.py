@@ -21,6 +21,11 @@ class TestPreprocessingAndTypos(unittest.TestCase):
         self.assertEqual(canonical_model(ast), "WDZCN-YJY-0.6/1kV 4×4")
         self.assertEqual(ast.unknown_tokens, [])
 
+    def test_unicode_mm2_unit_suffix(self):
+        self.assertEqual(canonical_model(parse_model("BVR-2.5m㎡")), "BVR-450/750V 1×2.5")
+        self.assertEqual(canonical_model(parse_model("WDZ-YJY-4*25+1*16m㎡")), "WDZ-YJY-0.6/1kV 4×25+1×16")
+        self.assertEqual(canonical_model(parse_model("RVS-2*1.5m㎡")), "RVS-300/300V 2×1.5")
+
     def test_suspect_prefix_dzcn_stays_hold_with_suggestion(self):
         result = run_pipeline({
             "batch_id": "TEST-DZCN",

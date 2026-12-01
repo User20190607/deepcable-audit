@@ -52,9 +52,14 @@ PRODUCT_RULES: dict[str, dict[str, Any]] = {
     "NO_POWER_VOLTAGE": {"kind":"NONE","rule_id":"VOLT-NOT-APPLICABLE"},
 }
 
-CONTROL_PRODUCTS = ("KVVRP","KVVR","KVVP","KVV","KYJYP","KYJY","KYYP","KYY")
+CONTROL_PRODUCTS = (
+    "KVVRP3","KVVRP2","KVVRP","KVVR","KVVP4","KVVP3","KVVP2","KVVP","KVV",
+    "KYJVRP3","KYJVRP2","KYJVRP","KYJVR","KYJVP4","KYJVP3","KYJVP2","KYJVP","KYJV",
+    "KYJYRP3","KYJYRP2","KYJYRP","KYJYR","KYJYP4","KYJYP3","KYJYP2","KYJYP","KYJY",
+    "KYYRP","KYYR","KYYP3","KYYP2","KYYP","KYY",
+)
 COMPUTER_PRODUCTS = ("DJYPV","DJYYP","DJYVP","DJYPVP","DJYJPV")
-POWER_PRODUCTS = ("YJV","YJY","YJLV","YJLY","VV","YY")
+POWER_PRODUCTS = ("YJLHV","YJLHY","YJLV","YJLY","YJRV","YJVP","YJ(F)E","YJFE","YJFER","YJV","YJY","VLV","VV","YY")
 MINERAL_PRODUCTS = ("BTTZ","BTTRZ","BBTRZ","YTTWY","YTTW","NG-A")
 NO_VOLTAGE_PRODUCTS = ("CAT6","CAT5E")
 PRODUCT_TOKENS = sorted(
@@ -82,7 +87,14 @@ def _strip_prefixes(text: str) -> str:
     value = str(text or "").strip().upper().replace("＊", "*")
     # Strip known prefixes only at the beginning; do not collapse WDZN/WDZBN,
     # WDZC/WDZB, WDU or project-specific prefix identities in stored output.
-    prefixes = ("WDZBN","WDZCN","WDZAN","WDZN","WDZB","WDZC","WDZ","WDUZA","WDUZB","WDUZC","WDUZN","WDUZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR","WD")
+    prefixes = (
+        "WDZBNJ","WDZCNJ","WDZANJ","WDZBNS","WDZCNS","WDZANS",
+        "WDZBN","WDZCN","WDZAN","WDZDN","WDZN","WDZB2N","WDZB1N","WDZB2","WDZB1",
+        "WDZB","WDZC","WDZA","WDZD","WDZ","WDN",
+        "WDUZA","WDUZB","WDUZC","WDUZD","WDUZN","WDUZAN","WDUZBN","WDUZCN","WDUZ","WDU",
+        "ZANJ","ZBNJ","ZCNJ","ZANS","ZBNS","ZCNS","ZAN","ZBN","ZCN","ZDN","ZRN",
+        "ZRA","ZRB","ZRC","ZC","ZB","ZA","ZD","ZR","WD","NJ","NS","NH","N","B1","B2",
+    )
     changed = True
     while changed:
         changed = False

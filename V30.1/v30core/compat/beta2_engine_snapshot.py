@@ -20,23 +20,59 @@ from v30core.validation.twisted_pair_model_rule import normalize_four_core_twist
 from v30core.validation.twisted_pair_quantity_rule import apply_four_core_twisted_quantity
 
 VERSION = "30.0.0-alpha1"
-PREFIXES = {"WDZBN","WDZCN","WDZAN","WDZB","WDZN","WDZC","WDZ","WDUZA","WDUZB","WDUZC","WDUZN","WDUZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR"}
+PREFIXES = {
+    # GB/T 19666-2019: 无卤(W) + 低烟(D) + 阻燃(ZA/ZB/ZC/ZD) + 耐火(N/NJ/NS)
+    "WDZBN","WDZCN","WDZAN","WDZDN","WDZN",
+    "WDZBNJ","WDZCNJ","WDZANJ","WDZBNS","WDZCNS","WDZANS",
+    "WDZB","WDZC","WDZA","WDZD","WDZ","WDN","WD",
+    "WDZB1","WDZB2","WDZB1N","WDZB2N",
+    "WDUZA","WDUZB","WDUZC","WDUZD","WDUZN","WDUZAN","WDUZBN","WDUZCN","WDUZ","WDU",
+    "ZAN","ZBN","ZCN","ZDN","ZRN","ZANJ","ZBNJ","ZCNJ","ZANS","ZBNS","ZCNS",
+    "ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZD","ZR","N","NJ","NS","NH"
+}
 PRODUCTS = {
     "RYJSP","RYJYP","RYJY","RYJS","RYJP","RYSP","RVVSP","RVVPS","RVVP","RVV","RVSP","RVS","N-RVS","RV",
-    "RYYSP","RYYP","RYY","RYS","RYJ","RY","YJLV","YJLY","YJV","YJY","YY","VV","BLVV","NG-A","YTTW","PV1-F","DJYPV","DJYYP","DJYVP","DJYPVP","DJYJPV","BYJR","BYJS","BYJ","BYR","BVR","BVV","BV",
-    "KVVRP","KVVR","KVVP","KVV","KYYP","KYJY","KYY","JHS","BTTRZ","BBTRZ","BTTZ","YTTWY"
+    "RYYSP","RYYP","RYY","RYS","RYJ","RY",
+    "YJLHV","YJLHY","YJLV","YJLY","YJRV","YJVP","YJ(F)E","YJFE","YJFER","YJV","YJY","VLV","VV","YY","BLVV",
+    "NG-A","YTTW","PV1-F","DJYPV","DJYYP","DJYVP","DJYPVP","DJYJPV","BYJR","BYJS","BYJ","BYR","BVR","BVV","BV",
+    "KVVRP3","KVVRP2","KVVRP","KVVR","KVVP4","KVVP3","KVVP2","KVVP","KVV",
+    "KYJVRP3","KYJVRP2","KYJVRP","KYJVR","KYJVP4","KYJVP3","KYJVP2","KYJVP","KYJV",
+    "KYJYRP3","KYJYRP2","KYJYRP","KYJYR","KYJYP4","KYJYP3","KYJYP2","KYJYP","KYJY",
+    "KYYRP","KYYR","KYYP3","KYYP2","KYYP","KYY",
+    "JHS","BTTRZ","BBTRZ","BTTZ","YTTWY"
 }
 PRODUCTS_BY_LENGTH = sorted(PRODUCTS, key=len, reverse=True)
 WIRE_PRODUCTS = {"BV","BVR","BYJ","BYR","BYJR","BYJS","RYJ"}
-PVC_PRODUCTS = {"YJV","YJLV","BV","BVR","BVV","RV","RVV","RVS","RVVP","RVSP","RVVSP","RVVPS","KVV","KVVP","KVVR","KVVRP"}
-POWER_PRODUCTS = {"YJV","YJY","YJLV","YJLY","VV","YY"}
-CONTROL_PRODUCTS = {"KVV","KVVP","KVVR","KVVRP","KYY","KYYP","KYJY","KYJYP"}
+PVC_PRODUCTS = {
+    "YJV","YJLV","VLV","YJLHV","YJRV","YJVP","VV","BV","BVR","BVV",
+    "RV","RVV","RVS","RVVP","RVSP","RVVSP","RVVPS",
+    "KVV","KVVP","KVVR","KVVRP","KVVP2","KVVP3","KVVP4","KVVRP2","KVVRP3",
+    "KYJV","KYJVR","KYJVP","KYJVRP","KYJVP2","KYJVP3","KYJVP4","KYJVRP2","KYJVRP3",
+}
+PE_SHEATH_PRODUCTS = {
+    "YJY","YJLY","YJLHY","YY","RYJY","RYY","RYYP",
+    "KYJY","KYJYR","KYJYP","KYJYRP","KYJYP2","KYJYP3","KYJYP4","KYJYRP2","KYJYRP3",
+    "KYY","KYYR","KYYP","KYYRP","KYYP2","KYYP3",
+}
+FLEXIBLE_OR_WIRE_NO_ARMOR = {
+    "BV","BVR","BVV","RV","RVS","RVV","RVVP","RVSP","RVVSP","RVVPS",
+    "BYJ","BYR","BYJR","BYJS","RY","RYJ","RYS","RYY","RYYP","RYSP","RYJS","RYJP","RYJY","RYJYP","RYJSP","RYYSP",
+}
+POWER_PRODUCTS = {"YJV","YJY","YJLV","YJLY","YJLHV","YJLHY","VLV","VV","YY","YJRV","YJVP","YJ(F)E","YJFE","YJFER"}
+CONTROL_PRODUCTS = {
+    "KVV","KVVP","KVVR","KVVRP","KVVP2","KVVP3","KVVP4","KVVRP2","KVVRP3",
+    "KYJV","KYJVR","KYJVP","KYJVRP","KYJVP2","KYJVP3","KYJVP4","KYJVRP2","KYJVRP3",
+    "KYJY","KYJYR","KYJYP","KYJYRP","KYJYP2","KYJYP3","KYJYP4","KYJYRP2","KYJYRP3",
+    "KYY","KYYR","KYYP","KYYRP","KYYP2","KYYP3",
+}
+ARMOR_CODE_RE = re.compile(r"^(?:22|23|32|33|42|43|62|63|72|73|92|93)")
+CONTROL_DASH_ARMOR_RE = re.compile(r"-(22|23|32|33|42|43|62|63|72|73|92|93)(?=-|$)")
 WIRE_300_500 = {"BVV","BLVV","RVV","RYJY","RYY","JHS"}
 PAIR_300_300 = {"RVS","N-RVS","RYJS","RYS","RVVP","RVSP","RYSP","RYJSP","RYJYP","RVVSP","RYYSP","RYYP"}
 AUX_SECTION_REFERENCE = {"4":"2.5","6":"4","10":"6","16":"10","25":"16","35":"16","50":"25","70":"35","95":"50","120":"70","150":"70","185":"95","240":"120","300":"150"}
 COLOR_ORDER = ["黄","绿","红","蓝","双","黑","白","棕"]
 COLOR_ALIASES = {"地线":"双","黄绿":"双","黄绿双色":"双","双色":"双"}
-CORE_RE = re.compile(r"(?P<expr>(?:\d+\s*[×xX*]\s*)?\d+(?:\.\d+)?(?:\s*\+\s*\d+\s*[×xX*]\s*\d+(?:\.\d+)?)*?)\s*(?:mm(?:²|2)?|平方)?\s*$", re.I)
+CORE_RE = re.compile(r"(?P<expr>(?:\d+\s*[×xX*]\s*)?\d+(?:\.\d+)?(?:\s*\+\s*\d+\s*[×xX*]\s*\d+(?:\.\d+)?)*?)\s*(?:mm(?:²|2)?|m㎡|㎡|平方)?\s*$", re.I)
 VOLTAGE_RE = re.compile(r"(?<![\w.])(?P<v>(?:DC\s*\d+(?:/\d+)?\s*V|\d+(?:\.\d+)?/\d+(?:\.\d+)?\s*kV|\d+(?:\.\d+)?\s*kV|\d+/\d+\s*V|\d+\s*V))", re.I)
 INSTALL_SUFFIX_RE = re.compile(
     r"\s+(?P<inst>(?:(?:SC|JDG|KBG|MT|PC|PVC|RC|FPC|TC|CP)\d{1,3}|CT|MR|PR|SR|WC|CC|FC|WE|CE|FE|SCE|BC|CLC|ACC)"
@@ -62,6 +98,7 @@ class ModelAST:
     core_expression: Optional[str]
     category: str
     unknown_tokens: list[str]
+    armor: Optional[str] = None
 
 def decimal(value: Any, field: str = "quantity") -> Decimal:
     if value is None or isinstance(value, bool):
@@ -83,7 +120,8 @@ def normalize_x(s: str) -> str:
     return re.sub(r"(?<=\d)\s*[xX*]\s*(?=\d)", "×", s)
 
 def find_prefix(s: str) -> Optional[str]:
-    m = re.match(r"^\s*([A-Za-z]+)(?=-)", s)
+    u = re.sub(r"^\s*B[12]-", "", s, flags=re.I)
+    m = re.match(r"^\s*([A-Za-z0-9]+)(?=-)", u)
     if not m:
         return None
     p = m.group(1).upper()
@@ -92,12 +130,21 @@ def find_prefix(s: str) -> Optional[str]:
 def find_product(s: str) -> Optional[str]:
     u = s.upper()
     for p in PRODUCTS_BY_LENGTH:
-        if re.search(rf"(?<![A-Z]){re.escape(p)}(?=[\s\-0-9]|$)", u):
+        # Products ending with shield digit (e.g. KVVP2, KYJYRP2) must not steal the first digit of armor (e.g. KYJYRP23).
+        tail = r"(?=[\s\-]|$)" if p[-1].isdigit() else r"(?=[\s\-0-9]|$)"
+        if re.search(rf"(?<![A-Z]){re.escape(p)}{tail}", u):
             return p
     for p in PRODUCTS_BY_LENGTH:
         if u.startswith(p) and len(u) > len(p) and u[len(p)].isdigit():
             return p
     return None
+
+def extract_armor(no_core: str, product: Optional[str]) -> Optional[str]:
+    if not product:
+        return None
+    u = no_core.upper()
+    m = re.search(rf"(?<![A-Z]){re.escape(product)}(?P<armor>-?(?:22|23|32|33|42|43|62|63|72|73|92|93))(?![0-9])", u)
+    return m.group("armor") if m else None
 
 SINGLE_CORE_PRODUCTS = WIRE_PRODUCTS | {"BVV"}
 
@@ -180,13 +227,21 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
     if fixed_v != working:
         audit["voltage_typo_fixed"] = "0.6/1V->0.6/1kV"
         working = fixed_v
-    pref_m = re.match(r"^\s*([A-Za-z]+)(?=-)", working)
+    pref_m = re.match(r"^\s*([A-Za-z0-9]+)(?=-)", working)
     if pref_m:
         raw_pref = pref_m.group(1).upper()
         if raw_pref in PREFIX_TYPO_MAP:
             target_pref = PREFIX_TYPO_MAP[raw_pref]
             audit["prefix_typo_fixed"] = f"{raw_pref}->{target_pref}"
             working = target_pref + working[pref_m.end():]
+    dedup_m = re.match(r"^\s*([A-Za-z0-9]+)-\1-", working, re.I)
+    if dedup_m:
+        audit["dedup_prefix"] = dedup_m.group(1).upper()
+        working = working[:dedup_m.start(1)] + dedup_m.group(1) + "-" + working[dedup_m.end():]
+    nnh_m = re.match(r"^\s*N-NH-", working, re.I)
+    if nnh_m:
+        audit["dedup_prefix"] = "N-NH->N"
+        working = "N-" + working[nnh_m.end():]
     return working, audit
 
 def parse_model(text: str) -> ModelAST:
@@ -202,15 +257,18 @@ def parse_model(text: str) -> ModelAST:
     if vm:
         voltage = re.sub(r"\s+", "", vm.group("v"))
         voltage = voltage.replace("KV", "kV").replace("kv", "kV")
+        voltage = {"0.3/0.5kV": "300/500V", "0.45/0.75kV": "450/750V", "0.3/0.3kV": "300/300V"}.get(voltage, voltage)
         no_voltage = s[:vm.start()] + " " + s[vm.end():]
     cm = CORE_RE.search(no_voltage)
     expr = normalize_x(cm.group("expr")).replace(" ", "") if cm else None
     no_core = no_voltage[:cm.start()] if cm else no_voltage
+    armor = extract_armor(no_core, product)
     comps = parse_components(expr, product)
     grade_m = re.search(r"(?<![A-Z0-9])B([12])(?![A-Z0-9])", s.upper())
     grade = f"B{grade_m.group(1)}" if grade_m else None
     remainder = no_core.upper()
-    for token in (prefix, product, "B1", "B2"):
+    prod_token = f"{product}{armor}" if (product and armor) else product
+    for token in (prefix, prod_token, product, "B1", "B2", "FY1"):
         if token:
             remainder = re.sub(re.escape(token), " ", remainder)
     remainder = re.sub(r"[\s\-_:：,，()（）]", "", remainder)
@@ -228,14 +286,15 @@ def parse_model(text: str) -> ModelAST:
     else:
         category = "other"
     voltage = voltage or default_voltage(product, comps)
-    return ModelAST(original, prefix, product, grade, voltage, comps, expr, category, unknown)
+    return ModelAST(original, prefix, product, grade, voltage, comps, expr, category, unknown, armor=armor)
 
 def canonical_model(ast: ModelAST) -> Optional[str]:
     if ast.category == "weak-current":
         return ast.original
     if not ast.product:
         return None
-    head = [x for x in (ast.prefix, ast.product, ast.grade, ast.voltage) if x]
+    prod_str = f"{ast.product}{ast.armor or ''}"
+    head = [x for x in (ast.prefix, prod_str, ast.grade, ast.voltage) if x]
     if not ast.components:
         return "-".join(head)
     rendered = []
@@ -267,8 +326,20 @@ def validate_ast(ast: ModelAST) -> list[dict[str, str]]:
         if suspect_hints:
             finding["suggested_prefix_fixes"] = suspect_hints
         findings.append(finding)
+    is_halogen_free = bool((ast.prefix and ast.prefix.startswith(("WDZ", "WDU"))) or ast.grade == "B1")
+    armor_digits = ast.armor.lstrip("-") if ast.armor else ""
     if ast.prefix and ast.prefix.startswith(("WDZ", "WDU")) and ast.product in PVC_PRODUCTS:
         findings.append({"code":"HALOGEN_FREE_PVC_CONFLICT","severity":"HOLD","field":"model","message":"低烟无卤前缀与当前识别的PVC材料产品代码存在冲突；需要完整、已授权的映射。"})
+    elif is_halogen_free and armor_digits.endswith("2"):
+        findings.append({"code":"HALOGEN_FREE_PVC_CONFLICT","severity":"HOLD","field":"model","message":f"低烟无卤或B1级前缀与含PVC外护套的铠装代号 {ast.armor} 存在冲突，外护套应为聚烯烃（末位3，如23/33/63）。"})
+    if ast.product in PE_SHEATH_PRODUCTS and armor_digits.endswith("2"):
+        findings.append({"code":"SHEATH_ARMOR_MATERIAL_MISMATCH","severity":"HOLD","field":"model","message":f"聚乙烯/聚烯烃护套产品 {ast.product} 在国标 GB/T 12706/9330 中不与PVC外护套铠装 {ast.armor} 组合，请核对是否应为 V+{armor_digits} 或 Y+{armor_digits[:-1]}3。"})
+    if ast.category == "power" and len(ast.components) == 1 and ast.components[0].cores == 1 and armor_digits[:1] in {"2", "3", "4", "5"}:
+        findings.append({"code":"SINGLE_CORE_MAGNETIC_ARMOR","severity":"HOLD","field":"model","message":f"单芯交流电力电缆严禁使用磁性钢带/钢丝铠装 {ast.armor}，应改用非磁性铠装（62/63/72/73）。"})
+    if ast.product in FLEXIBLE_OR_WIRE_NO_ARMOR and ast.armor:
+        findings.append({"code":"WIRE_OR_CORD_ARMOR_CONFLICT","severity":"HOLD","field":"model","message":f"电线/软线产品 {ast.product} 通常不带金属铠装代号 {ast.armor}，请核对是否误标。"})
+    if ast.prefix and re.search(r"B[12]", ast.prefix):
+        findings.append({"code":"NONSTANDARD_GRADE_PREFIX_COMPOUND","severity":"WARN","field":"model","message":f"前缀 {ast.prefix} 将GB 31247燃烧等级混拼其中，建议规范拆分为阻燃无卤前缀与独立后缀 -B1/-B2。"})
     if not ast.voltage:
         findings.append({"code":"VOLTAGE_UNRESOLVED","severity":"HOLD","field":"voltage","message":"未找到明确电压或适用的缺省电压规则。"})
     if len(ast.components) >= 2:

@@ -17,8 +17,13 @@ FIXED_300_500 = {"RVV","RYJY","RYY","JHS","BVV","BLVV"}
 FIXED_300_300 = {"RVVP","RVSP","RYYP","RYJYP","RYJSP","RVS","N-RVS","RYJS","RYS","RYSP","RVVSP","RYYSP"}
 FIXED_450_750 = {"BVR","BYJR"}
 SECTION_300_500_450_750 = {"BV","BYJ","BYR","BYJS","RYJ"}
-POWER = {"YJV","YJY","VV","YY","YJLV","YJLY"}
-CONTROL = {"KVV","KVVR","KVVP","KVVRP","KYY","KYYP","KYJY","KYJYP"}
+POWER = {"YJLHV","YJLHY","YJLV","YJLY","YJRV","YJVP","YJ(F)E","YJFE","YJFER","YJV","YJY","VLV","VV","YY"}
+CONTROL = {
+    "KVV","KVVR","KVVP","KVVRP","KVVP2","KVVP3","KVVP4","KVVRP2","KVVRP3",
+    "KYJV","KYJVR","KYJVP","KYJVRP","KYJVP2","KYJVP3","KYJVP4","KYJVRP2","KYJVRP3",
+    "KYJY","KYJYR","KYJYP","KYJYRP","KYJYP2","KYJYP3","KYJYP4","KYJYRP2","KYJYRP3",
+    "KYY","KYYR","KYYP","KYYRP","KYYP2","KYYP3",
+}
 COMPUTER = {"DJYPV","DJYYP","DJYVP","DJYPVP","DJYJPV"}
 MINERAL = {"BTTZ","BTTRZ","BBTRZ","YTTWY","YTTW","NG-A"}
 
@@ -30,7 +35,14 @@ def _norm(value):
 
 def _product(model):
     value = str(model or "").strip().upper()
-    prefixes = ("WDZBN","WDZCN","WDZAN","WDZN","WDZB","WDZC","WDZ","WDUZA","WDUZB","WDUZC","WDUZN","WDUZ","WDU","ZRA","ZRB","ZRC","ZCN","ZB","ZC","ZA","ZR","WD")
+    prefixes = (
+        "WDZBNJ","WDZCNJ","WDZANJ","WDZBNS","WDZCNS","WDZANS",
+        "WDZBN","WDZCN","WDZAN","WDZDN","WDZN","WDZB2N","WDZB1N","WDZB2","WDZB1",
+        "WDZB","WDZC","WDZA","WDZD","WDZ","WDN",
+        "WDUZA","WDUZB","WDUZC","WDUZD","WDUZN","WDUZAN","WDUZBN","WDUZCN","WDUZ","WDU",
+        "ZANJ","ZBNJ","ZCNJ","ZANS","ZBNS","ZCNS","ZAN","ZBN","ZCN","ZDN","ZRN",
+        "ZRA","ZRB","ZRC","ZC","ZB","ZA","ZD","ZR","WD","NJ","NS","NH","N","B1","B2",
+    )
     changed = True
     while changed:
         changed = False

@@ -39,7 +39,7 @@
         "N",
         "PE"
       ],
-      "expected_status": "WARN",
+      "expected_status": "HOLD",
       "expected_codes": [
         "AUX_SECTION_BELOW_COMMON_REFERENCE",
         "INDEPENDENT_AUX_SECTION_BELOW_COMMON_REFERENCE"
@@ -92,14 +92,22 @@
         "PEN_CRITERIA_NOT_CONFIGURED",
         "INDEPENDENT_PEN_CRITERIA_NOT_CONFIGURED"
       ]
+    },
+    {
+      "case_id": "AUX-007-4X10-1X4-BELOW-REFERENCE",
+      "model": "ZC-YJV-0.6/1kV 4×10+1×4",
+      "roles": null,
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "AUX_SECTION_BELOW_COMMON_REFERENCE",
+        "INDEPENDENT_AUX_SECTION_BELOW_COMMON_REFERENCE"
+      ]
     }
   ],
   "invariants": [
-    "Do not treat common pairings as national-standard mandatory requirements.",
-    "Do not treat common pairings as national-standard mandatory requirements.",
-    "A deviation below or above the common pairing table is WARN only; it is not a statutory non-compliance finding and does not block release by itself.",
-    "Do not treat common pairings as national-standard mandatory requirements.",
-    "Do not treat common pairings as national-standard mandatory requirements.",
-    "Do not treat common pairings as national-standard mandatory requirements."
+    "The common pairing table is a workflow review reference, not a national-standard mandatory requirement.",
+    "Below-reference auxiliary section triggers HOLD pending design evidence; this is not by itself a statutory non-compliance determination.",
+    "Above-reference auxiliary section remains WARN and must not be silently reduced.",
+    "No automatic model or quantity rewrite is authorized by this reference table."
   ]
 }

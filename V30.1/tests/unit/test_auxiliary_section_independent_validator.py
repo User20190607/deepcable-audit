@@ -15,7 +15,7 @@ class IndependentAuxiliarySectionAuditTests(unittest.TestCase):
         rows = [{"model":"ZC-YJV-0.6/1kV 3×240+2×100","source_row_ids":["X"],"auxiliary_conductor_roles":["N","PE"]}]
         result = audit_auxiliary_sections_independently(rows)
         self.assertEqual(result[0]["code"], "INDEPENDENT_AUX_SECTION_BELOW_COMMON_REFERENCE")
-        self.assertEqual(result[0]["severity"], "WARN")
+        self.assertEqual(result[0]["severity"], "HOLD")
 
     def test_independent_audit_detects_oversized(self):
         rows = [{"model":"ZC-YJV-0.6/1kV 3×150+2×95","source_row_ids":["X"],"auxiliary_conductor_roles":["N","PE"]}]

@@ -15,7 +15,21 @@ def validate_prefixes_independently(source_rows: list[dict],
         "v30core.validation.rule_coverage", fromlist=["evaluate_rule_coverage"]
     ).evaluate_rule_coverage(source_rows, output_rows)["checks"]}
     for row in source_rows:
-        raw = row.get("model", row.get("raw_model", ""))
+        raw = str(row.get("model", row.get("raw_model", ""))).strip().upper()
+        row_id = str(row.get("row_id", ""))
+        mapping_match = re.match(r"^(?P<prefix>WDZ(?:AN|A|N|B)?)-YJV(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)", raw)
+        if mapping_match:
+            prefix = mapping_match.group("prefix")
+            armor = mapping_match.group("armor") or ""
+            if armor == "22":
+                armor = "23"
+            expected = f"{prefix}-YJY{armor}"
+            matching = [out for out in output_rows if row_id and row_id in [str(x) for x in out.get("source_row_ids", [])]]
+            if not matching or any(not str(out.get("model", "")).strip().upper().startswith(expected) for out in matching):
+                findings.append({"code": "INDEPENDENT_MODEL_MAPPING_FAILED", "severity": "BLOCK",
+                    "source_row_id": row.get("row_id"), "raw_model": raw, "expected_prefix": expected,
+                    "message": f"Authorized power-cable mapping must emit {expected}; control-cable families are excluded"})
+            continue
         family = identify_family(raw)
         if family not in PREFIX_RULES:
             continue

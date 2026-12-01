@@ -13,6 +13,16 @@ PREFIX_RULES = {
     "RYYSP": {"rule_id": "PREFIX-WDZ-RYYSP", "required_prefix": "WDZ-"},
     "YJY": {"rule_id": "PREFIX-WDZ-YJY", "required_prefix": "SOURCE_GRADE_PRESERVING_WDZ"},
 }
+MODEL_MAPPING_RULES = {
+    "WDZ-YJV-TO-YJY": {
+        "rule_id": "MODEL-MAP-WDZ-YJV-TO-YJY",
+        "source_prefixes": ("WDZ", "WDZA", "WDZN", "WDZAN", "WDZB"),
+        "source_product": "YJV",
+        "target_product": "YJY",
+        "scope": "power_cable_only",
+    }
+}
+
 FAMILY_PATTERN_ORDER = tuple(sorted(PREFIX_RULES, key=len, reverse=True))
 
 

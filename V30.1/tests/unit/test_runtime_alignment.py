@@ -10,9 +10,9 @@ class RuntimeAlignmentTests(unittest.TestCase):
     def test_canonical_registry_covers_all_runtime_rules(self):
         result = audit_runtime_alignment()
         self.assertEqual(result["status"], "PASS", result)
-        self.assertEqual(result["runtime_rule_count"], 46)
-        self.assertEqual(result["registered_rule_count"], 46)
-        self.assertEqual(result["test_reference_count"], 78)
+        self.assertEqual(result["runtime_rule_count"], 47)
+        self.assertEqual(result["registered_rule_count"], 47)
+        self.assertEqual(result["test_reference_count"], 79)
         self.assertEqual(result["missing_test_references"], [])
         self.assertEqual(result["missing_runtime_rules"], [])
         self.assertEqual(result["orphaned_active_rules"], [])

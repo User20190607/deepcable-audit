@@ -52,6 +52,12 @@ class TestStandardsPrefixesArmorAndControl(unittest.TestCase):
             ("ZAN-YJY23-0.6/1kV 3*4", "WDZAN-YJY23-0.6/1kV 3×4"),
             ("YJY22-0.6/1kV 3*4", "WDZ-YJY23-0.6/1kV 3×4"),
             ("WDZA-YJY22-0.6/1kV 3*50", "WDZA-YJY23-0.6/1kV 3×50"),
+            ("WDZ-YJV-0.6/1kV 3*6", "WDZ-YJY-0.6/1kV 3×6"),
+            ("WDZA-YJV-0.6/1kV 3*50", "WDZA-YJY-0.6/1kV 3×50"),
+            ("WDZN-YJV-0.6/1kV 4*4", "WDZN-YJY-0.6/1kV 4×4"),
+            ("WDZAN-YJV23-0.6/1kV 3*4", "WDZAN-YJY23-0.6/1kV 3×4"),
+            ("WDZB-YJV-0.6/1kV 5*10", "WDZB-YJY-0.6/1kV 5×10"),
+            ("WDZB-YJV22-0.6/1kV 5*10", "WDZB-YJY23-0.6/1kV 5×10"),
         ]
         for raw, expected in cases:
             ast = parse_model(raw)
@@ -67,6 +73,8 @@ class TestStandardsPrefixesArmorAndControl(unittest.TestCase):
     def test_merged_gb_validation_rules(self):
         cases = [
             ("WDZB-KYJV-450/750V 4*1.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
+            ("WDZA-KYJV-450/750V 4*1.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
+            ("WDZAN-KYJVRP-450/750V 4*1.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
             ("WDZBN-KYJVP22-450/750V 2*2.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
             ("ZA-YJV22-0.6/1kV 1*16", "HOLD", "SINGLE_CORE_MAGNETIC_ARMOR"),
             ("RVSP22-300/500V 4*1.5", "HOLD", "WIRE_OR_CORD_ARMOR_CONFLICT"),

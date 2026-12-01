@@ -257,6 +257,18 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
         working = re.sub(r"(?<![A-Z0-9])YJRV(?=-|\s|$)", "YJVR", working, count=1, flags=re.I)
         audit["product_mapping"] = "YJRV->YJVR"
 
+    # User-authorized power-cable mappings only: WDZ/WDZA/WDZN/WDZAN/WDZB-YJV -> same-grade WDZ*-YJY.
+    # Exact YJV token matching intentionally excludes KYJV/KYJVP/KYJVRP control-cable families.
+    wdz_yjv_m = re.match(
+        r"^\s*(?P<prefix>WDZ(?:AN|A|N|B)?)-YJV(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)",
+        working, re.I
+    )
+    if wdz_yjv_m:
+        source_prefix = wdz_yjv_m.group("prefix").upper()
+        armor = wdz_yjv_m.group("armor") or ""
+        working = f"{source_prefix}-YJY{armor}" + working[wdz_yjv_m.end():]
+        audit["product_mapping"] = f"{source_prefix}-YJV->{source_prefix}-YJY"
+
     # YJY power-cable family: complete WDZ prefix and preserve the source fire grade.
     yjy_m = re.match(r"^\s*(?:(?P<prefix>[A-Za-z0-9]+)-)?YJY(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)", working, re.I)
     if yjy_m:

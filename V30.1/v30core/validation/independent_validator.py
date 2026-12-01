@@ -17,7 +17,7 @@ def validate_prefixes_independently(source_rows: list[dict],
     for row in source_rows:
         raw = str(row.get("model", row.get("raw_model", ""))).strip().upper()
         row_id = str(row.get("row_id", ""))
-        mapping_match = re.match(r"^(?P<prefix>WDZ(?:AN|A|N|B)?)-YJV(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\\s|$)", raw)
+        mapping_match = re.match(r"^(?P<prefix>WDZ(?:AN|A|N|B)?)-YJV(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)", raw)
         if mapping_match:
             prefix = mapping_match.group("prefix")
             armor = mapping_match.group("armor") or ""

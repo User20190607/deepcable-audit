@@ -19,14 +19,23 @@ def validate_prefixes_independently(source_rows: list[dict],
         family = identify_family(raw)
         if family not in PREFIX_RULES:
             continue
+        if family == "YJY":
+            match = re.match(r"^(?:(?P<prefix>[A-Z0-9]+)-)?YJY", str(raw).strip().upper())
+            source_prefix = match.group("prefix") if match else None
+            independent_map = {None: "WDZ-", "N": "WDZN-", "ZA": "WDZA-", "ZAN": "WDZAN-", "ZB": "WDZB-", "ZC": "WDZC-"}
+            required = source_prefix + "-" if source_prefix and source_prefix.startswith(("WDZ", "WDU")) else independent_map.get(source_prefix)
+            rid = str(row.get("row_id", ""))
+            matching = [out for out in output_rows if rid and rid in [str(x) for x in out.get("source_row_ids", [])]]
+            if not required or not matching or any(not str(out.get("model", "")).strip().upper().startswith(required) for out in matching):
+                findings.append({"code": "INDEPENDENT_PREFIX_AUDIT_FAILED", "severity": "BLOCK",
+                    "source_row_id": row.get("row_id"), "family": family, "raw_model": raw,
+                    "required_prefix": required, "message": f"YJY must retain source grade and receive matching prefix {required}"})
+            continue
         check = coverage.get(family)
         if not check or check["status"] != "PASS":
-            findings.append({
-                "code": "INDEPENDENT_PREFIX_AUDIT_FAILED",
-                "severity": "BLOCK", "source_row_id": row.get("row_id"),
-                "family": family, "raw_model": raw,
-                "message": f"{family} must be emitted with WDZ- prefix",
-            })
+            findings.append({"code": "INDEPENDENT_PREFIX_AUDIT_FAILED", "severity": "BLOCK",
+                "source_row_id": row.get("row_id"), "family": family, "raw_model": raw,
+                "message": f"{family} must be emitted with WDZ- prefix"})
     return findings
 
 

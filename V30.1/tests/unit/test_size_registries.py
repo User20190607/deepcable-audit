@@ -28,7 +28,7 @@ class SeparateSizeRegistryTests(unittest.TestCase):
         self.assertEqual(result["checks"][0]["normative_status"],"NOT_A_NATIONAL_STANDARD_REQUIREMENT")
         self.assertEqual(audit_auxiliary_pairings_independently(rows),[])
 
-    def test_deviation_from_common_pairing_warns_but_does_not_block(self):
+    def test_above_common_pairing_warns_without_rewriting(self):
         rows=[{"model":"ZC-YJV-0.6/1kV 3×240+2×150","source_row_ids":["D"]}]
         result=validate_auxiliary_core_sizing(rows)
         self.assertEqual(result["status"],"WARN")

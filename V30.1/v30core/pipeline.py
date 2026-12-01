@@ -40,9 +40,9 @@ def _validation_findings(result):
     core_gate = result["release_gate"]
     if core_gate["status"] not in {"RELEASED","RELEASED_WITH_WARNINGS"}:
         findings.append({"code":"CORE_RELEASE_GATE_BLOCK","severity":"BLOCK","details":core_gate})
-    coverage = evaluate_rule_coverage(source, result["aggregated_rows"])
+    coverage = evaluate_rule_coverage(source, output)
     if coverage["status"] != "PASS": findings.append({"code":"RULE_COVERAGE_BLOCK","severity":"BLOCK","details":coverage})
-    findings.extend(validate_prefixes_independently(source, result["aggregated_rows"]))
+    findings.extend(validate_prefixes_independently(source, output))
     findings.extend(validate_voltage_matrix(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))["findings"])
     findings.extend(validate_voltage_completeness_independently(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", [])))
     auxiliary = validate_auxiliary_sections(result["aggregated_rows"], role_overrides=result.get("auxiliary_role_overrides", []))
@@ -107,8 +107,8 @@ def run_pipeline(payload: dict[str, Any]) -> dict[str, Any]:
         "errors":[x.get("code","UNKNOWN") for x in loop.state.unresolved_issues],
         "engine_version":"30.1","loop_version":"1.0"}
     source, output = _audit_inputs(result)
-    coverage = evaluate_rule_coverage(source, result["aggregated_rows"])
-    independent = validate_prefixes_independently(source, result["aggregated_rows"])
+    coverage = evaluate_rule_coverage(source, output)
+    independent = validate_prefixes_independently(source, output)
     reverse = reverse_audit(source, output)
     voltage = validate_voltage_matrix(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))
     voltage_independent = validate_voltage_completeness_independently(result["aggregated_rows"], source_rows=result["source_rows"], project_overrides=result.get("voltage_overrides", []))

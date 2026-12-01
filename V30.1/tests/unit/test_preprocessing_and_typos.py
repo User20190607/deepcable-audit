@@ -21,7 +21,9 @@ class TestPreprocessingAndTypos(unittest.TestCase):
             ("YJRV-0.6/1kV 1*185", "YJVR-0.6/1kV 1×185"),
             ("ZA-YJRV-0.6/1kV 3*150+1*70", "ZA-YJVR-0.6/1kV 3×150+1×70"),
             ("YJ(F)E-0.6/1kV 5*10", "WDZ-YJ(F)Y-0.6/1kV 5×10"),
+            ("WDZ-WDZ-YJ(F)E-0.6/1kV 5*10", "WDZ-YJ(F)Y-0.6/1kV 5×10"),
             ("YJFER-0.6/1kV 3*2.5", "YJ(F)YR-0.6/1kV 3×2.5"),
+            ("WDZ-YJFER-0.6/1kV 3*2.5", "YJ(F)YR-0.6/1kV 3×2.5"),
             ("N-NH-YJLV-0.6/1kV 3*4", "N-YJLV-0.6/1kV 3×4"),
         ]
         for raw, expected in cases:

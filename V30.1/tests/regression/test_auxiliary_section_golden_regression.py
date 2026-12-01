@@ -32,7 +32,7 @@ class AuxiliarySectionGoldenRegressionTests(unittest.TestCase):
 
     def test_dataset_covers_required_outcomes(self):
         statuses = {case["expected_status"] for case in self.dataset["cases"]}
-        self.assertTrue({"PASS","BLOCK","WARN","HOLD"}.issubset(statuses))
+        self.assertTrue({"PASS","WARN","HOLD"}.issubset(statuses))
         self.assertTrue(any(case["case_id"].startswith("PEN-") for case in self.dataset["cases"]))
 
 

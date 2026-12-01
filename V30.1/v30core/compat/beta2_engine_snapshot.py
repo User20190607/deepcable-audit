@@ -243,6 +243,14 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
         audit["dedup_prefix"] = "N-NH->N"
         working = "N-" + working[nnh_m.end():]
 
+    # User-authorized global power-cable mapping; YJY prefix completion follows below.
+    # Exact token boundary excludes YJ(F)E and YJFER.
+    yje_m = re.match(r"^\\s*(?:(?P<prefix>WDZ[A-Z0-9]*|WDU[A-Z0-9]*|N|ZA|ZAN|ZB|ZC|ZR|ZCN|ZBN|ZDN)-)?YJE(?=-|\\s|$)", working, re.I)
+    if yje_m:
+        prefix = yje_m.group("prefix")
+        working = (prefix + "-" if prefix else "") + "YJY" + working[yje_m.end():]
+        audit["product_mapping"] = "YJE->YJY"
+
     # User-confirmed product-code corrections; model-only transformations.
     yjfe_m = re.match(r"^\s*(?:(?:WDZ-)+)?YJ\(F\)E(?=-|\s|$)", working, re.I)
     if yjfe_m:

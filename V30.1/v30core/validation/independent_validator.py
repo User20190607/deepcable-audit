@@ -17,6 +17,16 @@ def validate_prefixes_independently(source_rows: list[dict],
     for row in source_rows:
         raw = str(row.get("model", row.get("raw_model", ""))).strip().upper()
         row_id = str(row.get("row_id", ""))
+        yje_match = re.match(r"^(?:(?P<prefix>WDZ[A-Z0-9]*|WDU[A-Z0-9]*|N|ZA|ZAN|ZB|ZC|ZR|ZCN|ZBN|ZDN)-)?YJE(?=-|\\s|$)", raw)
+        if yje_match:
+            source_prefix = yje_match.group("prefix")
+            prefix_map = {None: "WDZ-", "N": "WDZN-", "ZA": "WDZA-", "ZAN": "WDZAN-", "ZB": "WDZB-", "ZC": "WDZC-", "ZR": "WDZR-", "ZCN": "WDZCN-", "ZBN": "WDZBN-", "ZDN": "WDZDN-"}
+            required = source_prefix + "-" if source_prefix and source_prefix.startswith(("WDZ", "WDU")) else prefix_map.get(source_prefix)
+            expected = (required or "") + "YJY"
+            matching = [out for out in output_rows if row_id and row_id in [str(x) for x in out.get("source_row_ids", [])]]
+            if not required or not matching or any(not str(out.get("model", "")).strip().upper().startswith(expected) for out in matching):
+                findings.append({"code": "INDEPENDENT_MODEL_MAPPING_FAILED", "severity": "BLOCK", "source_row_id": row.get("row_id"), "raw_model": raw, "expected_prefix": expected, "message": f"Authorized YJE mapping must emit {expected} with source-grade prefix completion"})
+            continue
         mapping_match = re.match(r"^(?P<prefix>WDZ(?:AN|A|N|B)?)-YJV(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)", raw)
         if mapping_match:
             prefix = mapping_match.group("prefix")

@@ -1,7 +1,7 @@
 """Deterministic advisory comparison against common auxiliary-core pairings.
 
 The source table is user-supplied common practice, not a national-standard
-mandatory table. Deviations are informational/review findings only.
+mandatory table. Below-reference values HOLD for design evidence review; above-reference values WARN. Neither is a statutory compliance determination.
 """
 from __future__ import annotations
 import json

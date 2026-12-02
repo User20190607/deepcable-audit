@@ -9,3 +9,8 @@ It contains 37 active rules: 32 voltage profiles and 5 user-confirmed WDZ prefix
 The beta2 rulebook remains archived and unchanged. Its heterogeneous legacy sections must be migrated section-by-section with explicit mapping and review; do not wrap or relabel the legacy file as a validated V30.1 registry.
 
 Structural validity and runtime alignment do not establish standard compliance. Evidence status must be independently reviewed.
+
+
+## GB/T 19666 characteristic registry
+
+`gbt19666_characteristic_registry.json` stores the complete Table 2 and Table 3 designation whitelist, Table 1 tokens, clause 5.1.2 ordering, and separately recorded source anomalies. It is a standards reference registry, not a product-mapping authorization and not a runtime normalizer. See `../../docs/GBT_19666_2019_CHARACTERISTIC_RULES.md`.

@@ -5,7 +5,7 @@
 - Target baseline: `v30.1`
 - Development branch: `feat/v30.1-deep-parser-design-m1-m3`
 - Scope: M1 Lexical Analyzer, M2 Field Segmenter, M3 Product Family Recognition
-- Golden baseline: the repository's existing 2,989-row historical Golden Dataset, subject to dataset manifest verification before execution.
+- Test corpus: the requested 2,989-row historical list as a full-corpus characterization/regression input, subject to locating and verifying the exact source artifact. The repository's current scored Golden Dataset v0.2 is a separate, much smaller adjudicated corpus.
 
 ## 1. Decisions frozen by the user
 
@@ -24,7 +24,7 @@ The current V30.1 runtime is entered through `v30core/pipeline.py` and imports t
 
 The new parser must be introduced alongside the existing runtime and integrated only after parity and regression acceptance. It must not silently replace the compatibility parser in this phase.
 
-The repository already has a Golden Dataset directory under `datasets/golden`; its manifest and case inventory are authoritative for the exact data files and row count. The claimed 2,989 rows must be reconciled against that manifest and row-level identifiers before any comparison report is called complete.
+The repository's `datasets/golden/README.md` and `sources/manifest.json` describe Golden Dataset v0.2. The manifest currently identifies one adjudicated image case with 17 source rows; the README explicitly says only ADJUDICATED cases enter scored golden evaluation. The manifest does not identify a 2,989-row source corpus. Therefore, treat the user's 2,989 historical rows as a separate requested full-corpus characterization/regression corpus until its exact source artifact, hash, row IDs and scope are located and verified. Do not label all 2,989 rows as adjudicated gold or calculate accuracy against assistant-generated historical outputs.
 
 ## 3. Scope and non-goals
 
@@ -114,7 +114,7 @@ A future adapter may feed the M3 output to M4 deep parser. A separate normalizer
 
 - All design contracts and schema examples reviewed.
 - Unit tests pass for M1–M3.
-- Golden row count and manifest hash are recorded.
+- The 2,989-row corpus, if supplied/located, is separately hashed and counted; the v0.2 adjudicated golden corpus is audited according to its own manifest.
 - 100% row lineage and raw text preservation.
 - No row silently dropped.
 - No parser-generated model mapping or voltage default.

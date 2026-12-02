@@ -5,7 +5,7 @@
 - Target baseline: `v30.1`
 - Development branch: `feat/v30.1-deep-parser-design-m1-m3`
 - Scope: M1 Lexical Analyzer, M2 Field Segmenter, M3 Product Family Recognition
-- Test corpus: the requested 2,989-row historical list as a full-corpus characterization/regression input, subject to locating and verifying the exact source artifact. The repository's current scored Golden Dataset v0.2 is a separate, much smaller adjudicated corpus.
+- Test corpus: the verified 2,989-row historical workbook `V30.1_采购清单_专家分工复核版.xlsx`, worksheet `原始清单_标准化`, used as a full-corpus characterization/regression input. The repository's scored Golden Dataset v0.2 remains a separate adjudicated corpus.
 
 ## 1. Decisions frozen by the user
 
@@ -24,7 +24,7 @@ The current V30.1 runtime is entered through `v30core/pipeline.py` and imports t
 
 The new parser must be introduced alongside the existing runtime and integrated only after parity and regression acceptance. It must not silently replace the compatibility parser in this phase.
 
-The repository's `datasets/golden/README.md` and `sources/manifest.json` describe Golden Dataset v0.2. The manifest currently identifies one adjudicated image case with 17 source rows; the README explicitly says only ADJUDICATED cases enter scored golden evaluation. The manifest does not identify a 2,989-row source corpus. Therefore, treat the user's 2,989 historical rows as a separate requested full-corpus characterization/regression corpus until its exact source artifact, hash, row IDs and scope are located and verified. Do not label all 2,989 rows as adjudicated gold or calculate accuracy against assistant-generated historical outputs.
+The 2,989-row source workbook was located in the user's Library and independently inspected: `V30.1_采购清单_专家分工复核版.xlsx`, worksheet `原始清单_标准化`, 2,989 data rows (2,990 physical worksheet rows including header), 12 columns. Its SHA-256 in the inspected working copy is `02e3b6da57f0ca1ae27881e02674e51719e58724a4e0f230baaf57710f0ae920`. The repository's `datasets/golden/README.md` and `sources/manifest.json` describe a separate Golden Dataset v0.2; its manifest currently identifies one adjudicated image case with 17 source rows, and only ADJUDICATED cases enter scored golden evaluation. Therefore, use the 2,989-row workbook for full-corpus characterization/regression, and use only adjudicated v0.2 cases for scored golden metrics. Never commit the raw customer/procurement workbook to the public repository; keep only an approved anonymized fixture, source hash, counts and derived aggregate reports.
 
 ## 3. Scope and non-goals
 
@@ -114,7 +114,7 @@ A future adapter may feed the M3 output to M4 deep parser. A separate normalizer
 
 - All design contracts and schema examples reviewed.
 - Unit tests pass for M1–M3.
-- The 2,989-row corpus, if supplied/located, is separately hashed and counted; the v0.2 adjudicated golden corpus is audited according to its own manifest.
+- The 2,989-row workbook is separately hashed and counted; the v0.2 adjudicated golden corpus is audited according to its own manifest.
 - 100% row lineage and raw text preservation.
 - No row silently dropped.
 - No parser-generated model mapping or voltage default.

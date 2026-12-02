@@ -7,7 +7,7 @@ on:
       - "V30.1/**"
       - ".github/workflows/v30.1-regression.yml"
   pull_request:
-    branches: ["main"]
+    branches: ["main", "v30.1"]
     paths:
       - "V30.1/**"
       - ".github/workflows/v30.1-regression.yml"

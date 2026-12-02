@@ -9,3 +9,5 @@
 - Four-core twisted-pair conversion is now split into two independently registered rules: model structure (`4×S` → `2×S`) and quantity multiplier (Decimal ×2). The independent validator, four-case Golden Regression Dataset and release gate are integrated. See `docs/TWISTED_PAIR_RULE_SEPARATION.md`.
 
 - User-confirmed model mappings (2026-12-01): `YJRV→YJVR`, `YJ(F)E→WDZ-YJ(F)Y`, `YJFER→YJ(F)YR`, `YJY22→YJY23`, plus WDZ-family prefix completion for the YJY power-cable family. Runtime preprocessing, canonical Rule Registry, independent prefix audit and regression coverage are required; see `docs/USER_CONFIRMED_MODEL_MAPPINGS_20261201.md`.
+
+- GB/T 19666—2019 characteristic rules: complete Table 1–3 registry, clause 5.1.2 order, strict Table 2/3 whitelist, and explicit handling of two apparent Table 3 B-category NS source anomalies. The anomaly candidates are not silently normalized. See `docs/GBT_19666_2019_CHARACTERISTIC_RULES.md` and `v30core/rules/gbt19666_characteristic_registry.json`.

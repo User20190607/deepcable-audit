@@ -55,3 +55,31 @@
 - INCONCLUSIVE：样本量不足、证据缺失或非确定性波动无法区分。
 
 不得只凭单次模型运行或模型自评宣称优化成功。
+
+
+## 7. Strict JSON Candidate Output Tests（强制）
+
+### 7.1 正向测试
+- 恰好三个字符串字段且内容完整：Schema 通过。
+- `tools_py=""`：视为未修改工具文件，不覆盖当前工具。
+- 非空 `tools_py` 是完整 Python 源码且编译/单测/合同测试通过：允许进入后续评估（不等于自动接受）。
+
+### 7.2 负向测试（必须拒绝）
+- JSON 前后包含解释文字。
+- 使用 Markdown JSON 代码围栏。
+- 缺少任一必需字段或出现第四个字段。
+- 任一字段为 null、数字、数组或对象而非字符串。
+- 重复 JSON 键、尾随逗号、尾随非空白数据或无效转义。
+- `skill_md` 为空、仅有 diff、仅有摘要、包含“其余不变”或缺少必需完整内容。
+- `tools_py` 非空但只是片段、diff 或省略必要函数。
+- Python 编译失败、单元测试失败或工具合同测试失败。
+- 候选试图修改 Golden/Test、Registry、Authorization、Evaluator 或 Gate Policy。
+- JSON 合法但候选引入 P0/P1 回归：仍必须拒绝。
+
+### 7.3 流程顺序测试
+验证候选严格按 JSON parse → Schema → 完整性 → 隔离写入 → Python compile → unit/contract → validation regression → independent audit → gatekeeper 顺序执行。前一步失败时，后续步骤不得运行。
+
+### 7.4 原子性与可追溯测试
+- 校验失败不得覆盖当前 Anchor 或 Accepted Skill。
+- 每个候选记录原始输出哈希、解析结果哈希、Skill/Tools 哈希、模型、提示版本和 Trace 引用。
+- 校验器不得自动补字段、修 JSON、补代码或把不完整文件扩写后当作模型原始输出。

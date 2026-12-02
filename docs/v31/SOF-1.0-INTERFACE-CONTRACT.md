@@ -1,0 +1,61 @@
+# SOF-1.0 工具接口契约
+
+版本：1.0.0；状态：设计冻结候选
+
+## 统一返回类型
+
+```python
+from dataclasses import dataclass, field
+from typing import Any, Literal
+
+Status = Literal["ok", "warning", "hold", "error"]
+
+@dataclass(frozen=True)
+class Issue:
+    code: str
+    severity: str
+    message: str
+    evidence_refs: tuple[str, ...] = ()
+
+@dataclass(frozen=True)
+class ToolResult:
+    status: Status
+    data: dict[str, Any] = field(default_factory=dict)
+    issues: tuple[Issue, ...] = ()
+    provenance: dict[str, str] = field(default_factory=dict)
+```
+
+工具必须无隐式全局状态、显式版本、可重复测试；相同输入与相同版本应得到相同业务结果。时间、随机数、模型输出等非确定性输入必须显式传入并记录。
+
+## 首批接口
+
+```python
+def append_trace(event: dict, context: ToolContext) -> ToolResult: ...
+def query_traces(filters: dict, context: ToolContext) -> ToolResult: ...
+def classify_failure(trace_ref: str, context: ToolContext) -> ToolResult: ...
+def propose_patch(candidate: dict, context: ToolContext) -> ToolResult: ...
+def run_evaluation(request: dict, context: ToolContext) -> ToolResult: ...
+def audit_evaluation(evaluation_ref: str, invariants_ref: str,
+                     context: ToolContext) -> ToolResult: ...
+def decide_gate(evaluation_ref: str, audit_ref: str,
+                authorization_refs: list[str],
+                context: ToolContext) -> ToolResult: ...
+def count_tokens(messages: list[dict], tokenizer_id: str,
+                 context: ToolContext) -> ToolResult: ...
+def check_tool_contract(manifest_ref: str, test_results_ref: str,
+                        context: ToolContext) -> ToolResult: ...
+```
+
+## 权限边界
+- Trace Collector：只能写 Trace Store。
+- Failure Classifier：只能提出分类建议，不得裁定授权或标准含义。
+- Repair/Pruning Optimizer：只能写 Candidate Workspace，不能写 Golden、Test、Registry、Authorization 或 Gate Policy。
+- Evaluator/Auditor：对 Skill、Registry、Authorization、Dataset 定义只读。
+- Gatekeeper：只读所有评估证据，输出 accept/reject/inconclusive；不能自行修补规则。
+- 人工审批：授权记录只能通过独立审批接口变更。
+
+## 错误处理
+错误必须结构化返回，至少区分 INVALID_INPUT、TOOL_FAILURE、VERSION_MISMATCH、MISSING_EVIDENCE、BUDGET_EXCEEDED、POLICY_BLOCKED。禁止静默吞错。
+
+## Token 与输出完整性
+预算超限返回 partial/blocked 状态及未完成项；不得截断型号、数量、TSV 行、审计记录或 JSON 对象。输出需带 `complete=true/false` 与 `truncated=false`；若无法保证完整，必须停止发布并拆分交付。

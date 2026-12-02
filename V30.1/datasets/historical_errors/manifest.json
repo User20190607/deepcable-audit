@@ -10,10 +10,10 @@
     "historical conversation failure reports"
   ],
   "counts": {
-    "adjudicated": 13,
+    "adjudicated": 16,
     "defect_observations": 5,
     "pending_review": 3,
-    "total": 21
+    "total": 24
   },
   "execution": {
     "adjudicated": "blocking",

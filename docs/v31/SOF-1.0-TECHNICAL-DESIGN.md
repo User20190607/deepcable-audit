@@ -1,0 +1,293 @@
+# V31 Skill Optimization Framework (SOF-1.0)
+状态：设计冻结候选（Design Freeze Candidate）
+版本：1.0.0
+日期：2026-12-02
+基线：V30.1（只读控制组）
+目标分支：`v31/sof-1.0-design`
+架构基线：`v31/architecture-freeze-0.1`
+
+## 1. 目标与非目标
+
+### 1.1 目标
+建立可测量、可回滚、可复现的 Skill 优化闭环，在不改变业务规则和验收标准的前提下，降低提示词与输出成本、减少无效 Agent 轮次和工具错误，并保持准确率。
+
+核心表示：
+`S = (I, T)`
+- `I`：指令层，存放 SKILL.md 中的工作流、决策条件、边界、工具调用签名和异常处理。
+- `T`：工具层，存放工作区可执行的确定性 Python 实现；函数体不注入系统提示词，只暴露短调用契约。
+
+注册库/标准证据/授权记录/Golden Dataset 是独立数据资产，不等同于 I 或 T，也不能被优化器随意改写。
+
+### 1.2 非目标
+- 不修改、不覆盖 V30.1 基线代码、规则或入口。
+- 不允许优化器创造、删除、扩大或缩小用户已授权的业务映射。
+- 不以提示词更短作为正确性证据。
+- 不把模型推测、企业产品惯例或未经证实的资料写成国家标准强制要求。
+- 不在设计阶段宣称准确率、Token、延迟或成本已有改善；必须实测。
+
+## 2. 设计原则
+
+1. Accuracy-first：先修复失败轨迹得到高可靠 Anchor，再做压缩。
+2. Code-first：解析、计算、聚合、格式化、规则查表等确定性逻辑进入 Python。
+3. Separation of concerns：指令、工具、注册库、测试数据、授权数据分离。
+4. Immutable evaluation：优化器不能编辑评估集、评分器或验收门槛。
+5. Human authorization：涉及业务语义、型号映射、标准解释或授权范围变化时，必须由授权人员裁定。
+6. Reproducibility：每次运行记录 Skill、工具、注册库、模型、提示模板、数据集和评估器版本。
+7. Reversible changes：每个候选变更可单独审查、比较和回滚。
+
+## 3. 两阶段优化算法
+
+### Phase 1 — Discover Anchor Skill（REPAIR）
+输入：种子 Skill、冻结 Golden/Validation 集、失败轨迹 mini-batch。
+目标：修复失败，不施加 Token 惩罚。
+接受条件：候选版本在固定验证集上的主指标严格优于当前 Anchor，且硬门禁无回归。
+输出：Anchor Skill（S_acc）、Anchor 指标 A*、完整运行清单和变更记录。
+停止条件：连续 N 个 mini-batch 无可验证提升，或达到预设预算/人工停止条件。N 与预算由实验配置固定，不由模型临时决定。
+
+### Phase 2 — Accuracy-Guarded Pruning（PRUNE）
+从 S_acc warm-start。默认准确率底线：
+`A(candidate) >= 0.90 * A*`
+并要求提示词 Token 至少下降 5%，或在准确率不下降时实现其他指标的 Pareto 改进。
+任何硬门禁（授权规则、关键字段、数量守恒、格式契约、严重错误）失败均拒绝候选，即使平均准确率达标。
+压缩对象：重复指令、冗余解释、无效轮次、可迁移到确定性工具的逻辑。
+不得压缩：安全边界、人工授权、证据等级、HOLD 条件、关键校验、输出契约。
+输出：Pruned Skill、指标对比、差异报告和可回滚补丁。
+
+## 4. 总体组件
+
+| 组件 | 职责 | 可写对象 |
+|---|---|---|
+| Anchor Skill Manager | 保存 S0、S_acc、版本和哈希 | Skill 版本元数据 |
+| Trace Collector | 采集输入摘要、步骤、工具调用、失败与结果 | 轨迹存储 |
+| Failure Classifier | 将失败归类为指令、工具、知识、证据、数据或模型行为 | 失败标签；需审计 |
+| Repair Optimizer | 基于失败轨迹提出最小修复补丁 | 候选 I/T；不可写评估资产 |
+| Pruning Optimizer | 提出指令精简、工具卸载和轮次减少方案 | 候选 I/T；不可写评估资产 |
+| Deterministic Tool Runtime | 执行 Python 工具 | 运行产物 |
+| Independent Regression Auditor | 独立运行固定测试、检查反向约束与规则覆盖 | 只读评估 |
+| Model Adaptation Evaluator | 换模型后重新评估并执行 Phase 2 | 模型配置和候选 Skill |
+| Gatekeeper | 汇总硬门禁、指标与人工授权状态 | 发布判定 |
+| Registry & Evidence Store | 保存规则、标准证据、授权和来源 | 仅经授权变更 |
+
+## 5. 数据模型
+
+所有对象均需 schema_version、created_at、producer、content_hash。
+
+### 5.1 SkillManifest
+- skill_id
+- skill_version
+- instruction_path
+- instruction_hash
+- tools_manifest_path
+- tools_hash
+- registry_version
+- golden_dataset_version
+- evaluator_version
+- base_model_id
+- parent_skill_version
+- phase（seed/repair/anchor/prune/adapted）
+- status（candidate/accepted/rejected/frozen）
+
+### 5.2 ExecutionTrace
+- trace_id、task_id、timestamp
+- model_id、model_parameters
+- skill_version、tools_hash、registry_version
+- input_fingerprint（敏感原文默认不落盘）
+- steps[]：step_id、role、action、tool_name、tool_version、input_hash、output_hash、latency_ms、token_usage
+- outcome：success/failure/hold
+- error_codes[]
+- expected_result_ref（仅引用，不复制测试答案）
+- human_feedback_ref
+- privacy_class、retention_policy
+
+### 5.3 FailureCase
+- case_id、source_trace_id
+- failure_family：instruction/tool/registry/evidence/model/data/format
+- severity：P0/P1/P2/P3
+- reproducible
+- minimal_reproduction
+- expected_behavior_ref
+- root_cause_status：confirmed/hypothesis/unknown
+- regression_case_ref
+- adjudication_ref
+
+### 5.4 OptimizationCandidate
+- candidate_id、parent_skill_version
+- phase：repair/prune/adapt
+- hypothesis
+- patch_set[]：file、operation、diff、reason
+- expected_token_delta
+- expected_turn_delta
+- protected_invariants[]
+- evaluation_run_ref
+- status：proposed/accepted/rejected
+
+### 5.5 EvaluationRun
+- run_id、dataset_version、split（train/validation/test）
+- evaluator_version、model_id、skill_version、tools_hash
+- per_case_results[]
+- exact_match、field_accuracy、critical_error_rate、regression_pass_rate
+- prompt_tokens、output_tokens、tool_tokens、total_tokens
+- turns、tool_error_rate、latency_ms
+- hard_gate_results[]
+- reproducibility_manifest
+
+### 5.6 AuthorizationRecord
+- authorization_id、decision、scope、source_user_decision
+- effective_version、created_at
+- immutable=true
+授权范围不得由 Repair/Pruning Optimizer 自动修改。
+
+## 6. 工具接口契约
+
+所有工具采用显式输入/输出 schema，禁止依赖隐式全局状态；工具必须确定性、可单测、可版本化。
+
+建议统一接口：
+```python
+def run(input: dict, context: ToolContext) -> ToolResult:
+    """
+    ToolResult = {
+      "status": "ok" | "warning" | "hold" | "error",
+      "data": {...},
+      "issues": [{"code": str, "severity": str, "message": str,
+                  "evidence_refs": [str]}],
+      "provenance": {"tool_version": str, "ruleset_version": str}
+    }
+    """
+```
+
+首批工具边界：
+- trace_store.append(trace_event) / query(filters)
+- failure_classifier.classify(trace_ref)（只建议分类，不能自行裁定授权）
+- skill_patch.propose(diff)（只生成候选补丁）
+- evaluator.run(dataset_ref, skill_ref, model_ref)
+- auditor.audit(evaluation_ref, invariants_ref)
+- gatekeeper.decide(evaluation_ref, audit_ref, authorization_refs)
+- token_counter.count(messages, tokenizer_id)
+- tool_contract.check(tool_manifest, test_results)
+
+工具异常必须返回结构化错误码；不得静默吞错。工具输出需有大小上限和截断标记，禁止悄悄截断业务结果。
+
+## 7. 输出 Token 与执行轮次预算
+
+- 为每类任务配置 max_output_tokens、max_turns、max_tool_calls、wall_clock_timeout。
+- 预算是执行控制，不是内容正确性指标。
+- 到达预算时返回结构化 partial/blocked 状态，说明未完成部分；不得截断 TSV 行、型号、数量、审计报告或必需字段。
+- 任务完成前先检查输出契约；若无法完整交付，分批输出或明确阻塞原因。
+- 默认目标轮次可设为 2–3 轮，但不得为满足轮次目标跳过专家核验、独立审计或人工授权。
+- 记录预算使用率与超限原因；不得把失败任务计为成功。
+
+## 8. 换基座模型（Phase 2 重剪枝）
+
+模型变更触发 Model Adaptation：
+1. 固定 Anchor Skill、注册库、授权记录、Golden Dataset 和评估器。
+2. 记录旧/新 model_id、版本、参数和 tokenizer。
+3. 先运行未经剪枝的 Anchor，建立新模型基线。
+4. 只允许在新模型上执行 Phase 2 PRUNE；必要时提出适配补丁，但不得改业务规则。
+5. 通过同一硬门禁和准确率保护线后才接受。
+6. 保存 model-specific adapted Skill；原 Anchor 和其他模型版本不覆盖。
+7. 模型更新后重复此流程。
+
+## 9. 独立审计与发布门禁
+
+硬门禁（任一失败即拒绝）：
+- Golden 测试集不可被优化过程修改，测试答案不可泄漏到优化器。
+- 授权规则及适用范围无变化。
+- 关键型号字段、电压等级、芯数/截面、数量、单位和备注输出契约完整。
+- 数量守恒及 Decimal 精度校验通过。
+- 所有 P0/P1 回归案例通过。
+- 无未授权自动映射；未知证据按 HOLD/既定状态处理。
+- 工具合同、异常处理和确定性测试通过。
+- 反向审计可追溯原始输入和每次变换。
+
+软指标：
+- Accuracy、field-level accuracy
+- Regression pass rate、rule coverage
+- Prompt/output/tool/total tokens
+- Agent turns、tool error rate、latency
+- 人工介入率（需区分合理 HOLD 与错误 HOLD）
+
+Phase 2 默认门槛：准确率不低于 0.90A*，且 Prompt Tokens 降低至少 5%，或满足预先声明的 Pareto 改进。A* 为 Anchor 在同一固定验证集、同一评估器上的得分。不得用不同数据集或不同评分口径计算相对值。
+
+## 10. Golden / Validation / Test 数据隔离
+
+- Golden：已裁定、可作为长期正确性基准的真实案例；只读、版本化。
+- Validation：用于 Repair/Prune 选择候选；优化器可观察评分和允许的失败摘要，但不得读取隐藏答案细节。
+- Test：最终独立验收，优化器不可访问标签或用于调参。
+- HOLD/待裁定案例不得计入准确率分母；应单独报告覆盖率、HOLD 率及待裁定数量。
+- 新案例进入 Golden 前必须有证据、人工裁定、来源和预期输出。
+- 按产品族、规则族、复杂度和时间批次分层，避免同一来源的近重复数据跨集合泄漏。
+
+## 11. 实验协议
+
+每个实验必须固定：
+- 数据集及哈希
+- Skill 与工具版本及哈希
+- 注册库和授权版本
+- 模型及参数
+- tokenizer
+- evaluator 版本
+- 随机种子（适用时）
+- 环境和依赖版本
+
+报告至少包括：
+- Anchor 与 Candidate 的逐项差异
+- 每个错误案例变化（修复/新引入/未变化）
+- 所有准确率与 Token 指标
+- 轮次、工具错误、延迟
+- 硬门禁结果
+- 置信区间或重复运行波动（模型非确定性时）
+- 结论：accept/reject/inconclusive
+
+若样本量不足或波动无法区分，结论为 inconclusive，不得宣称优化成功。
+
+## 12. 开发顺序与交付物
+
+M0 — 冻结契约与基线清单
+M1 — Trace Schema、脱敏策略与 Trace Collector
+M2 — Python Tool Contract、单元测试与工具清单
+M3 — Golden/Validation/Test 数据隔离及 Evaluation Runner
+M4 — Independent Regression Auditor 与 Gatekeeper
+M5 — Repair Optimizer（先受控、人工审查补丁）
+M6 — Pruning Optimizer（准确率保护）
+M7 — Model Adaptation Evaluator
+M8 — V30.1/V31 双版本对照与发布评审
+
+每个模块独立 PR、独立测试、可回滚；V30.1 保持只读控制组。
+
+## 13. 当前冻结决定与待配置项
+
+已确定：
+- 架构：Hybrid；首要目标 Accuracy。
+- 优化顺序：先 REPAIR 建 Anchor，再 PRUNE。
+- Phase 2 默认准确率底线：0.90A*。
+- Token 优化门槛：至少 5% 或 Pareto 改进。
+- 模型切换：保留 Anchor，针对新模型重跑 Phase 2。
+- 确定性逻辑优先移入 Python 工具。
+- 输出 Token/轮次预算不得破坏完整性。
+- 业务规则和人工授权不得被优化器修改。
+- V30.1 只读，不覆盖主分支。
+
+实施前必须配置并冻结：
+- 每类任务的 Token/轮次/超时预算
+- 指标权重与关键字段定义
+- 数据保留周期与脱敏等级
+- Anchor 的具体 Skill/工具版本
+- Validation/Test 的具体数据清单和哈希
+- mini-batch 大小、Phase 1 停止条件与实验预算
+
+以上未配置项不得由优化器自行猜测；实施时以配置文件显式提供。
+
+## 14. 设计验收清单
+
+- [ ] V30.1 未被修改
+- [ ] V31 分支独立
+- [ ] I/T/Registry/Dataset/Authorization 分离
+- [ ] Anchor 可复现且有哈希
+- [ ] Trace 数据脱敏并可追溯
+- [ ] Repair 与 Prune 权限隔离
+- [ ] Golden/Validation/Test 隔离
+- [ ] Evaluator 与 Auditor 独立
+- [ ] 关键门禁不可被优化器修改
+- [ ] Token 预算不会截断业务输出
+- [ ] Model Adaptation 不覆盖 Anchor
+- [ ] 每个模块有测试、日志、版本和回滚方案

@@ -2,7 +2,7 @@
 
 - Status: **FROZEN CONTRACT**
 - Test plan version: 1.0.0
-- Primary regression source: existing 2,989-row historical Golden Dataset.
+- Primary full-corpus characterization target: requested 2,989-row historical cable-list corpus (source artifact not currently identified in the repository's Golden manifest). - Scored gold: only ADJUDICATED cases in repository Golden Dataset v0.2.
 
 ## 1. Test layers
 
@@ -17,13 +17,15 @@
 
 Before test execution:
 - Read the authoritative Golden Dataset README/manifest and enumerate all source files.
-- Verify declared row count equals 2,989. If it does not, stop and report actual count; do not silently sample or relabel the dataset.
+- Verify the repository's scored Golden Dataset v0.2 independently. At design freeze, its manifest identifies one adjudicated image case with 17 source rows; only ADJUDICATED cases are scored.
+- Locate the separate requested 2,989-row historical corpus. The current v0.2 manifest does not identify it. If the exact artifact is unavailable, report that full-corpus regression is blocked pending source identification; do not infer a substitute or call 2,989 rows scored gold.
+- Once located, verify its actual row count equals 2,989, source hash, row IDs and ordering. If it does not, stop and report the actual count.
 - Record dataset version, source file list, SHA-256 for every source file, row count, unique row IDs and source ordering.
 - Preserve the original files read-only.
 - Ensure all 2,989 source rows are represented exactly once in parser output.
 - Record missing, duplicate and unparseable row IDs separately.
 
-A successful preflight is required before any full-dataset result is reported.
+A successful preflight is required before any full-corpus result is reported. Full-corpus parser characterization and adjudicated golden scoring must be reported separately.
 
 ## 3. Required unit cases
 
@@ -94,9 +96,9 @@ Any violation fails the phase.
 
 - Repeated run over same inputs and same registry must produce identical canonical JSON hashes.
 - Unit test coverage must include every active token kind, family enum and diagnostic code.
-- Golden coverage must be 100% of manifest rows, not a random sample.
+- Parser characterization coverage must be 100% of the verified 2,989-row corpus once located. Scored golden coverage must be 100% of ADJUDICATED rows in v0.2, not unreviewed candidates.
 - Every ambiguous/unknown family result must remain traceable to the original row and source span.
-- No accuracy percentage is reported until a human-adjudicated expected-label subset exists. Recognition distribution alone is not accuracy.
+- No accuracy percentage is reported for the 2,989-row corpus until a human-adjudicated expected-label subset exists. Recognition distribution and agreement with historical assistant output are not accuracy. Only the repository's ADJUDICATED cases may be used for scored golden metrics.
 
 ## 7. Phase acceptance
 

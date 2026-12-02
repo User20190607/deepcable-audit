@@ -1,0 +1,482 @@
+{
+  "registry_id": "GB-T-19666-2019-CHARACTERISTIC-REGISTRY",
+  "version": "1.0.0",
+  "source_standard": {
+    "standard_no": "GB/T 19666-2019",
+    "title": "阻燃和耐火电线电缆或光缆通则",
+    "clauses": [
+      "5.1.1",
+      "5.1.2",
+      "表1",
+      "表2",
+      "表3",
+      "5.2",
+      "5.3"
+    ],
+    "status": "现行",
+    "official_catalogue": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=94C99AEBBAA3DA1AC549915623DC3264"
+  },
+  "ordering_rule": [
+    "无卤（含卤省略）",
+    "低烟",
+    "低毒",
+    "阻燃",
+    "耐火"
+  ],
+  "principle": "Only complete combinations listed in Table 2 and Table 3 are admitted. Never generate arbitrary permutations. Recognition is separate from product conformity, evidence and user-authorized mapping.",
+  "table1_tokens": [
+    {
+      "code": "Z",
+      "meaning": "单根阻燃",
+      "note": "含卤产品型号中可省略 Z，按标准表述"
+    },
+    {
+      "code": "ZA",
+      "meaning": "阻燃 A 类"
+    },
+    {
+      "code": "ZB",
+      "meaning": "阻燃 B 类"
+    },
+    {
+      "code": "ZC",
+      "meaning": "阻燃 C 类"
+    },
+    {
+      "code": "ZD",
+      "meaning": "阻燃 D 类"
+    },
+    {
+      "code": "W",
+      "meaning": "无卤"
+    },
+    {
+      "code": "D",
+      "meaning": "低烟"
+    },
+    {
+      "code": "U",
+      "meaning": "低毒"
+    },
+    {
+      "code": "N",
+      "meaning": "单纯供火的耐火"
+    },
+    {
+      "code": "NJ",
+      "meaning": "供火加机械冲击的耐火"
+    },
+    {
+      "code": "NS",
+      "meaning": "供火加机械冲击和喷水的耐火"
+    }
+  ],
+  "table2_flame_retardant": [
+    {
+      "code": "ZA",
+      "series": "含卤",
+      "meaning": "阻燃 A 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "ZB",
+      "series": "含卤",
+      "meaning": "阻燃 B 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "ZC",
+      "series": "含卤",
+      "meaning": "阻燃 C 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "ZD",
+      "series": "含卤",
+      "meaning": "阻燃 D 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDZ",
+      "series": "无卤低烟",
+      "meaning": "无卤低烟单根阻燃",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDZA",
+      "series": "无卤低烟",
+      "meaning": "无卤低烟阻燃 A 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDZB",
+      "series": "无卤低烟",
+      "meaning": "无卤低烟阻燃 B 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDZC",
+      "series": "无卤低烟",
+      "meaning": "无卤低烟阻燃 C 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDZD",
+      "series": "无卤低烟",
+      "meaning": "无卤低烟阻燃 D 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDUZ",
+      "series": "无卤低烟低毒",
+      "meaning": "无卤低烟低毒单根阻燃",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDUZA",
+      "series": "无卤低烟低毒",
+      "meaning": "无卤低烟低毒阻燃 A 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDUZB",
+      "series": "无卤低烟低毒",
+      "meaning": "无卤低烟低毒阻燃 B 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDUZC",
+      "series": "无卤低烟低毒",
+      "meaning": "无卤低烟低毒阻燃 C 类",
+      "source_status": "VERBATIM_TABLE_2"
+    },
+    {
+      "code": "WDUZD",
+      "series": "无卤低烟低毒",
+      "meaning": "无卤低烟低毒阻燃 D 类",
+      "source_status": "VERBATIM_TABLE_2"
+    }
+  ],
+  "fire_resistance_suffixes": [
+    {
+      "code": "N",
+      "meaning": "单纯供火的耐火"
+    },
+    {
+      "code": "NJ",
+      "meaning": "供火加机械冲击的耐火"
+    },
+    {
+      "code": "NS",
+      "meaning": "供火加机械冲击和喷水的耐火"
+    }
+  ],
+  "table3_fire_resistant": [
+    {
+      "series": "含卤",
+      "flame_grade": "A",
+      "variants": [
+        {
+          "code": "ZAN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "ZANJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "ZANS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "含卤",
+      "flame_grade": "B",
+      "variants": [
+        {
+          "code": "ZBN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "ZBNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "ZBNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "含卤",
+      "flame_grade": "C",
+      "variants": [
+        {
+          "code": "ZCN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "ZCNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "ZCNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "含卤",
+      "flame_grade": "D",
+      "variants": [
+        {
+          "code": "ZDN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "ZDNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "ZDNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "含卤",
+      "flame_grade": null,
+      "variants": [
+        {
+          "code": "N",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "NJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "NS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟",
+      "flame_grade": null,
+      "variants": [
+        {
+          "code": "WDZN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟",
+      "flame_grade": "A",
+      "variants": [
+        {
+          "code": "WDZAN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZANJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZANS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟",
+      "flame_grade": "B",
+      "variants": [
+        {
+          "code": "WDZBN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZBNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZBNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟",
+      "flame_grade": "C",
+      "variants": [
+        {
+          "code": "WDZCN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZCNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZCNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟",
+      "flame_grade": "D",
+      "variants": [
+        {
+          "code": "WDZDN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZDNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDZDNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟低毒",
+      "flame_grade": null,
+      "variants": [
+        {
+          "code": "WDUZN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟低毒",
+      "flame_grade": "A",
+      "variants": [
+        {
+          "code": "WDUZAN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZANJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZANS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟低毒",
+      "flame_grade": "B",
+      "variants": [
+        {
+          "code": "WDUZBN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZBNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZBNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟低毒",
+      "flame_grade": "C",
+      "variants": [
+        {
+          "code": "WDUZCN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZCNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZCNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    },
+    {
+      "series": "无卤低烟低毒",
+      "flame_grade": "D",
+      "variants": [
+        {
+          "code": "WDUZDN",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZDNJ",
+          "source_status": "VERBATIM_TABLE_3"
+        },
+        {
+          "code": "WDUZDNS",
+          "source_status": "VERBATIM_TABLE_3"
+        }
+      ]
+    }
+  ],
+  "source_anomalies": [
+    {
+      "anomaly_id": "GB19666-T3-ANOM-001",
+      "table": "表3",
+      "series": "无卤低烟",
+      "flame_grade": "B",
+      "printed_source_code": "WDBZNS",
+      "expected_by_5_1_2_order": "WDZBNS",
+      "status": "SOURCE_TEXT_ANOMALY_PENDING_OFFICIAL_ERRATUM",
+      "policy": "Do not accept the printed anomalous spelling as a canonical generated code; do not silently rewrite source text. If encountered, retain raw input and HOLD for evidence review. WDZBNS is a rule-order-derived candidate, not declared an official erratum."
+    },
+    {
+      "anomaly_id": "GB19666-T3-ANOM-002",
+      "table": "表3",
+      "series": "无卤低烟低毒",
+      "flame_grade": "B",
+      "printed_source_code": "WDUBZNS",
+      "expected_by_5_1_2_order": "WDUZBNS",
+      "status": "SOURCE_TEXT_ANOMALY_PENDING_OFFICIAL_ERRATUM",
+      "policy": "Do not accept the printed anomalous spelling as a canonical generated code; do not silently rewrite source text. WDUZBNS is a rule-order-derived candidate, not declared an official erratum."
+    }
+  ],
+  "validation_gates": [
+    "A code must match a complete Table 2 or Table 3 entry; do not infer a code by arbitrary concatenation.",
+    "Use 5.1.2 ordering: halogen-free (omit for halogen-containing), low-smoke, low-toxicity, flame-retardant, fire-resistant.",
+    "Table 2 flame-retardant combinations and Table 3 fire-resistant combinations are distinct registries.",
+    "N/NJ/NS are fire-resistance performance categories; do not treat N as equivalent to flame-retardant grade.",
+    "Parsing a characteristic code does not prove the finished cable passed the required tests.",
+    "Do not auto-add, remove or replace a characteristic prefix unless a separate user authorization or source technical document supports it.",
+    "Any source anomaly is preserved verbatim in raw input and is HOLD; candidate correction must remain explicitly labeled as inferred pending official erratum."
+  ],
+  "exclusions_and_boundaries": {
+    "GB31247_B1_B2": "Not part of GB/T 19666. Keep in a separate registry. Any cross-standard combined designation requires its own applicable certification/product-document evidence; do not generate combinations merely from this registry.",
+    "product_family_mapping": "This registry does not authorize YJV/YJY, KYJV/KYJY or other product-family mappings.",
+    "WDZ_prefix_mapping": "This registry describes GB/T 19666 characteristic designations; mapping authorization remains in the V30.1 user mapping registry."
+  }
+}

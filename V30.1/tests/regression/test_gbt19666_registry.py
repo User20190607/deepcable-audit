@@ -20,7 +20,7 @@ class TestGBT19666Registry(unittest.TestCase):
         }
         self.assertEqual(codes, expected)
 
-    def test_table3_exact_canonical_combinations_excluding_source_anomalies(self):
+    def test_table3_exact_whitelist_excludes_source_anomalies(self):
         codes = {
             variant["code"]
             for row in self.registry["table3_fire_resistant"]
@@ -32,12 +32,12 @@ class TestGBT19666Registry(unittest.TestCase):
             "ZCN", "ZCNJ", "ZCNS", "ZDN", "ZDNJ", "ZDNS",
             "WDZN", "WDZNJ", "WDZNS",
             "WDZAN", "WDZANJ", "WDZANS",
-            "WDZBN", "WDZBNJ", "WDZBNS",
+            "WDZBN", "WDZBNJ",
             "WDZCN", "WDZCNJ", "WDZCNS",
             "WDZDN", "WDZDNJ", "WDZDNS",
             "WDUZN", "WDUZNJ", "WDUZNS",
             "WDUZAN", "WDUZANJ", "WDUZANS",
-            "WDUZBN", "WDUZBNJ", "WDUZBNS",
+            "WDUZBN", "WDUZBNJ",
             "WDUZCN", "WDUZCNJ", "WDUZCNS",
             "WDUZDN", "WDUZDNJ", "WDUZDNS",
         }

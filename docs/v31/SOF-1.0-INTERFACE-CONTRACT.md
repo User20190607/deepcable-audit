@@ -59,3 +59,27 @@ def check_tool_contract(manifest_ref: str, test_results_ref: str,
 
 ## Token 与输出完整性
 预算超限返回 partial/blocked 状态及未完成项；不得截断型号、数量、TSV 行、审计记录或 JSON 对象。输出需带 `complete=true/false` 与 `truncated=false`；若无法保证完整，必须停止发布并拆分交付。
+
+
+## Meta-Optimizer Candidate Output API（强制严格 JSON）
+
+元优化器的唯一候选输出为 JSON 对象，必须恰好包含 `feedback`、`skill_md`、`tools_py` 三个字符串字段：
+
+```json
+{
+  "feedback": "<根因、证据、修改思路、风险>",
+  "skill_md": "<完整更新后的 SKILL.md>",
+  "tools_py": "<完整更新后的 tools.py；未修改则为空字符串>"
+}
+```
+
+### 校验契约
+- 使用仓库内版本化 JSON Schema（`schemas/sof-meta-optimizer-output.schema.json`）。
+- 解析器必须拒绝 Markdown 围栏、前后缀文本、重复键、额外键、缺失键、错误类型、null 和尾随数据。
+- JSON Schema 校验通过后，仍须检查 `skill_md` 非空且为完整文件；`tools_py` 只能为空字符串或完整 Python 源文件。
+- 必须拒绝 diff/patch 伪装成完整文件的输出（完整性检查结合文件结构标记、基线比较和必需段落/接口检查；不得只凭长度判断）。
+- 若 `tools_py` 非空，执行 `python -m py_compile`、单元测试及工具合同测试。
+- 所有输出先写入 Candidate Workspace；不得直接写入已接受 Skill 或受保护资产。
+- 失败返回结构化错误码：`INVALID_JSON`、`SCHEMA_VALIDATION_FAILED`、`INCOMPLETE_SKILL_MD`、`INCOMPLETE_TOOLS_PY`、`PYTHON_COMPILE_FAILED`、`UNIT_TEST_FAILED`、`CONTRACT_TEST_FAILED`、`REGRESSION_FAILED`。
+- 校验器不得静默修复模型输出。失败后保留原始候选哈希和错误报告，供 Repair Optimizer 重试。
+- 此 API 只产生候选，不授予合并、发布或修改业务授权的权限。

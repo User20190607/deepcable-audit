@@ -285,9 +285,11 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
     if control_m:
         prefix = control_m.group("prefix").upper()
         product = control_m.group("product").upper()
-        target = control_map[product]
-        working = f"{prefix}-{target}" + working[control_m.end():]
-        audit["control_cable_material_mapping"] = f"{prefix}-{product}->{prefix}-{target}"
+        allowed_prefixes = {"KYJV": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJVP": {"WDZA","WDZB","WDZC"}, "KYJVP2": {"WDZA","WDZB","WDZC"}, "KYJVP3": {"WDZA"}, "KYJVP4": {"WDZA"}, "KYJV22": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJV32": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJVP2-22": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}}
+        if prefix in allowed_prefixes[product]:
+            target = control_map[product]
+            working = f"{prefix}-{target}" + working[control_m.end():]
+            audit["control_cable_material_mapping"] = f"{prefix}-{product}->{prefix}-{target}"
 
     # YJY power-cable family: complete WDZ prefix and preserve the source fire grade.
     yjy_m = re.match(r"^\s*(?:(?P<prefix>[A-Za-z0-9]+)-)?YJY(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)", working, re.I)

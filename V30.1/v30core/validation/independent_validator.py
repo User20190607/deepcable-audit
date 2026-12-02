@@ -31,6 +31,9 @@ def validate_prefixes_independently(source_rows: list[dict],
         if control_match:
             prefix, product = control_match.group("prefix"), control_match.group("product")
             control_map = {"KYJVP2-22":"KYJYP2-23","KYJV22":"KYJY23","KYJV32":"KYJY33","KYJVP2":"KYJYP2","KYJVP3":"KYJYP3","KYJVP4":"KYJYP4","KYJVP":"KYJYP","KYJV":"KYJY"}
+            allowed_prefixes = {"KYJV": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJVP": {"WDZA","WDZB","WDZC"}, "KYJVP2": {"WDZA","WDZB","WDZC"}, "KYJVP3": {"WDZA"}, "KYJVP4": {"WDZA"}, "KYJV22": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJV32": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJVP2-22": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}}
+            if prefix not in allowed_prefixes[product]:
+                continue
             expected = f"{prefix}-{control_map[product]}"
             matching = [out for out in output_rows if row_id and row_id in [str(x) for x in out.get("source_row_ids", [])]]
             if not matching or any(not str(out.get("model", "")).strip().upper().startswith(expected) for out in matching):

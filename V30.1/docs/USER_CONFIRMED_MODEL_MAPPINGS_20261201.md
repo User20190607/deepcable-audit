@@ -41,3 +41,18 @@ The YJY product family is PE/polyolefin-sheathed. The prefix completion preserve
 - Apply the existing YJY prefix-completion rule after mapping: bare `YJE` receives `WDZ-`; source grades such as `N`, `ZA`, `ZAN`, `ZB`, and `ZC` retain their grade and receive the corresponding `WDZ` prefix; already complete `WDZ*`/`WDU*` prefixes are preserved.
 - Preserve voltage, core count, conductor section, quantity, unit, row order, and source lineage.
 - Exact product-token mapping only; `YJ(F)E` and `YJFER` remain separate mappings.
+
+
+## Control-cable mapping authorization — 2026-12-02
+
+The user authorized groups A–D, but explicitly rejected unconditional mappings. The trigger is either (1) a confirmed material-exclusion conflict, such as a low-smoke halogen-free WDZ grade combined with a PVC product code V, or (2) explicit material wording / supplier technical documentation confirming the required halogen-free polyolefin construction.
+
+Authorized mappings, preserving exact WDZ grade prefix and structure:
+- KYJV → KYJY
+- KYJVP → KYJYP
+- KYJVP2/P3/P4 → KYJYP2/P3/P4
+- KYJV22 → KYJY23
+- KYJV32 → KYJY33
+- KYJVP2-22 → KYJYP2-23
+
+Scope of source prefixes: WDZ, WDZA, WDZB, WDZC, WDZD, WDZN, WDZAN, WDZBN, WDZCN, WDZDN. Do not map bare ZA/ZB/ZC/ZD/N-KYJV or unprefixed KYJV merely because of the family name. Do not extend to KYJVR/KYJVRP or other unlisted structures. Preserve voltage, cores, sections, quantity, unit, row order, and source lineage. Structural mismatch is HOLD. If explicit material-description evidence is not represented in structured input, do not infer the trigger; HOLD for evidence review.

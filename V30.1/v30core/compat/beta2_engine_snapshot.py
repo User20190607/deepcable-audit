@@ -277,6 +277,18 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
         working = f"{source_prefix}-YJY{armor}" + working[wdz_yjv_m.end():]
         audit["product_mapping"] = f"{source_prefix}-YJV->{source_prefix}-YJY"
 
+    # User-authorized control-cable mapping. Only explicit WDZ-prefixed PVC-coded
+    # KYJV products trigger material-exclusion correction. Bare ZA/ZB/N prefixes
+    # are not authorization; text-description triggers require explicit evidence.
+    control_map = {"KYJVP2-22":"KYJYP2-23","KYJV22":"KYJY23","KYJV32":"KYJY33","KYJVP2":"KYJYP2","KYJVP3":"KYJYP3","KYJVP4":"KYJYP4","KYJVP":"KYJYP","KYJV":"KYJY"}
+    control_m = re.match(r"^\\s*(?P<prefix>WDZ(?:[ABCD])?N?)-(?P<product>KYJVP2-22|KYJV22|KYJV32|KYJVP2|KYJVP3|KYJVP4|KYJVP|KYJV)(?=-|\\s|$)", working, re.I)
+    if control_m:
+        prefix = control_m.group("prefix").upper()
+        product = control_m.group("product").upper()
+        target = control_map[product]
+        working = f"{prefix}-{target}" + working[control_m.end():]
+        audit["control_cable_material_mapping"] = f"{prefix}-{product}->{prefix}-{target}"
+
     # YJY power-cable family: complete WDZ prefix and preserve the source fire grade.
     yjy_m = re.match(r"^\s*(?:(?P<prefix>[A-Za-z0-9]+)-)?YJY(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)", working, re.I)
     if yjy_m:

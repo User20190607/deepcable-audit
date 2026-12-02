@@ -1,6 +1,6 @@
 {
   "rulebook_id": "V30.1-CANONICAL",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "rules": [
     {
       "rule_id": "VOLT-RVV-300-500",
@@ -1723,6 +1723,72 @@
         "module": "v30core.compat.beta2_engine_snapshot",
         "symbol": "preprocess_model_text",
         "key": "YJE"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.independent_validator",
+        "symbol": "validate_prefixes_independently"
+      }
+    },
+    {
+      "rule_id": "CONTROL-CABLE-MATERIAL-EXCLUSION-MAPPING",
+      "name": "Authorized WDZ control-cable material-exclusion mappings",
+      "domain": "product_code_mapping",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "prefix_pattern": "WDZ + optional grade A/B/C/D + optional N",
+        "trigger": "material_exclusion_or_explicit_material_description",
+        "product_families": [
+          "KYJV",
+          "KYJVP",
+          "KYJVP2",
+          "KYJVP3",
+          "KYJVP4",
+          "KYJV22",
+          "KYJV32",
+          "KYJVP2-22"
+        ],
+        "excludes": [
+          "unprefixed_KYJV",
+          "ZA-KYJV",
+          "ZB-KYJV",
+          "ZC-KYJV",
+          "N-KYJV",
+          "KYJVR",
+          "KYJVRP"
+        ]
+      },
+      "constraint": {
+        "mappings": {
+          "KYJV": "KYJY",
+          "KYJVP": "KYJYP",
+          "KYJVP2": "KYJYP2",
+          "KYJVP3": "KYJYP3",
+          "KYJVP4": "KYJYP4",
+          "KYJV22": "KYJY23",
+          "KYJV32": "KYJY33",
+          "KYJVP2-22": "KYJYP2-23"
+        },
+        "preserve_grade_prefix": true,
+        "preserve_voltage_core_section_quantity_unit_order_and_lineage": true,
+        "preserve_shield_and_armor_structure": true,
+        "structure_mismatch": "HOLD",
+        "textual_description_trigger_requires_explicit_material_evidence": true
+      },
+      "source": {
+        "type": "user_confirmation",
+        "reference": "User authorized control-cable groups A-D on 2026-12-02; mandatory trigger is material-exclusion principle or explicit written material description; mappings are not unconditional."
+      },
+      "tests": [
+        "test_standards_prefixes_armor_and_control.py::test_authorized_control_cable_material_exclusion_mappings"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.compat.beta2_engine_snapshot",
+        "symbol": "preprocess_model_text",
+        "key": "WDZ_CONTROL_KYJV"
       },
       "independent_runtime": {
         "module": "v30core.validation.independent_validator",

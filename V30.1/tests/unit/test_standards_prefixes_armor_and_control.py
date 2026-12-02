@@ -70,6 +70,24 @@ class TestStandardsPrefixesArmorAndControl(unittest.TestCase):
         self.assertEqual(result["source_rows"][0]["status"], "PASS")
         self.assertEqual(result["source_rows"][0]["model"], "N-YJLV-0.6/1kV 3×4")
 
+    def test_authorized_control_cable_material_exclusion_mappings(self):
+        cases = [
+            ("WDZ-KYJV-450/750V 4*1.5", "WDZ-KYJY-450/750V 4×1.5"),
+            ("WDZA-KYJVP-450/750V 4*1.5", "WDZA-KYJYP-450/750V 4×1.5"),
+            ("WDZB-KYJVP2-450/750V 4*1.5", "WDZB-KYJYP2-450/750V 4×1.5"),
+            ("WDZC-KYJVP3-450/750V 4*1.5", "WDZC-KYJYP3-450/750V 4×1.5"),
+            ("WDZD-KYJVP4-450/750V 4*1.5", "WDZD-KYJYP4-450/750V 4×1.5"),
+            ("WDZN-KYJV22-450/750V 4*1.5", "WDZN-KYJY23-450/750V 4×1.5"),
+            ("WDZAN-KYJV32-450/750V 4*1.5", "WDZAN-KYJY33-450/750V 4×1.5"),
+            ("WDZBN-KYJVP2-22-450/750V 4*1.5", "WDZBN-KYJYP2-23-450/750V 4×1.5"),
+        ]
+        for raw, expected in cases:
+            result = run_pipeline({"batch_id":"TEST-CONTROL-MATERIAL-MAP","rows":[{"row_id":"CM1","model":raw,"unit":"m","quantity":"10"}]})
+            self.assertEqual(result["source_rows"][0]["model"], expected, msg=raw)
+        for raw in ("KYJV-450/750V 4*1.5", "ZA-KYJV-450/750V 4*1.5", "ZB-KYJV-450/750V 4*1.5", "N-KYJV-450/750V 4*1.5"):
+            result = run_pipeline({"batch_id":"TEST-CONTROL-MAP-NEGATIVE","rows":[{"row_id":"CM2","model":raw,"unit":"m","quantity":"10"}]})
+            self.assertNotIn("KYJY", result["source_rows"][0]["model"], msg=raw)
+
     def test_merged_gb_validation_rules(self):
         cases = [
             ("WDZB-KYJV-450/750V 4*1.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),

@@ -245,7 +245,7 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
 
     # User-authorized global power-cable mapping; YJY prefix completion follows below.
     # Exact token boundary excludes YJ(F)E and YJFER.
-    yje_m = re.match(r"^\\s*(?:(?P<prefix>WDZ[A-Z0-9]*|WDU[A-Z0-9]*|N|ZA|ZAN|ZB|ZC|ZR|ZCN|ZBN|ZDN)-)?YJE(?=-|\\s|$)", working, re.I)
+    yje_m = re.match(r"^\s*(?:(?P<prefix>WDZ[A-Z0-9]*|WDU[A-Z0-9]*|N|ZA|ZAN|ZB|ZC|ZR|ZCN|ZBN|ZDN)-)?YJE(?=-|\s|$)", working, re.I)
     if yje_m:
         prefix = yje_m.group("prefix")
         working = (prefix + "-" if prefix else "") + "YJY" + working[yje_m.end():]
@@ -281,7 +281,7 @@ def preprocess_model_text(text: str) -> tuple[str, dict[str, Any]]:
     # KYJV products trigger material-exclusion correction. Bare ZA/ZB/N prefixes
     # are not authorization; text-description triggers require explicit evidence.
     control_map = {"KYJVP2-22":"KYJYP2-23","KYJV22":"KYJY23","KYJV32":"KYJY33","KYJVP2":"KYJYP2","KYJVP3":"KYJYP3","KYJVP4":"KYJYP4","KYJVP":"KYJYP","KYJV":"KYJY"}
-    control_m = re.match(r"^\\s*(?P<prefix>WDZ(?:[ABCD])?N?)-(?P<product>KYJVP2-22|KYJV22|KYJV32|KYJVP2|KYJVP3|KYJVP4|KYJVP|KYJV)(?=-|\\s|$)", working, re.I)
+    control_m = re.match(r"^\s*(?P<prefix>WDZ(?:[ABCD])?N?)-(?P<product>KYJVP2-22|KYJV22|KYJV32|KYJVP2|KYJVP3|KYJVP4|KYJVP|KYJV)(?=-|\s|$)", working, re.I)
     if control_m:
         prefix = control_m.group("prefix").upper()
         product = control_m.group("product").upper()

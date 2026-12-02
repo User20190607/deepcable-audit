@@ -311,8 +311,8 @@
           "source_status": "VERBATIM_TABLE_3"
         },
         {
-          "code": "WDZBNS",
-          "source_status": "VERBATIM_TABLE_3"
+          "code": "WDBZNS",
+          "source_status": "VERBATIM_SOURCE_ANOMALY_NOT_ADMISSIBLE"
         }
       ]
     },
@@ -401,8 +401,8 @@
           "source_status": "VERBATIM_TABLE_3"
         },
         {
-          "code": "WDUZBNS",
-          "source_status": "VERBATIM_TABLE_3"
+          "code": "WDUBZNS",
+          "source_status": "VERBATIM_SOURCE_ANOMALY_NOT_ADMISSIBLE"
         }
       ]
     },

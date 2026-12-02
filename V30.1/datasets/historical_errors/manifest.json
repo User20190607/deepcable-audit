@@ -1,0 +1,53 @@
+{
+  "dataset_id": "HERD",
+  "name": "Historical Error Regression Dataset",
+  "version": "1.0.0",
+  "status": "INITIAL_CURATED_SEED",
+  "created_from": [
+    "user-confirmed historical corrections",
+    "V30.1 adjudication workbooks",
+    "existing pinned beta2 defect cases",
+    "historical conversation failure reports"
+  ],
+  "counts": {
+    "adjudicated": 13,
+    "defect_observations": 5,
+    "pending_review": 3,
+    "total": 21
+  },
+  "execution": {
+    "adjudicated": "blocking",
+    "defect_observations": "baseline-characterization-only",
+    "pending_review": "excluded"
+  },
+  "privacy": {
+    "raw_customer_workbooks_committed": false,
+    "raw_chat_exports_committed": false,
+    "public_fixtures_minimized": true
+  },
+  "rules": [
+    "Never use assistant output alone as a correct oracle.",
+    "Keep project/batch/global authorization scope explicit.",
+    "Parsing support does not imply mapping authorization.",
+    "Do not promote pending cases into blocking tests without evidence review.",
+    "Every bug fix must add or update a HERD case."
+  ],
+  "files": {
+    "schema": "schema/case.schema.json",
+    "adjudicated": "cases/adjudicated/confirmed_model_rules.jsonl",
+    "defect_observations": "cases/defect_observations/legacy_beta2_known_findings.jsonl",
+    "pending_review": "cases/pending_review/historical_candidates.jsonl"
+  },
+  "existing_test_links": [
+    "V30.1/tests/regression/cases/beta2-known-findings.jsonl",
+    "V30.1/tests/regression/test_beta2_baseline.py",
+    "V30.1/tests/unit/test_preprocessing_and_typos.py",
+    "V30.1/tests/unit/test_twisted_pair_rules.py",
+    "V30.1/tests/regression/test_twisted_pair_golden_regression.py"
+  ],
+  "limitations": [
+    "This is a curated seed, not a complete extraction of every historical error.",
+    "The 2,989-row historical workbook is not copied into the public repository.",
+    "No accuracy metric is inferred from the number of cases."
+  ]
+}

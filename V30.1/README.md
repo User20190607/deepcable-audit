@@ -9,3 +9,5 @@
 - Four-core twisted-pair conversion is now split into two independently registered rules: model structure (`4×S` → `2×S`) and quantity multiplier (Decimal ×2). The independent validator, four-case Golden Regression Dataset and release gate are integrated. See `docs/TWISTED_PAIR_RULE_SEPARATION.md`.
 
 - User-confirmed model mappings (2026-12-01): `YJRV→YJVR`, `YJ(F)E→WDZ-YJ(F)Y`, `YJFER→YJ(F)YR`, `YJY22→YJY23`, plus WDZ-family prefix completion for the YJY power-cable family. Runtime preprocessing, canonical Rule Registry, independent prefix audit and regression coverage are required; see `docs/USER_CONFIRMED_MODEL_MAPPINGS_20261201.md`.
+
+- Historical Error Regression Dataset (HERD) v1.0: independent evidence-linked corpus for preventing recurrence of previously observed failures. Adjudicated cases are blocking; legacy defect observations are characterization-only; pending candidates are excluded from scoring. See `datasets/historical_errors/README.md`. Every production bug fix must add or update a HERD case. HERD is separate from the Golden Dataset and does not turn historical assistant output into ground truth.

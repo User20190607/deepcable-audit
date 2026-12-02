@@ -14,6 +14,7 @@ PREFIX_RULES = {
     "YJY": {"rule_id": "PREFIX-WDZ-YJY", "required_prefix": "SOURCE_GRADE_PRESERVING_WDZ"},
 }
 MODEL_MAPPING_RULES = {
+    "WDZ-CONTROL-KYJV-MATERIAL-EXCLUSION": {"rule_id":"CONTROL-CABLE-MATERIAL-EXCLUSION-MAPPING","source_prefix_pattern":"WDZ[ABCD]?N?","trigger":"material_exclusion_or_explicit_material_description","scope":"control_cable_only"},
     "YJE-TO-YJY": {"rule_id": "MODEL-MAP-YJE-TO-YJY", "source_product": "YJE", "target_product": "YJY", "scope": "power_cable_only"},
     "WDZ-YJV-TO-YJY": {
         "rule_id": "MODEL-MAP-WDZ-YJV-TO-YJY",

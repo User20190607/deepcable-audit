@@ -17,7 +17,7 @@ def validate_prefixes_independently(source_rows: list[dict],
     for row in source_rows:
         raw = str(row.get("model", row.get("raw_model", ""))).strip().upper()
         row_id = str(row.get("row_id", ""))
-        yje_match = re.match(r"^(?:(?P<prefix>WDZ[A-Z0-9]*|WDU[A-Z0-9]*|N|ZA|ZAN|ZB|ZC|ZR|ZCN|ZBN|ZDN)-)?YJE(?=-|\\s|$)", raw)
+        yje_match = re.match(r"^(?:(?P<prefix>WDZ[A-Z0-9]*|WDU[A-Z0-9]*|N|ZA|ZAN|ZB|ZC|ZR|ZCN|ZBN|ZDN)-)?YJE(?=-|\s|$)", raw)
         if yje_match:
             source_prefix = yje_match.group("prefix")
             prefix_map = {None: "WDZ-", "N": "WDZN-", "ZA": "WDZA-", "ZAN": "WDZAN-", "ZB": "WDZB-", "ZC": "WDZC-", "ZR": "WDZR-", "ZCN": "WDZCN-", "ZBN": "WDZBN-", "ZDN": "WDZDN-"}
@@ -26,6 +26,18 @@ def validate_prefixes_independently(source_rows: list[dict],
             matching = [out for out in output_rows if row_id and row_id in [str(x) for x in out.get("source_row_ids", [])]]
             if not required or not matching or any(not str(out.get("model", "")).strip().upper().startswith(expected) for out in matching):
                 findings.append({"code": "INDEPENDENT_MODEL_MAPPING_FAILED", "severity": "BLOCK", "source_row_id": row.get("row_id"), "raw_model": raw, "expected_prefix": expected, "message": f"Authorized YJE mapping must emit {expected} with source-grade prefix completion"})
+            continue
+        control_match = re.match(r"^(?P<prefix>WDZ(?:[ABCD])?N?)-(?P<product>KYJVP2-22|KYJV22|KYJV32|KYJVP2|KYJVP3|KYJVP4|KYJVP|KYJV)(?=-|\s|$)", raw)
+        if control_match:
+            prefix, product = control_match.group("prefix"), control_match.group("product")
+            control_map = {"KYJVP2-22":"KYJYP2-23","KYJV22":"KYJY23","KYJV32":"KYJY33","KYJVP2":"KYJYP2","KYJVP3":"KYJYP3","KYJVP4":"KYJYP4","KYJVP":"KYJYP","KYJV":"KYJY"}
+            allowed_prefixes = {"KYJV": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJVP": {"WDZA","WDZB","WDZC"}, "KYJVP2": {"WDZA","WDZB","WDZC"}, "KYJVP3": {"WDZA"}, "KYJVP4": {"WDZA"}, "KYJV22": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJV32": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}, "KYJVP2-22": {"WDZ","WDZA","WDZB","WDZC","WDZD","WDZN","WDZAN","WDZBN","WDZCN","WDZDN"}}
+            if prefix not in allowed_prefixes[product]:
+                continue
+            expected = f"{prefix}-{control_map[product]}"
+            matching = [out for out in output_rows if row_id and row_id in [str(x) for x in out.get("source_row_ids", [])]]
+            if not matching or any(not str(out.get("model", "")).strip().upper().startswith(expected) for out in matching):
+                findings.append({"code":"INDEPENDENT_CONTROL_MAPPING_FAILED","severity":"BLOCK","source_row_id":row.get("row_id"),"raw_model":raw,"expected_prefix":expected,"message":f"Authorized material-exclusion mapping must preserve prefix and structure as {expected}"})
             continue
         mapping_match = re.match(r"^(?P<prefix>WDZ(?:AN|A|N|B)?)-YJV(?P<armor>22|23|32|33|62|63|72|73)?(?=-|\s|$)", raw)
         if mapping_match:

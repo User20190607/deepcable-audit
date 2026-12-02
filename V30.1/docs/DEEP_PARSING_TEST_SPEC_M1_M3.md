@@ -2,7 +2,7 @@
 
 - Status: **FROZEN CONTRACT**
 - Test plan version: 1.0.0
-- Primary full-corpus characterization target: requested 2,989-row historical cable-list corpus (source artifact not currently identified in the repository's Golden manifest). - Scored gold: only ADJUDICATED cases in repository Golden Dataset v0.2.
+- Primary full-corpus characterization target: `V30.1_采购清单_专家分工复核版.xlsx`, worksheet `原始清单_标准化` (2,989 data rows; verified in Library copy). - Scored gold: only ADJUDICATED cases in repository Golden Dataset v0.2.
 
 ## 1. Test layers
 
@@ -18,8 +18,11 @@
 Before test execution:
 - Read the authoritative Golden Dataset README/manifest and enumerate all source files.
 - Verify the repository's scored Golden Dataset v0.2 independently. At design freeze, its manifest identifies one adjudicated image case with 17 source rows; only ADJUDICATED cases are scored.
-- Locate the separate requested 2,989-row historical corpus. The current v0.2 manifest does not identify it. If the exact artifact is unavailable, report that full-corpus regression is blocked pending source identification; do not infer a substitute or call 2,989 rows scored gold.
-- Once located, verify its actual row count equals 2,989, source hash, row IDs and ordering. If it does not, stop and report the actual count.
+- Use the located Library workbook `V30.1_采购清单_专家分工复核版.xlsx`, sheet `原始清单_标准化`; it contains 2,989 data rows and 12 columns (2,990 physical rows including header).
+- Recompute SHA-256 at execution time and compare with the design-time observed hash `02e3b6da57f0ca1ae27881e02674e51719e58724a4e0f230baaf57710f0ae920`. A mismatch requires recording a new source version and review; never overwrite the prior manifest.
+- Preserve source row order and stable row identity using the source's purchase-plan number plus sequence; do not use material code alone because the prior report identified a duplicate material code.
+- Keep the raw procurement workbook out of the public GitHub repository. Use local/connected-file execution and commit only anonymized fixtures and derived, non-sensitive reports.
+- Do not call the 2,989 historical rows adjudicated gold. Use them for full-corpus parser characterization/regression. Score accuracy only on ADJUDICATED cases in Golden Dataset v0.2.
 - Record dataset version, source file list, SHA-256 for every source file, row count, unique row IDs and source ordering.
 - Preserve the original files read-only.
 - Ensure all 2,989 source rows are represented exactly once in parser output.

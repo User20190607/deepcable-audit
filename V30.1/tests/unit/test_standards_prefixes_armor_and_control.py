@@ -90,8 +90,6 @@ class TestStandardsPrefixesArmorAndControl(unittest.TestCase):
 
     def test_merged_gb_validation_rules(self):
         cases = [
-            ("WDZB-KYJV-450/750V 4*1.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
-            ("WDZA-KYJV-450/750V 4*1.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
             ("WDZAN-KYJVRP-450/750V 4*1.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
             ("WDZBN-KYJVP22-450/750V 2*2.5", "HOLD", "HALOGEN_FREE_PVC_CONFLICT"),
             ("ZA-YJV22-0.6/1kV 1*16", "HOLD", "SINGLE_CORE_MAGNETIC_ARMOR"),

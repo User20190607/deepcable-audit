@@ -291,3 +291,37 @@ M8 — V30.1/V31 双版本对照与发布评审
 - [ ] Token 预算不会截断业务输出
 - [ ] Model Adaptation 不覆盖 Anchor
 - [ ] 每个模块有测试、日志、版本和回滚方案
+
+
+## 15. Meta-Optimizer Strict JSON Output Contract（强制）
+
+每次 Repair/Prune 元优化器生成技能候选时，必须且只能输出一个符合 JSON Schema 的 JSON 对象，恰好包含以下三个字段：
+
+```json
+{
+  "feedback": "失败根因分析、证据引用、修改思路、预期影响及风险",
+  "skill_md": "更新后的完整 SKILL.md 文件内容",
+  "tools_py": "更新后的完整 tools.py 文件内容；未修改时必须为空字符串"
+}
+```
+
+强制约束：
+1. 输出必须是 RFC 8259 有效 JSON；禁止 Markdown 围栏、前后说明文字、注释、尾随逗号及额外字段。
+2. 三个字段均为字符串且必须存在；不得使用 null。未修改 `tools.py` 时，`tools_py` 必须为 `""`。
+3. `skill_md` 必须是完整、可独立使用的 SKILL.md，不接受 diff、片段、摘要、占位符或“其余不变”。
+4. `tools_py` 非空时必须是完整、可独立检查的 tools.py，不接受代码片段或省略函数。
+5. `feedback` 必须说明失败案例/轨迹引用、根因（区分已证实与假设）、修改内容、预期效果、潜在回归风险；不得伪造证据或评估结果。
+6. JSON 解析、Schema 校验或完整性校验失败，候选立即拒绝；不得尝试猜测或自动修补后继续发布。
+7. 候选内容写入隔离 Candidate Workspace，不得直接覆盖 Anchor、Registry、Authorization、Golden/Test、Evaluator 或 Gate Policy。
+8. 候选进入评估前，必须依次完成 JSON/Schema 校验、文件完整性检查、Python 编译检查（如 tools_py 非空）、单元测试、工具合同测试及 Golden/Validation 回归。
+9. 任一检查失败均拒绝候选，并将结构化失败原因回送 Repair Optimizer；不得跳过失败检查。
+10. 只有 Evaluator、Independent Auditor 和 Gatekeeper 全部通过后，候选才可进入人工审查/发布流程；元优化器无发布权限。
+
+该协议是候选生成接口，不代表模型输出可信。JSON 合法仅表示格式合规，不代表修改正确。
+
+## 16. Candidate Validation Pipeline
+
+固定顺序：
+`raw_output → strict_json_parse → json_schema_validate → field_completeness_check → candidate_workspace_write → python_compile_check → unit_tests → tool_contract_tests → validation_regression → independent_audit → gatekeeper`
+
+任何阶段失败即停止后续发布步骤。必须记录失败阶段、错误码、候选哈希和关联 Trace/FailureCase。禁止部分覆盖：候选文件应先写入临时隔离目录，全部校验通过后才形成不可变 Candidate Snapshot。

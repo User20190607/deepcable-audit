@@ -189,6 +189,28 @@ def run(input: dict, context: ToolContext) -> ToolResult:
 6. 保存 model-specific adapted Skill；原 Anchor 和其他模型版本不覆盖。
 7. 模型更新后重复此流程。
 
+## 8A. Mandatory Registry Execution Gate（P0，强制注册表执行门禁）
+
+凡任务识别出附加导体结构（例如 3+1、3+2、4+1），在工程规格判断和最终 TSV 发布前，必须执行本门禁。
+
+强制依赖：
+- `Auxiliary Core Sizing Registry`：按结构、相线标称截面和附加芯组合查询。
+- `Conductor Nominal Size Registry`：核验所有涉及的标称截面。
+
+执行契约：
+1. Parser 必须显式输出 `has_auxiliary_cores`；不得依赖自然语言推测或由后续步骤补猜。
+2. Runtime 必须加载真实注册表内容，并记录注册表名称、版本、内容哈希和查询键。
+3. 对每张必需注册表实际执行确定性 lookup；模型声称“已查表”不构成证据。
+4. 每次 lookup 必须记录 `lookup_performed=true`、`match_result`、`matched_rule_id`（MATCH 时必填）、注册表版本/哈希及查询键。
+5. 任一注册表未加载、未查询、无版本/哈希、无匹配规则、结果冲突或返回错误，Gate 状态必须为 BLOCK/HOLD。
+6. 注册表匹配只证明与已登记的常见规格/标称截面规则匹配，不等于国家标准符合性认证；N、PE、PEN 的功能与工程条件仍须独立审核。
+7. Gatekeeper 必须验证执行证据与输入结构、输出规格一致；缺少证据时，即使输出碰巧正确也判 P0 FAIL。
+8. Optimizer 无权修改注册表、匹配结果、必需查询列表或本门禁策略。
+
+确定性接口实现：`tools/v31/registry_execution_gate.py`。
+P0 回归测试：`tests/v31/test_registry_execution_gate.py`。
+注意：此门禁不包含或伪造注册表数据；真实注册表未加载时必须失败关闭。
+
 ## 9. 独立审计与发布门禁
 
 硬门禁（任一失败即拒绝）：

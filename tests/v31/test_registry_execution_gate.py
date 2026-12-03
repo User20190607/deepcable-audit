@@ -12,7 +12,7 @@ def evidence(name, rule_id):
         "registry_name": name,
         "registry_version": "1.0.0",
         "registry_hash": "sha256:fixture",
-        "lookup_key": "3x150+2x70",
+        "lookup_key": "3x150+2x70",\n        "execution_id": "exec-001",\n        "input_fingerprint": "sha256:input",
         "lookup_performed": True,
         "matched_rule_id": rule_id,
         "match_result": "MATCH",
@@ -21,7 +21,7 @@ def evidence(name, rule_id):
 
 class MandatoryRegistryExecutionGateTests(unittest.TestCase):
     def setUp(self):
-        self.features = {"has_auxiliary_cores": True}
+        self.features = {"has_auxiliary_cores": True, "execution_id": "exec-001", "input_fingerprint": "sha256:input"}
 
     def test_missing_both_registries_blocks(self):
         result = validate_registry_execution(self.features, [])

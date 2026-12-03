@@ -36,6 +36,18 @@ metrics 至少包含 exact_match、field_accuracy、critical_error_rate、regres
 `authorization_id, decision, scope, source_user_decision, effective_version, created_at, immutable`。
 授权是只读输入；变更必须走独立人工审批流程。
 
+## RegistryExecutionEvidence（强制执行证据）
+
+每个被触发的必需注册表必须有一条独立记录：
+`registry_name, registry_version, registry_hash, lookup_key, lookup_performed, match_result, matched_rule_id, execution_id, tool_version`。
+
+- `lookup_performed` 必须为布尔 true。
+- `match_result` 仅允许 MATCH/NO_MATCH/OVERSIZE/UNDERSIZE/CONFLICT/ERROR。
+- MATCH 必须包含 matched_rule_id。
+- 记录必须绑定本次任务的原始结构和标准化候选，不得复用其他任务的旧查询证据。
+- 附加芯结构强制要求 Auxiliary Core Sizing Registry 与 Conductor Nominal Size Registry 两条独立证据。
+- 任一证据缺失或结果非 MATCH，状态为 BLOCK/HOLD；不得放行最终清单。
+
 ## 数据分区
 - Golden：人工裁定且有证据的长期基准，只读。
 - Validation：候选优化选择集；优化器不得访问隐藏标签。

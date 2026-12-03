@@ -56,7 +56,8 @@ def check_tool_contract(manifest_ref: str, test_results_ref: str,
 
 ## Mandatory Registry Execution Gate API（P0）
 
-确定性工具入口：`tools.v31.registry_execution_gate.validate_registry_execution(task_features, registry_evidence)`。
+确定性工具入口：`tools.v31.registry_runtime.run_auxiliary_registry_gate(repo_root, cable_models, execution_id, input_fingerprint)`。该入口负责真实加载 V30.1 注册表、执行查表、生成审计证据并调用 `validate_registry_execution`；调用方不得自行伪造 registry_evidence。
+底层门禁：`tools.v31.registry_execution_gate.validate_registry_execution(task_features, registry_evidence)`。
 
 当 `task_features.has_auxiliary_cores=true` 时，必须同时提供：
 - Auxiliary Core Sizing Registry 的实际查询证据；

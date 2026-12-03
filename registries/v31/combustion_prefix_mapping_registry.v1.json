@@ -1,0 +1,126 @@
+{
+  "registry_id": "COMBUSTION_PREFIX_MAPPING_REGISTRY",
+  "registry_version": "1.0.0",
+  "status": "ACTIVE_USER_AUTHORIZED_RULESET",
+  "effective_branch": "v31/sof-1.0-design",
+  "standard_reference": {
+    "primary": "GB/T 19666—2019",
+    "note": "GB/T 19666—2019 defines canonical combustion-characteristic codes including Z, ZA/ZB/ZC/ZD and N/NJ/NS. Legacy aliases are normalized only within the explicit user-authorized scope below; alias normalization does not certify test performance or infer a flame-retardant category."
+  },
+  "normalization_policy": {
+    "match_mode": "EXACT_LEADING_PREFIX_TOKEN",
+    "preserve_raw_input": true,
+    "preserve_product_family": true,
+    "preserve_voltage": true,
+    "preserve_conductor_structure": true,
+    "preserve_cross_section": true,
+    "preserve_other_prefix_attributes": true,
+    "no_substring_replacement": true,
+    "no_inference_of_test_class": true,
+    "no_unlisted_prefix_expansion": true
+  },
+  "rules": [
+    {
+      "rule_id": "CPM-001",
+      "source_prefix": "NH",
+      "canonical_prefix": "N",
+      "relation": "USER_AUTHORIZED_EQUIVALENT_ALIAS",
+      "action": "NORMALIZE_EXACT_LEADING_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact standalone leading prefix NH-; preserve the rest of the model unchanged.",
+      "evidence": "User decision: NH and N are equivalent.",
+      "status": "ACTIVE"
+    },
+    {
+      "rule_id": "CPM-002",
+      "source_prefix": "ZR",
+      "canonical_prefix": "Z",
+      "relation": "USER_AUTHORIZED_EQUIVALENT_ALIAS",
+      "action": "NORMALIZE_EXACT_LEADING_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact standalone leading prefix ZR-; preserve the rest of the model unchanged.",
+      "evidence": "User decision: ZR and Z are equivalent.",
+      "status": "ACTIVE",
+      "guardrails": [
+        "Do not infer ZA, ZB, ZC or ZD from ZR.",
+        "Do not replace ZR as a substring inside ZRN, ZRA, ZRB, ZRC, ZRD or other compound prefixes.",
+        "Do not infer or certify a GB/T 18380 test category from this legacy alias normalization."
+      ]
+    },
+    {
+      "rule_id": "CPM-003",
+      "source_prefix": "ZANH",
+      "canonical_prefix": "ZAN",
+      "relation": "USER_AUTHORIZED_TYPO_CORRECTION",
+      "action": "NORMALIZE_EXACT_LEADING_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact ZANH- product prefix; remove the trailing H and preserve all remaining model fields.",
+      "evidence": "User decision: ZANH-BV is uniformly corrected to ZAN-BV.",
+      "status": "ACTIVE"
+    }
+  ],
+  "preserve_without_mapping": [
+    {
+      "prefix": "ZRN",
+      "reason": "Compound prefix; not the exact standalone token ZR-. Requires its own product-standard or user-authorized mapping."
+    },
+    {
+      "prefix": "ZRA",
+      "reason": "Compound prefix; do not substring-rewrite ZR."
+    },
+    {
+      "prefix": "ZRB",
+      "reason": "Compound prefix; do not substring-rewrite ZR."
+    },
+    {
+      "prefix": "ZRC",
+      "reason": "Compound prefix; do not substring-rewrite ZR."
+    },
+    {
+      "prefix": "ZRD",
+      "reason": "Compound prefix; do not substring-rewrite ZR."
+    },
+    {
+      "prefix": "ZAN",
+      "reason": "Already canonical under CPM-003."
+    },
+    {
+      "prefix": "ZCN",
+      "reason": "阻燃C类耐火组合，不得因 ZR alias 规则改写。"
+    },
+    {
+      "prefix": "WDZN",
+      "reason": "无卤低烟耐火组合；独立前缀规则管理，不得按 NH 单独替换。"
+    }
+  ],
+  "execution_order": [
+    "parse_full_leading_prefix_token",
+    "apply_exact_authorized_mapping",
+    "reparse_and_validate_prefix_grammar",
+    "preserve_all_non_prefix_fields",
+    "emit_mapping_trace"
+  ],
+  "required_trace_fields": [
+    "raw_model",
+    "normalized_model",
+    "rule_id",
+    "authorization",
+    "scope",
+    "evidence_ref",
+    "registry_version"
+  ],
+  "gate_policy": {
+    "unknown_or_compound_prefix": "HOLD",
+    "missing_authorization": "HOLD",
+    "substring_only_match": "REJECT_MAPPING",
+    "changed_voltage_or_structure": "REJECT",
+    "mapping_without_trace": "REJECT",
+    "alias_normalization_is_not_product_compliance_approval": true
+  },
+  "change_control": {
+    "immutable_authorization": true,
+    "optimizer_write_access": false,
+    "new_alias_requires_explicit_user_authorization_or_traceable_product_standard_evidence": true,
+    "golden_and_regression_updates_required": true
+  }
+}

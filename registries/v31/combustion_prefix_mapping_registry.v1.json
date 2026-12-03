@@ -58,6 +58,23 @@
       "scope": "Exact ZANH- product prefix; remove the trailing H and preserve all remaining model fields.",
       "evidence": "User decision: ZANH-BV is uniformly corrected to ZAN-BV.",
       "status": "ACTIVE"
+    },
+    {
+      "rule_id": "CPM-004",
+      "source_model_prefix": "ZR-BYJ",
+      "canonical_model_prefix": "WDZ-BYJ",
+      "relation": "USER_AUTHORIZED_PRODUCT_FAMILY_MAPPING",
+      "action": "REPLACE_EXACT_MODEL_PREFIX",
+      "authorization": "EXPLICIT_USER_CORRECTION",
+      "scope": "Exact ZR-BYJ product family only; preserve voltage, conductor structure, cross-section, quantity, unit and remarks.",
+      "evidence": "User correction: ZR-BYJ is WDZ-BYJ.",
+      "status": "ACTIVE",
+      "precedence": "HIGHER_THAN_CPM-002",
+      "guardrails": [
+        "Do not normalize ZR-BYJ to Z-BYJ.",
+        "Do not generalize this mapping to ZR-BV, ZR-BVR, ZR-RVS or other ZR-prefixed product families.",
+        "Do not infer missing voltage or alter conductor structure."
+      ]
     }
   ],
   "preserve_without_mapping": [
@@ -96,6 +113,10 @@
     {
       "prefix": "ZR-BVR",
       "reason": "Protected by an existing V30.1 adjudicated Golden rule expecting ZR-BVR. The new general ZR→Z alias conflicts with that oracle; HOLD this family pending explicit reconciliation rather than silently breaking regression."
+    },
+    {
+      "prefix": "ZR-BVR",
+      "reason": "Protected by existing V30.1 adjudicated Golden rule expecting ZR-BVR; keep HOLD pending explicit reconciliation."
     }
   ],
   "execution_order": [

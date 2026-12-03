@@ -59,7 +59,7 @@
 - 有附加芯结构却绕过门禁直接输出 TSV：P0 FAIL。
 - 即使规格表 MATCH，仍须独立执行 N/PE/PEN 功能与工程条件审查；不得把 MATCH 当作国家标准合格证明。
 
-测试实现：`tests/v31/test_registry_execution_gate.py`。
+测试实现：`tests/v31/test_registry_execution_gate.py`；继承注册表加载与真实查询测试：`tests/v31/test_inherited_registry_loader.py`。
 
 ## 6. 报告字段
 每次 EvaluationRun 输出数据集哈希、Skill/Tools/Registry/Authorization/Evaluator 版本、模型和 tokenizer、逐例结果、错误变化、Accuracy、Regression Pass Rate、Rule Coverage、Prompt/Output/Tool/Total Tokens、Turns、Tool Error Rate、Latency、硬门禁和最终判定。

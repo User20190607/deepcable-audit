@@ -75,6 +75,40 @@
         "Do not generalize this mapping to ZR-BV, ZR-BVR, ZR-RVS or other ZR-prefixed product families.",
         "Do not infer missing voltage or alter conductor structure."
       ]
+    },
+    {
+      "rule_id": "CPM-005",
+      "source_model_prefix": "ZR-BV",
+      "canonical_model_prefix": "ZC-BV",
+      "relation": "USER_AUTHORIZED_PRODUCT_FAMILY_MAPPING",
+      "action": "REPLACE_EXACT_MODEL_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact ZR-BV product family only; preserve voltage, conductor structure, cross-section, quantity, unit and remarks.",
+      "evidence": "User decision: ZR-BV → ZC-BV.",
+      "status": "ACTIVE",
+      "precedence": "HIGHER_THAN_CPM-002",
+      "guardrails": [
+        "Do not normalize ZR-BV to Z-BV.",
+        "Do not generalize to ZR-BVR, ZR-BYJ, ZR-RVS or other ZR-prefixed families.",
+        "Do not infer missing voltage or alter conductor structure."
+      ]
+    },
+    {
+      "rule_id": "CPM-006",
+      "source_model_prefix": "ZR-BVR",
+      "canonical_model_prefix": "ZC-BVR",
+      "relation": "USER_AUTHORIZED_PRODUCT_FAMILY_MAPPING",
+      "action": "REPLACE_EXACT_MODEL_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact ZR-BVR product family only; preserve voltage, conductor structure, cross-section, quantity, unit and remarks.",
+      "evidence": "User decision: ZR-BVR → ZC-BVR.",
+      "status": "ACTIVE",
+      "precedence": "HIGHER_THAN_CPM-002",
+      "guardrails": [
+        "Do not normalize ZR-BVR to Z-BVR.",
+        "Do not generalize to ZR-BV, ZR-BYJ, ZR-RVS or other ZR-prefixed families.",
+        "Do not infer missing voltage or alter conductor structure."
+      ]
     }
   ],
   "preserve_without_mapping": [
@@ -109,14 +143,6 @@
     {
       "prefix": "WDZN",
       "reason": "无卤低烟耐火组合；独立前缀规则管理，不得按 NH 单独替换。"
-    },
-    {
-      "prefix": "ZR-BVR",
-      "reason": "Protected by an existing V30.1 adjudicated Golden rule expecting ZR-BVR. The new general ZR→Z alias conflicts with that oracle; HOLD this family pending explicit reconciliation rather than silently breaking regression."
-    },
-    {
-      "prefix": "ZR-BVR",
-      "reason": "Protected by existing V30.1 adjudicated Golden rule expecting ZR-BVR; keep HOLD pending explicit reconciliation."
     }
   ],
   "execution_order": [

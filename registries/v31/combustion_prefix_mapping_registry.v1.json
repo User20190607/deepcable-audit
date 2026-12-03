@@ -38,13 +38,14 @@
       "relation": "USER_AUTHORIZED_EQUIVALENT_ALIAS",
       "action": "NORMALIZE_EXACT_LEADING_PREFIX",
       "authorization": "EXPLICIT_USER_CONFIRMATION",
-      "scope": "Exact standalone leading prefix ZR-; preserve the rest of the model unchanged.",
+      "scope": "Exact standalone leading prefix ZR-; preserve the rest of the model unchanged, except any model family protected by an existing adjudicated Golden/HERD case until that case is explicitly reconciled.",
       "evidence": "User decision: ZR and Z are equivalent.",
       "status": "ACTIVE",
       "guardrails": [
         "Do not infer ZA, ZB, ZC or ZD from ZR.",
         "Do not replace ZR as a substring inside ZRN, ZRA, ZRB, ZRC, ZRD or other compound prefixes.",
-        "Do not infer or certify a GB/T 18380 test category from this legacy alias normalization."
+        "Do not infer or certify a GB/T 18380 test category from this legacy alias normalization.",
+        "Known conflict requiring adjudication: the existing V30.1 Golden rule records ZR-BVR as the expected canonical family. Do not rewrite ZR-BVR to Z-BVR until the Golden case and its authorization are explicitly reconciled; return HOLD for this exact family."
       ]
     },
     {
@@ -91,6 +92,10 @@
     {
       "prefix": "WDZN",
       "reason": "无卤低烟耐火组合；独立前缀规则管理，不得按 NH 单独替换。"
+    },
+    {
+      "prefix": "ZR-BVR",
+      "reason": "Protected by an existing V30.1 adjudicated Golden rule expecting ZR-BVR. The new general ZR→Z alias conflicts with that oracle; HOLD this family pending explicit reconciliation rather than silently breaking regression."
     }
   ],
   "execution_order": [

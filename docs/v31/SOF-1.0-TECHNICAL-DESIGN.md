@@ -210,6 +210,7 @@ def run(input: dict, context: ToolContext) -> ToolResult:
 确定性接口实现：`tools/v31/registry_execution_gate.py`。
 P0 回归测试：`tests/v31/test_registry_execution_gate.py`。
 注意：此门禁不包含或伪造注册表数据；真实注册表未加载时必须失败关闭。
+实施状态（2026-12-03）：确定性门禁模块及单元测试已提交到设计分支；尚未接入未实现的 V31 运行时流水线。当前分支下未能定位到两张真实注册表数据文件，因此运行时集成前必须恢复/登记真实注册表资产及版本哈希。此阶段不得宣称端到端门禁已部署。
 
 ## 9. 独立审计与发布门禁
 

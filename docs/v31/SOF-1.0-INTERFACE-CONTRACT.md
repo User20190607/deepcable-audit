@@ -54,6 +54,16 @@ def check_tool_contract(manifest_ref: str, test_results_ref: str,
 - Gatekeeper：只读所有评估证据，输出 accept/reject/inconclusive；不能自行修补规则。
 - 人工审批：授权记录只能通过独立审批接口变更。
 
+## Mandatory Registry Execution Gate API（P0）
+
+确定性工具入口：`tools.v31.registry_execution_gate.validate_registry_execution(task_features, registry_evidence)`。
+
+当 `task_features.has_auxiliary_cores=true` 时，必须同时提供：
+- Auxiliary Core Sizing Registry 的实际查询证据；
+- Conductor Nominal Size Registry 的实际查询证据。
+
+证据至少包含 registry_name、registry_version、registry_hash、lookup_key、lookup_performed、match_result；MATCH 还必须包含 matched_rule_id。缺失注册表数据、未执行 lookup、版本/哈希缺失、NO_MATCH、OVERSIZE、UNDERSIZE、CONFLICT 或 ERROR 均返回 BLOCK。此接口只验证执行证据与匹配状态，不替代注册表查询器，也不推断国家标准符合性。
+
 ## 错误处理
 错误必须结构化返回，至少区分 INVALID_INPUT、TOOL_FAILURE、VERSION_MISMATCH、MISSING_EVIDENCE、BUDGET_EXCEEDED、POLICY_BLOCKED。禁止静默吞错。
 

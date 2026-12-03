@@ -86,6 +86,27 @@ class MandatoryRegistryExecutionGateTests(unittest.TestCase):
             {issue.code for issue in result.issues},
         )
 
+
+    def test_evidence_from_another_execution_blocks(self):
+        item = evidence(AUXILIARY_CORE_SIZING, "AUX-3P2-150-70")
+        item["execution_id"] = "stale-execution"
+        result = validate_registry_execution(
+            self.features,
+            [item, evidence(CONDUCTOR_NOMINAL_SIZE, "CN-150")],
+        )
+        self.assertEqual(result.status, "BLOCK")
+        self.assertIn("EXECUTION_ID_MISMATCH", {issue.code for issue in result.issues})
+
+    def test_evidence_for_another_input_blocks(self):
+        item = evidence(AUXILIARY_CORE_SIZING, "AUX-3P2-150-70")
+        item["input_fingerprint"] = "sha256:other-input"
+        result = validate_registry_execution(
+            self.features,
+            [item, evidence(CONDUCTOR_NOMINAL_SIZE, "CN-150")],
+        )
+        self.assertEqual(result.status, "BLOCK")
+        self.assertIn("INPUT_FINGERPRINT_MISMATCH", {issue.code for issue in result.issues})
+
     def test_missing_registry_hash_blocks(self):
         item = evidence(AUXILIARY_CORE_SIZING, "AUX-3P2-150-70")
         del item["registry_hash"]

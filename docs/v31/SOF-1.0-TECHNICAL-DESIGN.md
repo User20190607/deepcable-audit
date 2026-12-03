@@ -208,6 +208,9 @@ def run(input: dict, context: ToolContext) -> ToolResult:
 8. Optimizer 无权修改注册表、匹配结果、必需查询列表或本门禁策略。
 
 确定性接口实现：`tools/v31/registry_execution_gate.py`。
+V31 继承注册表清单：`registries/v31/inherited_registry_manifest.v1.json`，指向 V30.1 的两份规范数据文件，不复制、不重建。
+实际加载器：`tools/v31/inherited_registry_loader.py`；实际执行入口：`tools/v31/registry_runtime.py::run_auxiliary_registry_gate`。该入口先校验 Git blob SHA、registry_id、version，再对本批所有 3+1/3+2/4+1 型号执行两张表的 Decimal lookup，生成绑定 execution_id/input_fingerprint 的证据，最后调用 Mandatory Registry Execution Gate。
+当前规范路径已在 V31 分支验证存在；缺失文件、哈希变化或版本不符均失败关闭。
 P0 回归测试：`tests/v31/test_registry_execution_gate.py`。
 注意：此门禁不包含或伪造注册表数据；真实注册表未加载时必须失败关闭。
 实施状态（2026-12-03）：确定性门禁模块及单元测试已提交到设计分支；尚未接入未实现的 V31 运行时流水线。当前分支下未能定位到两张真实注册表数据文件，因此运行时集成前必须恢复/登记真实注册表资产及版本哈希。此阶段不得宣称端到端门禁已部署。

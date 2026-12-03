@@ -83,10 +83,10 @@ def validate_registry_execution(
         if item.get("lookup_performed") is not True:
             issues.append(GateIssue("LOOKUP_NOT_PERFORMED", name, "Registry lookup was not explicitly recorded as performed."))
             continue
-        for field in ("registry_version", "registry_hash", "lookup_key"):
+        for field in ("registry_version", "registry_hash", "lookup_key", "execution_id", "input_fingerprint"):
             if not isinstance(item.get(field), str) or not item[field].strip():
                 issues.append(GateIssue("MISSING_PROVENANCE", name, f"Missing required provenance field: {field}."))
-        result = item.get("match_result")
+        if task_features.get("execution_id") and item.get("execution_id") != task_features["execution_id"]:\n            issues.append(GateIssue("EXECUTION_ID_MISMATCH", name, "Evidence belongs to a different execution."))\n        if task_features.get("input_fingerprint") and item.get("input_fingerprint") != task_features["input_fingerprint"]:\n            issues.append(GateIssue("INPUT_FINGERPRINT_MISMATCH", name, "Evidence is not bound to the current task input."))\n        result = item.get("match_result")
         if result not in VALID_RESULTS:
             issues.append(GateIssue("INVALID_MATCH_RESULT", name, "Unknown or missing match_result."))
             continue

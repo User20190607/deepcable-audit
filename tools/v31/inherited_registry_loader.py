@@ -20,7 +20,7 @@ class RegistryLoadError(RuntimeError):
 
 
 def _git_blob_sha(content: bytes) -> str:
-    header = f"blob {len(content)}\\0".encode("ascii")
+    header = f"blob {len(content)}\0".encode("ascii")
     return hashlib.sha1(header + content).hexdigest()
 
 
@@ -86,7 +86,11 @@ def lookup_nominal_sections(registry: dict[str, Any], sections: list[str]) -> di
             "match_result": "MATCH" if number in allowed else "NO_MATCH",
         })
     overall = "MATCH" if all(x["match_result"] == "MATCH" for x in results) else "NO_MATCH"
-    return {"match_result": overall, "matched_rule_id": "CONDUCTOR-NOMINAL-SIZE-REGISTRY:v1.0.0" if overall == "MATCH" else None, "sections": results}
+    return {
+        "match_result": overall,
+        "matched_rule_id": "CONDUCTOR-NOMINAL-SIZE-REGISTRY:v1.0.0" if overall == "MATCH" else None,
+        "sections": results,
+    }
 
 
 def lookup_auxiliary_pairing(
@@ -101,7 +105,7 @@ def lookup_auxiliary_pairing(
         return {"match_result": "NO_MATCH", "matched_rule_id": None, "reason": "Main section absent from registry"}
     entry = entries[0]
     expected_each = _decimal(entry["auxiliary_section_each_mm2"])
-    expected_count = int(structure[-1])
+    expected_count = int(structure.split("+")[1])
     if len(aux) != expected_count:
         return {"match_result": "CONFLICT", "matched_rule_id": None, "reason": "Auxiliary core count does not match structure"}
     if all(value == expected_each for value in aux):
@@ -126,7 +130,10 @@ def lookup_auxiliary_pairing(
 def parse_auxiliary_cable_model(model: str) -> dict[str, Any]:
     """Parse forms such as 3×150+2×70; returns normalized numeric fields."""
     cleaned = model.replace(" ", "").replace("＊", "*").replace("×", "*")
-    match = re.search(r"(?P<main_count>\\d+)\\*(?P<main>\\d+(?:\\.\\d+)?)\\+(?P<aux_count>\\d+)\\*(?P<aux>\\d+(?:\\.\\d+)?)", cleaned)
+    match = re.search(
+        r"(?P<main_count>\d+)\*(?P<main>\d+(?:\.\d+)?)\+(?P<aux_count>\d+)\*(?P<aux>\d+(?:\.\d+)?)",
+        cleaned,
+    )
     if not match:
         raise ValueError(f"Not an explicit auxiliary-core model: {model}")
     main_count = int(match.group("main_count"))

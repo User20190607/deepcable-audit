@@ -46,6 +46,21 @@
 - HOLD/待裁定样本被计入 Accuracy：评估器测试失败。
 - 近重复样本跨 Validation/Test 泄漏：数据审计失败。
 
+## 5A. P0 Mandatory Registry Execution Gate 回归测试
+
+- 有附加芯结构但两张必需注册表均未查询：BLOCK。
+- 只查询 Auxiliary Core Sizing Registry：BLOCK。
+- 两张注册表均有真实版本、哈希、查询键、MATCH 及 rule_id：才允许此门禁 PASS。
+- 任一 lookup_performed=false：BLOCK。
+- 任一注册表缺版本或内容哈希：BLOCK。
+- 任一查询结果为 NO_MATCH/OVERSIZE/UNDERSIZE/CONFLICT/ERROR：BLOCK/HOLD，等待人工裁定。
+- 模型文字声称已查表，但没有结构化执行证据：BLOCK。
+- 把其他任务的注册表证据复用于当前任务：必须由 execution_id/input binding 检查拒绝。
+- 有附加芯结构却绕过门禁直接输出 TSV：P0 FAIL。
+- 即使规格表 MATCH，仍须独立执行 N/PE/PEN 功能与工程条件审查；不得把 MATCH 当作国家标准合格证明。
+
+测试实现：`tests/v31/test_registry_execution_gate.py`。
+
 ## 6. 报告字段
 每次 EvaluationRun 输出数据集哈希、Skill/Tools/Registry/Authorization/Evaluator 版本、模型和 tokenizer、逐例结果、错误变化、Accuracy、Regression Pass Rate、Rule Coverage、Prompt/Output/Tool/Total Tokens、Turns、Tool Error Rate、Latency、硬门禁和最终判定。
 

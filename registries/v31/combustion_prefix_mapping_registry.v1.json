@@ -1,11 +1,11 @@
 {
   "registry_id": "COMBUSTION_PREFIX_MAPPING_REGISTRY",
-  "registry_version": "1.0.0",
+  "registry_version": "1.1.0",
   "status": "ACTIVE_USER_AUTHORIZED_RULESET",
   "effective_branch": "v31/sof-1.0-design",
   "standard_reference": {
     "primary": "GB/T 19666—2019",
-    "note": "GB/T 19666—2019 defines canonical combustion-characteristic codes including Z, ZA/ZB/ZC/ZD and N/NJ/NS. Legacy aliases are normalized only within the explicit user-authorized scope below; alias normalization does not certify test performance or infer a flame-retardant category."
+    "note": "GB/T 19666—2019 is the current national-standard reference recorded here. The CPM mappings are enterprise-authorized list-normalization rules based on user decisions. They do not establish historical-standard equivalence, test-class equivalence, fire-performance compliance or product certification. Where legacy GA/XF standard lineage or grade equivalence matters, retain the source standard and require documentary evidence; do not infer equivalence from prefix spelling."
   },
   "normalization_policy": {
     "match_mode": "EXACT_LEADING_PREFIX_TOKEN",
@@ -34,19 +34,19 @@
     {
       "rule_id": "CPM-002",
       "source_prefix": "ZR",
-      "canonical_prefix": "Z",
-      "relation": "USER_AUTHORIZED_EQUIVALENT_ALIAS",
+      "canonical_prefix": "ZC",
+      "relation": "USER_AUTHORIZED_LEGACY_PREFIX_CONVERSION",
       "action": "NORMALIZE_EXACT_LEADING_PREFIX",
       "authorization": "EXPLICIT_USER_CONFIRMATION",
-      "scope": "Exact standalone leading prefix ZR-; preserve the rest of the model unchanged, except any model family protected by an existing adjudicated Golden/HERD case until that case is explicitly reconciled.",
-      "evidence": "User decision: ZR and Z are equivalent.",
+      "scope": "Exact standalone leading prefix ZR- with no explicit A/B/C grade; enterprise list conversion to ZC. Explicit ZRA/ZRB/ZRC and exact product-family rules take precedence.",
+      "evidence": "User decision: ungraded legacy ZR- is uniformly processed as ZC under the enterprise V31 rule.",
       "status": "ACTIVE",
       "guardrails": [
-        "Do not infer ZA, ZB, ZC or ZD from ZR.",
-        "Do not replace ZR as a substring inside ZRN, ZRA, ZRB, ZRC, ZRD or other compound prefixes.",
-        "Do not infer or certify a GB/T 18380 test category from this legacy alias normalization.",
-        "Known conflict requiring adjudication: the existing V30.1 Golden rule records ZR-BVR as the expected canonical family. Do not rewrite ZR-BVR to Z-BVR until the Golden case and its authorization are explicitly reconciled; return HOLD for this exact family.",
-        "Exact ZR-YJV product family is governed by CPM-007 and must map to ZC-YJV before generic ZR → Z alias normalization."
+        "Apply only to the exact ungraded leading token ZR-; never substring-replace inside ZRA, ZRB, ZRC, ZRN, ZRNH or other compound prefixes.",
+        "Explicit grade prefixes ZRA/ZRB/ZRC are handled by CPM-008/009/010 and must retain their grade.",
+        "Exact product-family rules CPM-004/005/006/007 take precedence over this generic rule.",
+        "This is an enterprise list-normalization decision, not proof of technical equivalence, test performance or certification under GB/T 19666.",
+        "Do not infer a missing grade from an ungraded ZR token beyond the explicit enterprise conversion to ZC."
       ]
     },
     {
@@ -58,7 +58,13 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact ZANH- product prefix; remove the trailing H and preserve all remaining model fields.",
       "evidence": "User decision: ZANH-BV is uniformly corrected to ZAN-BV.",
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "precedence": "EXACT_COMPOUND_PREFIX",
+      "guardrails": [
+        "Match exact leading prefix ZANH- only.",
+        "Do not apply generic NH or ZR rules inside compound prefixes.",
+        "Preserve all remaining model fields."
+      ]
     },
     {
       "rule_id": "CPM-004",
@@ -127,24 +133,80 @@
         "Do not generalize this mapping to ZR-BV, ZR-BVR, ZR-BYJ, ZR-RVS or other ZR-prefixed families.",
         "Do not infer missing voltage or alter conductor structure."
       ]
+    },
+    {
+      "rule_id": "CPM-008",
+      "source_prefix": "ZRA",
+      "canonical_prefix": "ZA",
+      "relation": "USER_AUTHORIZED_LEGACY_PREFIX_CONVERSION",
+      "action": "NORMALIZE_EXACT_LEADING_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact legacy graded prefix ZRA-; preserve A grade in the enterprise target prefix.",
+      "evidence": "User confirmed explicit A/B/C grades must retain their grade; agreed conversion ZRA → ZA.",
+      "status": "ACTIVE",
+      "precedence": "HIGHER_THAN_CPM-002",
+      "guardrails": [
+        "Match the complete leading prefix token only; no substring replacement.",
+        "Preserve product family, voltage, conductor structure, cross-section, quantity, unit and remarks.",
+        "This is an enterprise list-normalization rule, not automatic proof of technical equivalence or product certification."
+      ]
+    },
+    {
+      "rule_id": "CPM-009",
+      "source_prefix": "ZRB",
+      "canonical_prefix": "ZB",
+      "relation": "USER_AUTHORIZED_LEGACY_PREFIX_CONVERSION",
+      "action": "NORMALIZE_EXACT_LEADING_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact legacy graded prefix ZRB-; preserve B grade in the enterprise target prefix.",
+      "evidence": "User confirmed explicit A/B/C grades must retain their grade; agreed conversion ZRB → ZB.",
+      "status": "ACTIVE",
+      "precedence": "HIGHER_THAN_CPM-002",
+      "guardrails": [
+        "Match the complete leading prefix token only; no substring replacement.",
+        "Preserve product family, voltage, conductor structure, cross-section, quantity, unit and remarks.",
+        "This is an enterprise list-normalization rule, not automatic proof of technical equivalence or product certification."
+      ]
+    },
+    {
+      "rule_id": "CPM-010",
+      "source_prefix": "ZRC",
+      "canonical_prefix": "ZC",
+      "relation": "USER_AUTHORIZED_LEGACY_PREFIX_CONVERSION",
+      "action": "NORMALIZE_EXACT_LEADING_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact legacy graded prefix ZRC-; preserve C grade in the enterprise target prefix.",
+      "evidence": "User confirmed explicit A/B/C grades must retain their grade; agreed conversion ZRC → ZC.",
+      "status": "ACTIVE",
+      "precedence": "HIGHER_THAN_CPM-002",
+      "guardrails": [
+        "Match the complete leading prefix token only; no substring replacement.",
+        "Preserve product family, voltage, conductor structure, cross-section, quantity, unit and remarks.",
+        "This is an enterprise list-normalization rule, not automatic proof of technical equivalence or product certification."
+      ]
+    },
+    {
+      "rule_id": "CPM-011",
+      "source_prefix": "ZRN",
+      "canonical_prefix": "ZCN",
+      "relation": "USER_AUTHORIZED_LEGACY_PREFIX_CONVERSION",
+      "action": "NORMALIZE_EXACT_LEADING_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Exact compound prefix ZRN- only; preserve the remaining product model.",
+      "evidence": "Prior explicit user mapping: ZRN → ZCN.",
+      "status": "ACTIVE",
+      "precedence": "HIGHER_THAN_CPM-002",
+      "guardrails": [
+        "Match the complete leading prefix token only; no substring replacement.",
+        "Preserve product family, voltage, conductor structure, cross-section, quantity, unit and remarks.",
+        "This is an enterprise list-normalization rule, not automatic proof of technical equivalence or product certification."
+      ]
     }
   ],
   "preserve_without_mapping": [
     {
       "prefix": "ZRN",
-      "reason": "Compound prefix; not the exact standalone token ZR-. Requires its own product-standard or user-authorized mapping."
-    },
-    {
-      "prefix": "ZRA",
-      "reason": "Compound prefix; do not substring-rewrite ZR."
-    },
-    {
-      "prefix": "ZRB",
-      "reason": "Compound prefix; do not substring-rewrite ZR."
-    },
-    {
-      "prefix": "ZRC",
-      "reason": "Compound prefix; do not substring-rewrite ZR."
+      "reason": "ZRN has its own exact authorized mapping CPM-011 to ZCN; never substring-rewrite it using ZR or NH."
     },
     {
       "prefix": "ZRD",
@@ -161,12 +223,22 @@
     {
       "prefix": "WDZN",
       "reason": "无卤低烟耐火组合；独立前缀规则管理，不得按 NH 单独替换。"
+    },
+    {
+      "prefix": "ZRNH",
+      "reason": "Compound legacy prefix not yet explicitly authorized as a complete token; do not compose ZR and NH aliases automatically."
+    },
+    {
+      "prefix": "ZRA",
+      "reason": "Explicit graded prefix is handled by CPM-008; do not apply generic ZR mapping."
     }
   ],
   "execution_order": [
     "parse_full_leading_prefix_token",
-    "apply_exact_authorized_product_family_mapping_by_highest_precedence",
-    "apply_generic_exact_leading_prefix_alias_only_when_no_specific_rule_matches",
+    "match_exact_compound_and_product_family_rules_first",
+    "apply_exact_graded_legacy_prefix_rules",
+    "apply_exact_ungraded_ZR_to_ZC_rule_only_when_no_more_specific_rule_matches",
+    "apply_exact_NH_to_N_rule_only_when_standalone_and_no_compound_rule_matches",
     "reparse_and_validate_prefix_grammar",
     "preserve_all_non_prefix_fields",
     "emit_mapping_trace"

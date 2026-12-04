@@ -72,6 +72,18 @@
 
 测试实现：`tests/v31/test_cpm_007_zr_yjv_mapping.py`。
 
+## 5C. 旧体系燃烧特性前缀转换回归测试
+
+- 独立、无明确等级的 `ZR-` → `ZC-`。
+- 明确等级分别保留：`ZRA-` → `ZA-`、`ZRB-` → `ZB-`、`ZRC-` → `ZC-`；不得把 ZRA/ZRB 降为 ZC。
+- 独立 `NH-` → `N-`。
+- 已授权精确映射保持有效：`ZANH-` → `ZAN-`、`ZRN-` → `ZCN-`、`ZR-BYJ` → `WDZ-BYJ`、`ZR-BV` → `ZC-BV`、`ZR-BVR` → `ZC-BVR`、`ZR-YJV` → `ZC-YJV`。
+- 完整复合前缀/产品族规则优先于通用 ZR；不得对子串执行替换。
+- `ZRNH` 等未获得明确授权的复合前缀不得通过拼接 ZR 与 NH 两条规则自动转换。
+- 转换必须保留原始型号和规则追踪；不得改变电压、芯数、截面、数量、单位及备注。
+- 企业清单转换不等于旧标准与现行国家标准的试验性能或认证等效；不得自动转换公安行业等级 I/II/III/IV。
+- 本组回归测试：`tests/v31/test_cpm_007_zr_yjv_mapping.py`。
+
 ## 6. 报告字段
 每次 EvaluationRun 输出数据集哈希、Skill/Tools/Registry/Authorization/Evaluator 版本、模型和 tokenizer、逐例结果、错误变化、Accuracy、Regression Pass Rate、Rule Coverage、Prompt/Output/Tool/Total Tokens、Turns、Tool Error Rate、Latency、硬门禁和最终判定。
 

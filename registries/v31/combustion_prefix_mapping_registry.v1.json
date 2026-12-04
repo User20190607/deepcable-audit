@@ -45,7 +45,8 @@
         "Do not infer ZA, ZB, ZC or ZD from ZR.",
         "Do not replace ZR as a substring inside ZRN, ZRA, ZRB, ZRC, ZRD or other compound prefixes.",
         "Do not infer or certify a GB/T 18380 test category from this legacy alias normalization.",
-        "Known conflict requiring adjudication: the existing V30.1 Golden rule records ZR-BVR as the expected canonical family. Do not rewrite ZR-BVR to Z-BVR until the Golden case and its authorization are explicitly reconciled; return HOLD for this exact family."
+        "Known conflict requiring adjudication: the existing V30.1 Golden rule records ZR-BVR as the expected canonical family. Do not rewrite ZR-BVR to Z-BVR until the Golden case and its authorization are explicitly reconciled; return HOLD for this exact family.",
+        "Exact ZR-YJV product family is governed by CPM-007 and must map to ZC-YJV before generic ZR → Z alias normalization."
       ]
     },
     {
@@ -109,6 +110,23 @@
         "Do not generalize to ZR-BV, ZR-BYJ, ZR-RVS or other ZR-prefixed families.",
         "Do not infer missing voltage or alter conductor structure."
       ]
+    },
+    {
+      "rule_id": "CPM-007",
+      "source_model_prefix": "ZR-YJV",
+      "canonical_model_prefix": "ZC-YJV",
+      "relation": "USER_AUTHORIZED_PRODUCT_FAMILY_MAPPING",
+      "action": "REPLACE_EXACT_MODEL_PREFIX",
+      "authorization": "EXPLICIT_USER_CONFIRMATION",
+      "scope": "Global exact ZR-YJV product family mapping; preserve voltage, conductor structure, cross-section, quantity, unit and remarks.",
+      "evidence": "User decision: ZR-YJV → ZC-YJV is a global mapping.",
+      "status": "ACTIVE",
+      "precedence": "HIGHER_THAN_CPM-002",
+      "guardrails": [
+        "Do not normalize ZR-YJV to Z-YJV.",
+        "Do not generalize this mapping to ZR-BV, ZR-BVR, ZR-BYJ, ZR-RVS or other ZR-prefixed families.",
+        "Do not infer missing voltage or alter conductor structure."
+      ]
     }
   ],
   "preserve_without_mapping": [
@@ -147,7 +165,8 @@
   ],
   "execution_order": [
     "parse_full_leading_prefix_token",
-    "apply_exact_authorized_mapping",
+    "apply_exact_authorized_product_family_mapping_by_highest_precedence",
+    "apply_generic_exact_leading_prefix_alias_only_when_no_specific_rule_matches",
     "reparse_and_validate_prefix_grammar",
     "preserve_all_non_prefix_fields",
     "emit_mapping_trace"

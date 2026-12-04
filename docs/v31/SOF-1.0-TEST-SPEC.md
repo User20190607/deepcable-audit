@@ -61,6 +61,17 @@
 
 测试实现：`tests/v31/test_registry_execution_gate.py`；继承注册表加载与真实查询测试：`tests/v31/test_inherited_registry_loader.py`。
 
+## 5B. CPM-007 全局型号映射回归测试
+
+- 精确前缀 `ZR-YJV` 必须映射为 `ZC-YJV`。
+- CPM-007 优先于通用别名 CPM-002（`ZR → Z`）。
+- 必须保留原电压等级、芯数、截面、数量、单位和备注。
+- 不得将 CPM-007 扩大到 `ZR-BV`、`ZR-BVR`、`ZR-BYJ` 或其他 ZR 产品族。
+- 已有 CPM-004/005/006 专用映射不得被覆盖。
+- 本轮临时映射（如 RYY → ZC-RVV）不得写入该全局注册库。
+
+测试实现：`tests/v31/test_cpm_007_zr_yjv_mapping.py`。
+
 ## 6. 报告字段
 每次 EvaluationRun 输出数据集哈希、Skill/Tools/Registry/Authorization/Evaluator 版本、模型和 tokenizer、逐例结果、错误变化、Accuracy、Regression Pass Rate、Rule Coverage、Prompt/Output/Tool/Total Tokens、Turns、Tool Error Rate、Latency、硬门禁和最终判定。
 

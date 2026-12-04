@@ -1,6 +1,6 @@
 {
   "registry_id": "COMBUSTION_PREFIX_MAPPING_REGISTRY",
-  "registry_version": "1.1.0",
+  "registry_version": "1.1.1",
   "status": "ACTIVE_USER_AUTHORIZED_RULESET",
   "effective_branch": "v31/sof-1.0-design",
   "standard_reference": {
@@ -205,10 +205,6 @@
   ],
   "preserve_without_mapping": [
     {
-      "prefix": "ZRN",
-      "reason": "ZRN has its own exact authorized mapping CPM-011 to ZCN; never substring-rewrite it using ZR or NH."
-    },
-    {
       "prefix": "ZRD",
       "reason": "Compound prefix; do not substring-rewrite ZR."
     },
@@ -227,10 +223,6 @@
     {
       "prefix": "ZRNH",
       "reason": "Compound legacy prefix not yet explicitly authorized as a complete token; do not compose ZR and NH aliases automatically."
-    },
-    {
-      "prefix": "ZRA",
-      "reason": "Explicit graded prefix is handled by CPM-008; do not apply generic ZR mapping."
     }
   ],
   "execution_order": [

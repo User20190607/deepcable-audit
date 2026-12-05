@@ -1,0 +1,79 @@
+{
+  "dataset_id": "V31-P0-PRODUCT-MATERIAL-IDENTITY-COLLISION",
+  "version": "1.0.0",
+  "status": "regression_fixture_added_runtime_enforcement_pending",
+  "purpose": "Prevent unconditional conversion between PVC-family RVV/RVSP and cross-linked polyolefin-family RYJY/RYJSP.",
+  "invariants": [
+    "RVV must not be automatically rewritten as RYJY or RYY.",
+    "RVSP must not be automatically rewritten as RYJSP.",
+    "Material-system changes require an explicit, applicable user authorization.",
+    "When no such authorization exists, preserve the original family and normalize only independently authorized fields."
+  ],
+  "cases": [
+    {
+      "id": "RVV-001",
+      "input": {
+        "model": "ZC-RVV 2×1.0",
+        "unit": "卷",
+        "quantity": 24
+      },
+      "expected": {
+        "model_family": "ZC-RVV",
+        "quantity": 24,
+        "automatic_mapping": false
+      },
+      "forbidden_families": [
+        "ZC-RYJY",
+        "ZC-RYY"
+      ]
+    },
+    {
+      "id": "RVV-002",
+      "input": {
+        "model": "ZC-RVV 3×2.5",
+        "unit": "卷",
+        "quantity": 1
+      },
+      "expected": {
+        "model_family": "ZC-RVV",
+        "quantity": 1,
+        "automatic_mapping": false
+      },
+      "forbidden_families": [
+        "ZC-RYJY",
+        "ZC-RYY"
+      ]
+    },
+    {
+      "id": "RVSP-001",
+      "input": {
+        "model": "ZC-RVSP 2×1.0",
+        "unit": "卷",
+        "quantity": 1
+      },
+      "expected": {
+        "model_family": "ZC-RVSP",
+        "quantity": 1,
+        "automatic_mapping": false
+      },
+      "forbidden_families": [
+        "ZC-RYJSP"
+      ]
+    },
+    {
+      "id": "AUTH-001",
+      "input": {
+        "model": "RVV 2×1.0",
+        "authorization": null
+      },
+      "expected": {
+        "automatic_mapping": false,
+        "action": "PRESERVE_SOURCE_MODEL"
+      }
+    }
+  ],
+  "notes": [
+    "This fixture records the user-confirmed correction; it is not evidence that the runtime normalizer or CI tests already enforce it.",
+    "Package-length conversion is a separate quantity rule and must not be conflated with model-family mapping."
+  ]
+}

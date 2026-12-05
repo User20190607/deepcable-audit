@@ -95,8 +95,16 @@ def tokenize(raw: str) -> TokenResult:
     # 避免两层各维护一套规则，也避免这里提前截断未知型号。
     start = re.search(r'[A-Z]', r)
     if start:
-        cleaned = re.sub(r'\s+', '', r[start.start():])
+        sub = r[start.start():]
+        # 剥离规格/单位后的中文用途备注（如 25mm2管廊照明）
+        sub = re.sub(
+            r'(\d+(?:\.\d+)?(?:\s*MM[2²]|\s*平方)?)\s*[\u4e00-\u9fff]+.*$',
+            r'\1',
+            sub,
+            flags=re.IGNORECASE,
+        )
+        cleaned = re.sub(r'\s+', ' ', sub).strip()
     else:
-        cleaned = re.sub(r'\s+', '', r)
+        cleaned = re.sub(r'\s+', ' ', r).strip()
 
     return TokenResult(cleaned, color, 'cable')

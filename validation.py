@@ -78,6 +78,13 @@ def validate_cable(spec: CableSpec) -> list[dict]:
                 'message': f'{spec.base} 应为2芯，当前为 {total_cores} 芯',
             })
 
+    if spec.base == 'YJY' and not spec.prefix:
+        warnings.append({
+            'field': 'prefix',
+            'severity': 'warning',
+            'message': 'YJY 缺少阻燃/无卤低烟特性前缀（如 WDZ/WDZC），请确认',
+        })
+
     # N/PE 校验
     pe_result = check_pe(spec.to_string())
     if not pe_result['ok']:

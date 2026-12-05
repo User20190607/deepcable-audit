@@ -52,10 +52,9 @@ class CableSpec:
         parts.append(core_model)
         if self.voltage:
             parts.append(self.voltage)
+        head = '-'.join(parts)
         core_str = '+'.join(f'{c.count}×{fmt_section(c.section)}' for c in self.cores)
-        if core_str:
-            parts.append(core_str)
-        result = '-'.join(parts)
+        result = f'{head} {core_str}' if core_str else head
         if self.color:
             result += f'({self.color})'
         return result
@@ -73,7 +72,6 @@ class CableSpec:
         parts.append(core_model)
         if self.voltage:
             parts.append(self.voltage)
+        head = '-'.join(parts)
         core_str = '+'.join(f'{c.count}×{fmt_section(c.section)}' for c in self.cores)
-        if core_str:
-            parts.append(core_str)
-        return '-'.join(parts)
+        return f'{head} {core_str}' if core_str else head

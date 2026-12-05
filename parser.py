@@ -26,9 +26,8 @@ CORE_PATTERN = r'(\d+)[xX×*](\d+(?:\.\d+)?)'
 def unify_format(s: str) -> str:
     """预处理：统一乘号、清理单位等"""
     s = re.sub(r'[xX×*]', '×', s)
-    s = re.sub(r'MM2$', '', s, flags=re.IGNORECASE)
-    s = re.sub(r'MM²$', '', s)
-    s = re.sub(r'平方', '', s)
+    s = re.sub(r'(?<=\d)\s*MM[2²]', '', s, flags=re.IGNORECASE)
+    s = re.sub(r'(?<=\d)\s*平方', '', s)
     return s
 
 
@@ -75,18 +74,18 @@ def parse(model_str: str, color: str = '', is_pv: bool = False) -> Optional[Cabl
             #   1. 前缀后带短横: NH-YJV
             #   2. 前缀到结尾: just "NH"
             #   3. 无短横直接跟已知 base: NHYJV, NHBV
-            if (not rest or rest[0] == '-'
+            if (not rest or rest[0] in ('-', ' ')
                 or any(rest.startswith(b) for b in BASE_MODELS)):
                 spec.prefix = prefix
-                r = rest.lstrip('-')
+                r = rest.lstrip('- ')
                 break
 
     # Step 2: 提取 B1/B2 标志，兼容前缀后或基础型号后的写法。
-    grade = re.search(r'(^|-)B([12])(?=-|$)', r)
+    grade = re.search(r'(^|[-\s])B([12])(?=[-\s]|$)', r)
     if grade:
         spec.b1 = grade.group(2) == '1'
         spec.b2 = grade.group(2) == '2'
-        r = re.sub(r'(^|-)B[12](?=-|$)', '-', r, count=1).strip('-')
+        r = re.sub(r'(^|[-\s])B[12](?=[-\s]|$)', '-', r, count=1).strip('- ')
 
     # Step 3: 提取基础型号
     found_base = False
@@ -94,7 +93,7 @@ def parse(model_str: str, color: str = '', is_pv: bool = False) -> Optional[Cabl
         if r.startswith(base):
             spec.base = base
             spec.recognized_base = True
-            r = r[len(base):].lstrip('-')
+            r = r[len(base):].lstrip('- ')
             found_base = True
             break
 
@@ -104,20 +103,25 @@ def parse(model_str: str, color: str = '', is_pv: bool = False) -> Optional[Cabl
         m = re.match(r'([A-Z]+)', r)
         if m:
             spec.base = m.group(1)
-            r = r[m.end():].lstrip('-')
+            r = r[m.end():].lstrip('- ')
         else:
             spec.unparsed = r
             return spec
 
-    # Step 4: 提取电压
+    # Step 4: 提取电压（含紧跟型号后的无单位简写 -1 / -0.5 等）
     vm = re.search(VOLTAGE_PATTERN, r)
     if vm:
         spec.voltage = vm.group(1)
         r = r[:vm.start()] + r[vm.end():]
-        r = r.strip('-')
+        r = r.strip('- ')
+    else:
+        sm = re.match(r'^(1|0\.5|0\.6/1|0\.45/0\.75|0\.3/0\.5)(?=[-\s]+\d)', r)
+        if sm:
+            spec.voltage = sm.group(1)
+            r = r[sm.end():].lstrip('- ')
 
     # Step 5: 提取芯线
-    bare_section = bool(re.fullmatch(r'\d+(?:\.\d+)?', r.strip().strip('-')))
+    bare_section = bool(re.fullmatch(r'\d+(?:\.\d+)?', r.strip().strip('- ')))
     cores = _parse_cores(r)
     if cores:
         spec.cores = cores
@@ -136,7 +140,7 @@ def parse(model_str: str, color: str = '', is_pv: bool = False) -> Optional[Cabl
 
 def _parse_cores(s: str) -> list[CoreSpec]:
     """解析芯线规格字符串 → CoreSpec 列表"""
-    s = s.strip().strip('-')
+    s = s.strip().strip('- ')
     if not s:
         return []
 
@@ -144,7 +148,8 @@ def _parse_cores(s: str) -> list[CoreSpec]:
     parts = re.split(r'\s*\+\s*', s)
     result = []
     for part in parts:
-        m = re.search(CORE_PATTERN, part)
+        part = part.strip()
+        m = re.fullmatch(CORE_PATTERN, part)
         if m:
             result.append(CoreSpec(int(m.group(1)), float(m.group(2))))
         # 裸数字 → 单芯线：BV2.5 → 1×2.5

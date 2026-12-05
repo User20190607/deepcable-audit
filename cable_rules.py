@@ -23,14 +23,14 @@ PREFIXES = tuple(sorted({
     'ZBNJ', 'ZBNS', 'ZBN',
     'ZANJ', 'ZANS', 'ZAN',
     'ZD', 'ZC', 'ZB', 'ZA', 'ZR', 'Z',
-    'NJ', 'NS', 'N', 'NH',
+    'WDNH', 'NJ', 'NS', 'N', 'NH',
 }, key=len, reverse=True))
 
 BASE_MODELS = tuple(sorted({
     'YJV22', 'YJV', 'YJY', 'KYJYP', 'KYJY', 'KVV', 'KVVP',
     'RYJSP', 'RYSP', 'RYJS', 'RYS', 'RVS', 'RVSP', 'RVVSP',
     'DJYPVRP', 'DJYVP',
-    'BYJR', 'BYJ', 'BVR', 'BV',
+    'BYJR', 'BYJ', 'BVR', 'BV', 'BY',
     'RYJY', 'RYY', 'RVV', 'RVVP',
     'BBTRZ', 'RTTYZ', 'RTTVZ', 'RTTZ', 'RZDJ', 'RZDF',
     'BVV', 'VV', 'KYJP', 'RYJ',
@@ -45,7 +45,7 @@ DEFAULT_VOLTAGE = {
     'RVS': '300/300V', 'RVSP': '300/300V', 'RVVSP': '300/300V',
     'KYJYP': '450/750V', 'KVVP': '450/750V', 'KVV': '450/750V',
     'KYJY': '450/750V', 'BYJR': '450/750V', 'BVR': '450/750V',
-    'BYJ': '450/750V', 'BV': '450/750V', 'RZDJ': '450/750V',
+    'BYJ': '450/750V', 'BV': '450/750V', 'BY': '450/750V', 'RZDJ': '450/750V',
     'RZDF': '450/750V',
     'RYJY': '300/500V', 'RYY': '300/500V', 'RVV': '300/500V',
     'RVVP': '300/300V', 'RYJYP': '300/300V', 'BVV': '300/500V',

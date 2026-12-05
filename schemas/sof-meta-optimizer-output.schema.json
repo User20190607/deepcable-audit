@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/User20190607/deepcable-audit/blob/v31/sof-1.0-design/schemas/sof-meta-optimizer-output.schema.json",
+  "title": "SOF-1.0 Meta-Optimizer Candidate Output",
+  "description": "Strict candidate envelope. JSON validity does not imply candidate correctness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["feedback", "skill_md", "tools_py"],
+  "properties": {
+    "feedback": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Root-cause analysis, evidence/trace references, modification rationale, expected effects, and regression risks."
+    },
+    "skill_md": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Complete updated SKILL.md file, never a diff or excerpt."
+    },
+    "tools_py": {
+      "type": "string",
+      "description": "Complete updated tools.py source; empty string means unchanged and must not overwrite the existing file."
+    }
+  }
+}

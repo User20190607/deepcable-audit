@@ -191,7 +191,7 @@ def _assert_matches_git_head(root: Path, path: Path) -> str:
     current = path.read_bytes()
     if committed != current:
         raise RuleFreezeError(f"UNCOMMITTED_ARTIFACT_CHANGE:{relative}")
-    header = f"blob {len(committed)}\\0".encode("ascii")
+    header = b"blob " + str(len(committed)).encode("ascii") + bytes([0])
     return hashlib.sha1(header + committed).hexdigest()
 
 

@@ -25,15 +25,17 @@
    - `PENDING`：需要用户/专家裁决。
    - `HOLD`：当前证据不足或存在冲突，禁止自动处理。
 4. 集中列出全部待裁决事项；同一轮合并询问，避免规则边执行边确认。
-5. 用户确认后写入不可变 decision log，锁定本批次使用的规则/注册表版本与哈希。
-6. 冻结后若新增规则或修改适用范围，必须生成新的 decision-log 事件和规则版本；评估受影响步骤，不得静默改写已冻结决定。
+5. 用户确认后追加 Decision Log 事件；事件包含 actor、authorization_source、effective_ruleset_version、previous_event_hash 和 event_hash，按规范化 JSON 建立 SHA-256 哈希链。
+6. Rule Freeze 从实际文件字节计算 source、规则资产、注册表、Preflight 配置及 ENV-001 证据的哈希；不得把外部配置自报的哈希当作事实来源。冻结快照采用 create-once 写入并记录 Decision Log 的事件数与冻结头哈希。
+7. 冻结后若新增规则或修改适用范围，必须追加新事件并创建新的 Freeze revision；不得覆盖历史 Freeze 或静默改写已冻结决定。PENDING/HOLD 可以被记录和冻结，但必须令 downstream release eligibility=false。
 
 ### Phase 2 — Deterministic Execution（确定性执行）
 1. 使用固定解析器和规则版本完成解析、型号标准化、电压补全、规格检查、聚合、颜色/分段备注和数量计算。
 2. 所有数值运算使用 Decimal；保留来源行到标准化记录的映射。
 3. 中间状态只维护结构化数据，最低要求：
    - `audit.json`：输入指纹、规则/工具版本、检查结果、异常和证据引用。
-   - `decision_log.json`：用户裁决、适用范围、生效批次、授权来源及不可变事件。
+   - `decision_log.json`：用户裁决、适用范围、生效批次、授权来源及哈希链事件；通过追加新事件表达变更。
+- `rule_freeze.json`：源文件、规则/注册表/Preflight 配置、Decision Log 冻结前缀的实际内容哈希及批次冻结状态。
 4. 允许生成临时业务数据对象/内存模型；禁止每次局部变化都重新渲染完整 XLSX。
 5. 单次运行应同时生成机械审计结果、待阻断项和最终工作簿所需业务数据；失败时输出失败摘要并停止受影响的下游阶段。
 
@@ -191,3 +193,19 @@ final artifact + signoff
 8. 使用 34 行真实案例进行新旧流程对照测试。
 
 未完成端到端测试前，状态必须标记为 DESIGN / PARTIALLY IMPLEMENTED，不得宣称生产就绪。
+
+
+## 9. Rule Freeze / Decision Log 实现状态与边界
+
+当前已新增候选实现：
+- `tools/v31/rule_freeze.py`：Decision Log 追加、哈希链校验、Rule Freeze 创建与验证。
+- `tests/v31/test_rule_freeze.py`：哈希链篡改、源文件变更、规则资产变更、重复冻结和 HOLD 阻断资格测试。
+- `schemas/v31/decision-log.schema.json`：补充 actor 与哈希链字段。
+- `schemas/v31/rule-freeze.schema.json`：冻结快照契约。
+
+重要边界：
+1. 当前模块是可调用的候选实现，尚未接入 Preflight CLI/API、主执行流水线和强制 Gate；绕过调用仍可能执行其他脚本。
+2. SHA-256 哈希链和只创建一次的冻结文件提供篡改检测与流程约束，不等同于具备外部可信时间戳、数字签名或防管理员篡改的 WORM 存储。
+3. 多进程并发追加保护、授权主体的身份认证/签名验证、配置错误统一 JSON 证据仍需实现。
+4. 本模块尚未在目标 Python 3.11 环境执行回归；代码已提交不代表测试通过。
+5. 在接入 Orchestrator 并通过端到端强制 Gate 前，V31 继续保持 NOT PRODUCTION READY。

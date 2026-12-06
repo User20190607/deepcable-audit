@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/User20190607/deepcable-audit/blob/v31/sof-1.0-design/schemas/v31/rule-freeze.schema.json",
+  "title": "V31 Immutable Rule Freeze",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "freeze_version",
+    "tool_version",
+    "batch_id",
+    "created_at",
+    "git_commit",
+    "source",
+    "rule_artifacts",
+    "preflight_evidence",
+    "decision_log",
+    "decision_summary",
+    "downstream_release_eligible",
+    "freeze_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "freeze_version": {"type": "string"},
+    "tool_version": {"type": "string"},
+    "batch_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "git_commit": {"type": ["string", "null"]},
+    "source": {
+      "type": "object",
+      "required": ["path", "size_bytes", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "rule_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "path", "size_bytes", "sha256"],
+        "properties": {
+          "role": {"type": "string"},
+          "path": {"type": "string"},
+          "size_bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "preflight_evidence": {
+      "type": ["object", "null"],
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "decision_log": {
+      "type": "object",
+      "required": ["path", "event_count", "head_event_id", "head_event_hash", "log_sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "event_count": {"type": "integer", "minimum": 1},
+        "head_event_id": {"type": "string"},
+        "head_event_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "log_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "decision_summary": {
+      "type": "object",
+      "required": ["confirmed", "pending", "hold", "superseded"],
+      "properties": {
+        "confirmed": {"type": "integer", "minimum": 0},
+        "pending": {"type": "integer", "minimum": 0},
+        "hold": {"type": "integer", "minimum": 0},
+        "superseded": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "downstream_release_eligible": {"type": "boolean"},
+    "freeze_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

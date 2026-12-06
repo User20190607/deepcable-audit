@@ -31,7 +31,11 @@
           "decision",
           "scope",
           "authorization_source",
-          "effective_ruleset_version"
+          "actor",
+          "effective_ruleset_version",
+          "supersedes_event_id",
+          "previous_event_hash",
+          "event_hash"
         ],
         "properties": {
           "event_id": {
@@ -69,6 +73,18 @@
               "string",
               "null"
             ]
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "previous_event_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "event_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
           }
         }
       }

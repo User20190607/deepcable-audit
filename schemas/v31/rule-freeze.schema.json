@@ -96,19 +96,25 @@
       }
     },
     "preflight_evidence": {
-      "type": [
-        "object",
-        "null"
-      ],
+      "type": "object",
       "required": [
-        "path",
-        "sha256"
+        "config_path",
+        "config_sha256",
+        "evidence_path",
+        "evidence_sha256"
       ],
       "properties": {
-        "path": {
+        "config_path": {
           "type": "string"
         },
-        "sha256": {
+        "config_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidence_path": {
+          "type": "string"
+        },
+        "evidence_sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
         }

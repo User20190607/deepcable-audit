@@ -121,3 +121,65 @@
 - 校验失败不得覆盖当前 Anchor 或 Accepted Skill。
 - 每个候选记录原始输出哈希、解析结果哈希、Skill/Tools 哈希、模型、提示版本和 Trace 引用。
 - 校验器不得自动补字段、修 JSON、补代码或把不完整文件扩写后当作模型原始输出。
+
+
+## 8. Artifact Production & Audit Protocol 验收
+
+### 8.1 Rule Freeze
+- 原始 TSV/来源文件生成只读快照，记录 SHA-256、行数、来源及 Git ref。
+- 每条输入行可追溯至原始行号；解析失败不得静默丢行。
+- 规则矩阵只允许 `CONFIRMED`、`PENDING`、`HOLD` 三种裁决状态。
+- 待裁决规则必须集中输出；用户确认后追加 decision-log 事件并冻结规则/注册表版本。
+- 冻结后出现规则变更必须追加新事件并重算受影响依赖，禁止静默覆盖历史决定。
+
+### 8.2 Deterministic Execution
+- 同一输入、同一规则和工具版本，业务结果可重复。
+- 中间状态使用 `audit.json` 与 `decision_log.json`；不因每次局部变化重新生成完整 XLSX。
+- 数量、颜色和分段合计、型号/电压/规格校验均由唯一 canonical check 执行。
+- 每个检查有唯一 check_id、输入指纹、版本、结果和证据引用。
+- HOLD/PENDING 不得被伪装为 PASS，也不得被静默排除。
+
+### 8.3 Independent Review
+- 机械检查由脚本完成；专家只审语义争议。
+- 独立审查只针对冻结的争议包执行一次，不重复复核全部无争议记录。
+- 专家角色只能写自己的 review 文件；尝试写 Gate、manifest、signoff 或最终 XLSX 必须被权限测试阻止。
+- 专家结论必须引用争议项和证据；证据不足时维持 PENDING/HOLD。
+
+### 8.4 One-way Evidence DAG
+- 验证依赖顺序为 source/evidence → audit/checks → gate → independent review → conclusion/manifest → final artifact/signoff。
+- Gate 与独立复核不得互相引用对方哈希形成环。
+- 所有依赖图必须通过无环检查。
+- 最终 XLSX 哈希写入外部 signoff，不回写 XLSX。
+- JSON 规范化、字符编码、换行和 SHA-256 算法固定。
+
+### 8.5 Preflight & Fail-fast
+- 固定执行环境；检查 Python/依赖/脚本语法/测试入口。
+- 检查 UTF-8 中文路径读写、源文件可读、输出目录可写、Excel 文件占用。
+- 检查输入、规则库和注册表版本及哈希。
+- Preflight 失败时，不得生成下游工作簿、Gate 或 signoff。
+- 对仓库既有测试失败与本次引入失败进行区分并保留证据。
+
+### 8.6 Single Writer & Immutable Sign-off
+- 每个共享文件只允许一个写入者；并发写入同一路径必须被阻止。
+- Gate、manifest、signoff 由主代理/发布控制器独占写入。
+- 所有元数据定稿后才允许签收。
+- 签收后修改任何业务内容或签收元数据，必须创建新 artifact version；旧签收不得覆盖。
+
+### 8.7 Output Efficiency & Re-run Scope
+- 默认报告只显示摘要、失败项和证据引用；完整证据存档，不重复复制长内容。
+- 仅展示文字变化不得触发无关机械检查。
+- 规则变化重跑受影响依赖；源输入变化创建新批次；工具变化运行受影响模块及依赖测试。
+- 34 行历史案例作为首个对照样本，记录新旧流程的 XLSX 生成次数、角色轮次、工具调用数、重复检查数、返工次数和总耗时。
+- 在完成实测前，不得宣称具体 Token 或时间节省比例。
+
+### 8.8 Schema Tests
+- 合法 audit.json 与 decision_log.json 通过对应 JSON Schema。
+- 缺少必需字段、额外未授权字段、无效状态、错误哈希格式必须拒绝。
+- decision log 历史事件不可原位覆盖；新决定通过追加事件表达。
+- 检查结果必须绑定输入指纹和规则/工具版本，不能跨批次复用。
+
+Schema 文件：
+- `schemas/v31/audit.schema.json`
+- `schemas/v31/decision-log.schema.json`
+
+本协议当前为设计与验收规范；测试通过并完成 34 行端到端对照前，不得标记为生产就绪。

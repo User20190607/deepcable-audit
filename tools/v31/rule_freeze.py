@@ -175,6 +175,26 @@ def append_decision(
     return event
 
 
+def _assert_matches_git_head(root: Path, path: Path) -> str:
+    """Require rule/config bytes to match the committed repository version."""
+    try:
+        relative = path.relative_to(root).as_posix()
+        result = subprocess.run(
+            ["git", "show", f"HEAD:{relative}"], cwd=root,
+            capture_output=True, check=False, timeout=15,
+        )
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        raise RuleFreezeError(f"TRUSTED_GIT_BASELINE_UNAVAILABLE:{path}") from exc
+    if result.returncode != 0:
+        raise RuleFreezeError(f"ARTIFACT_NOT_COMMITTED:{relative}")
+    committed = result.stdout
+    current = path.read_bytes()
+    if committed != current:
+        raise RuleFreezeError(f"UNCOMMITTED_ARTIFACT_CHANGE:{relative}")
+    header = f"blob {len(committed)}\\0".encode("ascii")
+    return hashlib.sha1(header + committed).hexdigest()
+
+
 def _artifact_record(root: Path, item: dict[str, str]) -> dict[str, Any]:
     if not isinstance(item, dict):
         raise RuleFreezeError("ARTIFACT_SPEC_INVALID")
@@ -188,11 +208,13 @@ def _artifact_record(root: Path, item: dict[str, str]) -> dict[str, Any]:
         raise RuleFreezeError(f"ARTIFACT_PATH_OUTSIDE_REPOSITORY:{relative_path}")
     if not candidate.is_file():
         raise RuleFreezeError(f"ARTIFACT_MISSING:{relative_path}")
+    git_blob_sha = _assert_matches_git_head(root, candidate)
     return {
         "role": role,
         "path": candidate.relative_to(root).as_posix(),
         "size_bytes": candidate.stat().st_size,
         "sha256": sha256_file(candidate),
+        "git_blob_sha": git_blob_sha,
     }
 
 
@@ -257,12 +279,18 @@ def freeze_batch(
     preflight_config = Path(preflight_config_path).resolve()
     if not preflight_config.is_file():
         raise RuleFreezeError("PREFLIGHT_CONFIG_MISSING")
+    try:
+        preflight_config.relative_to(root)
+    except ValueError as exc:
+        raise RuleFreezeError("PREFLIGHT_CONFIG_OUTSIDE_REPOSITORY") from exc
+    preflight_config_git_blob = _assert_matches_git_head(root, preflight_config)
     preflight_path = Path(preflight_evidence_path).resolve()
     if not preflight_path.is_file():
         raise RuleFreezeError("PREFLIGHT_EVIDENCE_MISSING")
     preflight = {
         "config_path": str(preflight_config),
         "config_sha256": sha256_file(preflight_config),
+        "config_git_blob_sha": preflight_config_git_blob,
         "evidence_path": str(preflight_path),
         "evidence_sha256": sha256_file(preflight_path),
     }

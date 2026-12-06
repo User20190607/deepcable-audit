@@ -18,7 +18,7 @@ def git_blob_sha(raw: bytes) -> str:
 
 
 class InheritedRegistryTests(unittest.TestCase):
-    def build_repo(self, tamper=False):
+    def build_repo(self, tamper=False, crlf_worktree=False):
         temp = tempfile.TemporaryDirectory()
         root = Path(temp.name)
         aux = {
@@ -49,7 +49,8 @@ class InheritedRegistryTests(unittest.TestCase):
             path = root / paths[key]
             path.parent.mkdir(parents=True, exist_ok=True)
             raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
-            path.write_bytes(raw)
+            worktree_raw = raw.replace(b"\n", b"\r\n") if crlf_worktree else raw
+            path.write_bytes(worktree_raw)
             expected = git_blob_sha(raw)
             if tamper and key == "aux":
                 expected = "0" * 40
@@ -68,6 +69,12 @@ class InheritedRegistryTests(unittest.TestCase):
 
     def test_loads_manifest_and_both_registries(self):
         temp, root = self.build_repo()
+        with temp:
+            loaded = load_inherited_registries(root)
+            self.assertEqual(len(loaded), 2)
+
+    def test_crlf_worktree_matches_canonical_git_blob(self):
+        temp, root = self.build_repo(crlf_worktree=True)
         with temp:
             loaded = load_inherited_registries(root)
             self.assertEqual(len(loaded), 2)

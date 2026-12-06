@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,31 @@ class RegistryLoadError(RuntimeError):
 def _git_blob_sha(content: bytes) -> str:
     header = f"blob {len(content)}\0".encode("ascii")
     return hashlib.sha1(header + content).hexdigest()
+
+
+def _repository_git_blob_sha(root: Path, path: Path, content: bytes) -> str:
+    """Return the Git object hash expected for this worktree file.
+
+    ``git hash-object`` applies repository clean filters, including
+    ``core.autocrlf``. The normalized fallback is only for non-Git fixtures.
+    """
+    try:
+        relative = path.relative_to(root).as_posix()
+        completed = subprocess.run(
+            ["git", "hash-object", "--", relative],
+            cwd=root,
+            capture_output=True,
+            check=False,
+            timeout=30,
+        )
+        if completed.returncode == 0:
+            candidate = completed.stdout.decode("ascii", errors="strict").strip().lower()
+            if re.fullmatch(r"[0-9a-f]{40}", candidate):
+                return candidate
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
+        pass
+    normalized = content.replace(b"\r\n", b"\n")
+    return _git_blob_sha(normalized)
 
 
 def load_inherited_registries(repo_root: str | Path) -> dict[str, dict[str, Any]]:
@@ -42,7 +68,7 @@ def load_inherited_registries(repo_root: str | Path) -> dict[str, dict[str, Any]
         if not path.is_file():
             raise RegistryLoadError(f"Required registry missing: {item['source_path']}")
         raw = path.read_bytes()
-        actual_sha = _git_blob_sha(raw)
+        actual_sha = _repository_git_blob_sha(root, path, raw)
         if actual_sha != item["expected_git_blob_sha"]:
             raise RegistryLoadError(
                 f"Registry hash mismatch for {name}: expected "

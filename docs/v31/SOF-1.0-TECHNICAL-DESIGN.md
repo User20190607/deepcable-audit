@@ -392,4 +392,4 @@ Schema：
 - `schemas/v31/audit.schema.json`
 - `schemas/v31/decision-log.schema.json`
 
-实施状态：本次提交完成设计协议、Schema 和测试规范；不代表 Preflight、Orchestrator、Canonical Checks、Renderer 或 Sign-off 运行时代码已经部署。端到端验收前状态为 DESIGN / PARTIALLY IMPLEMENTED。
+实施状态（2026-12-06）：`ENV-001` Preflight 已实现并通过独立回归测试，但仍未接入完整 V31 运行时；Rule Freeze、Decision Log、Canonical Checks、Orchestrator、Evidence DAG/Gate、Renderer 和 Sign-off 继续待实现。端到端验收前状态仍为 PARTIALLY IMPLEMENTED，Preflight 单项通过不得解释为生产就绪。

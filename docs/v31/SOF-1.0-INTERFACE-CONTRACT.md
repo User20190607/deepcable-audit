@@ -65,6 +65,14 @@ def check_tool_contract(manifest_ref: str, test_results_ref: str,
 
 证据至少包含 registry_name、registry_version、registry_hash、lookup_key、lookup_performed、match_result；MATCH 还必须包含 matched_rule_id。缺失注册表数据、未执行 lookup、版本/哈希缺失、NO_MATCH、OVERSIZE、UNDERSIZE、CONFLICT 或 ERROR 均返回 BLOCK。此接口只验证执行证据与匹配状态，不替代注册表查询器，也不推断国家标准符合性。
 
+## Preflight API（ENV-001）
+
+确定性入口：`tools.v31.preflight.run_preflight(config, repo_root)`。命令行入口：`python -m tools.v31.preflight --config <contract.json> --repo-root <repo> --evidence-json <path>`。
+
+配置必须固定 Python 主次版本、依赖名、源文件/规则/注册表清单及各自期望 SHA-256；规则和注册表还必须有可核验的版本字段。检查顺序为运行环境与依赖、UTF-8 中文路径、源文件与规则、继承注册表、脚本语法、测试入口、输出目录、Excel 占用，最后才执行可选的测试命令。
+
+任一子检查返回 `BLOCK` 时立即停止，后续子检查不再调用，且不得创建 `audit.json`、Gate、manifest、最终工作簿或 signoff。完整证据写外部 JSON；默认终端输出只列摘要和失败项。退出码 `0` 表示 `PASS/WARN`，`2` 表示 `BLOCK` 或配置无效。独立 Preflight 通过不等于 V31 其余流水线已实现或已验收。
+
 ## 错误处理
 错误必须结构化返回，至少区分 INVALID_INPUT、TOOL_FAILURE、VERSION_MISMATCH、MISSING_EVIDENCE、BUDGET_EXCEEDED、POLICY_BLOCKED。禁止静默吞错。
 

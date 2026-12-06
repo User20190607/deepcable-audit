@@ -175,12 +175,12 @@ def append_decision(
     return event
 
 
-def _assert_matches_git_head(root: Path, path: Path) -> str:
+def _assert_matches_git_head(root: Path, path: Path, commit_ref: str = "HEAD") -> str:
     """Require rule/config bytes to match the committed repository version."""
     try:
         relative = path.relative_to(root).as_posix()
         result = subprocess.run(
-            ["git", "show", f"HEAD:{relative}"], cwd=root,
+            ["git", "show", f"{commit_ref}:{relative}"], cwd=root,
             capture_output=True, check=False, timeout=15,
         )
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
@@ -348,6 +348,8 @@ def verify_freeze(freeze_path: str | Path) -> dict[str, Any]:
         artifact_path = (root / artifact["path"]).resolve()
         if not artifact_path.is_file() or sha256_file(artifact_path) != artifact["sha256"]:
             raise RuleFreezeError(f"RULE_ARTIFACT_CHANGED:{artifact['path']}")
+        if _assert_matches_git_head(root, artifact_path, freeze["git_commit"]) != artifact["git_blob_sha"]:
+            raise RuleFreezeError(f"RULE_ARTIFACT_GIT_BASELINE_CHANGED:{artifact['path']}")
 
     preflight = freeze.get("preflight_evidence")
     if not preflight:
@@ -355,6 +357,8 @@ def verify_freeze(freeze_path: str | Path) -> dict[str, Any]:
     config_path = Path(preflight["config_path"])
     if not config_path.is_file() or sha256_file(config_path) != preflight["config_sha256"]:
         raise RuleFreezeError("PREFLIGHT_CONFIG_CHANGED")
+    if _assert_matches_git_head(root, config_path, freeze["git_commit"]) != preflight["config_git_blob_sha"]:
+        raise RuleFreezeError("PREFLIGHT_CONFIG_GIT_BASELINE_CHANGED")
     preflight_path = Path(preflight["evidence_path"])
     if not preflight_path.is_file() or sha256_file(preflight_path) != preflight["evidence_sha256"]:
         raise RuleFreezeError("PREFLIGHT_EVIDENCE_CHANGED")

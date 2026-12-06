@@ -20,6 +20,10 @@ class RuleFreezeTests(unittest.TestCase):
         (self.root / "rules" / "rules.json").write_text('{"ruleset":"r1"}', encoding="utf-8")
         self.source = self.root / "source.tsv"
         self.source.write_text("model\tunit\tqty\nZC-YJV-5×16\tm\t10\n", encoding="utf-8")
+        self.preflight_config = self.root / "preflight.json"
+        self.preflight_config.write_text('{"schema_version":"1.0.0"}', encoding="utf-8")
+        self.preflight_evidence = self.root / "preflight_evidence.json"
+        self.preflight_evidence.write_text('{"check_id":"ENV-001","status":"PASS"}', encoding="utf-8")
         self.log = self.root / "decision_log.json"
         self.freeze = self.root / "freeze.json"
 
@@ -61,6 +65,8 @@ class RuleFreezeTests(unittest.TestCase):
             batch_id="batch-001",
             source_path=self.source,
             rule_artifacts=[{"role": "ruleset", "path": "rules/rules.json"}],
+            preflight_config_path=self.preflight_config,
+            preflight_evidence_path=self.preflight_evidence,
             decision_log_path=self.log,
             freeze_output_path=self.freeze,
         )
@@ -76,6 +82,8 @@ class RuleFreezeTests(unittest.TestCase):
             batch_id="batch-001",
             source_path=self.source,
             rule_artifacts=[{"role": "ruleset", "path": "rules/rules.json"}],
+            preflight_config_path=self.preflight_config,
+            preflight_evidence_path=self.preflight_evidence,
             decision_log_path=self.log,
             freeze_output_path=self.freeze,
         )
@@ -88,6 +96,8 @@ class RuleFreezeTests(unittest.TestCase):
             batch_id="batch-001",
             source_path=self.source,
             rule_artifacts=[{"role": "ruleset", "path": "rules/rules.json"}],
+            preflight_config_path=self.preflight_config,
+            preflight_evidence_path=self.preflight_evidence,
             decision_log_path=self.log,
             freeze_output_path=self.freeze,
         )
@@ -102,11 +112,29 @@ class RuleFreezeTests(unittest.TestCase):
             batch_id="batch-001",
             source_path=self.source,
             rule_artifacts=[{"role": "ruleset", "path": "rules/rules.json"}],
+            preflight_config_path=self.preflight_config,
+            preflight_evidence_path=self.preflight_evidence,
             decision_log_path=self.log,
             freeze_output_path=self.freeze,
         )
         (self.root / "rules" / "rules.json").write_text('{"ruleset":"tampered"}', encoding="utf-8")
         with self.assertRaisesRegex(RuleFreezeError, "RULE_ARTIFACT_CHANGED"):
+            verify_freeze(self.freeze)
+
+    def test_preflight_config_change_after_freeze_is_detected(self):
+        self.add_decision()
+        freeze_batch(
+            repo_root=self.root,
+            batch_id="batch-001",
+            source_path=self.source,
+            rule_artifacts=[{"role": "ruleset", "path": "rules/rules.json"}],
+            preflight_config_path=self.preflight_config,
+            preflight_evidence_path=self.preflight_evidence,
+            decision_log_path=self.log,
+            freeze_output_path=self.freeze,
+        )
+        self.preflight_config.write_text('{"schema_version":"tampered"}', encoding="utf-8")
+        with self.assertRaisesRegex(RuleFreezeError, "PREFLIGHT_CONFIG_CHANGED"):
             verify_freeze(self.freeze)
 
     def test_source_change_after_freeze_is_detected(self):
@@ -116,6 +144,8 @@ class RuleFreezeTests(unittest.TestCase):
             batch_id="batch-001",
             source_path=self.source,
             rule_artifacts=[{"role": "ruleset", "path": "rules/rules.json"}],
+            preflight_config_path=self.preflight_config,
+            preflight_evidence_path=self.preflight_evidence,
             decision_log_path=self.log,
             freeze_output_path=self.freeze,
         )

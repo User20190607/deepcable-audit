@@ -218,9 +218,10 @@ def freeze_batch(
     batch_id: str,
     source_path: str | Path,
     rule_artifacts: Iterable[dict[str, str]],
+    preflight_config_path: str | Path,
+    preflight_evidence_path: str | Path,
     decision_log_path: str | Path,
     freeze_output_path: str | Path,
-    preflight_evidence_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Create an immutable batch freeze using hashes computed from real files.
 
@@ -253,15 +254,18 @@ def freeze_batch(
         "size_bytes": source.stat().st_size,
         "sha256": sha256_file(source),
     }
-    preflight = None
-    if preflight_evidence_path is not None:
-        preflight_path = Path(preflight_evidence_path).resolve()
-        if not preflight_path.is_file():
-            raise RuleFreezeError("PREFLIGHT_EVIDENCE_MISSING")
-        preflight = {
-            "path": str(preflight_path),
-            "sha256": sha256_file(preflight_path),
-        }
+    preflight_config = Path(preflight_config_path).resolve()
+    if not preflight_config.is_file():
+        raise RuleFreezeError("PREFLIGHT_CONFIG_MISSING")
+    preflight_path = Path(preflight_evidence_path).resolve()
+    if not preflight_path.is_file():
+        raise RuleFreezeError("PREFLIGHT_EVIDENCE_MISSING")
+    preflight = {
+        "config_path": str(preflight_config),
+        "config_sha256": sha256_file(preflight_config),
+        "evidence_path": str(preflight_path),
+        "evidence_sha256": sha256_file(preflight_path),
+    }
 
     freeze = {
         "schema_version": SCHEMA_VERSION,
@@ -318,10 +322,14 @@ def verify_freeze(freeze_path: str | Path) -> dict[str, Any]:
             raise RuleFreezeError(f"RULE_ARTIFACT_CHANGED:{artifact['path']}")
 
     preflight = freeze.get("preflight_evidence")
-    if preflight is not None:
-        preflight_path = Path(preflight["path"])
-        if not preflight_path.is_file() or sha256_file(preflight_path) != preflight["sha256"]:
-            raise RuleFreezeError("PREFLIGHT_EVIDENCE_CHANGED")
+    if not preflight:
+        raise RuleFreezeError("PREFLIGHT_EVIDENCE_NOT_FROZEN")
+    config_path = Path(preflight["config_path"])
+    if not config_path.is_file() or sha256_file(config_path) != preflight["config_sha256"]:
+        raise RuleFreezeError("PREFLIGHT_CONFIG_CHANGED")
+    preflight_path = Path(preflight["evidence_path"])
+    if not preflight_path.is_file() or sha256_file(preflight_path) != preflight["evidence_sha256"]:
+        raise RuleFreezeError("PREFLIGHT_EVIDENCE_CHANGED")
 
     log_path = Path(freeze["decision_log"]["path"])
     log = read_decision_log(log_path)

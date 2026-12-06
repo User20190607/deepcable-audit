@@ -64,8 +64,9 @@ class RuleFreezeTests(unittest.TestCase):
             decision_log_path=self.log,
             freeze_output_path=self.freeze,
         )
-        self.assertEqual(result["source"]["sha256"], verify_freeze(self.freeze)["status"] and result["source"]["sha256"])
-        self.assertTrue(verify_freeze(self.freeze)["downstream_release_eligible"])
+        verified = verify_freeze(self.freeze)
+        self.assertEqual(verified["status"], "PASS")
+        self.assertTrue(verified["downstream_release_eligible"])
 
     def test_pending_decision_freezes_but_blocks_release_eligibility(self):
         self.add_decision()
@@ -93,6 +94,20 @@ class RuleFreezeTests(unittest.TestCase):
         freeze_batch(**kwargs)
         with self.assertRaisesRegex(RuleFreezeError, "IMMUTABLE_ARTIFACT_EXISTS"):
             freeze_batch(**kwargs)
+
+    def test_rule_artifact_change_after_freeze_is_detected(self):
+        self.add_decision()
+        freeze_batch(
+            repo_root=self.root,
+            batch_id="batch-001",
+            source_path=self.source,
+            rule_artifacts=[{"role": "ruleset", "path": "rules/rules.json"}],
+            decision_log_path=self.log,
+            freeze_output_path=self.freeze,
+        )
+        (self.root / "rules" / "rules.json").write_text('{"ruleset":"tampered"}', encoding="utf-8")
+        with self.assertRaisesRegex(RuleFreezeError, "RULE_ARTIFACT_CHANGED"):
+            verify_freeze(self.freeze)
 
     def test_source_change_after_freeze_is_detected(self):
         self.add_decision()

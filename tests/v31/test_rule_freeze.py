@@ -1,4 +1,5 @@
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -26,6 +27,11 @@ class RuleFreezeTests(unittest.TestCase):
         self.preflight_evidence.write_text('{"check_id":"ENV-001","status":"PASS"}', encoding="utf-8")
         self.log = self.root / "decision_log.json"
         self.freeze = self.root / "freeze.json"
+        subprocess.run(["git", "init"], cwd=self.root, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.email", "v31-test@example.invalid"], cwd=self.root, check=True)
+        subprocess.run(["git", "config", "user.name", "V31 Test"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "rules/rules.json", "preflight.json"], cwd=self.root, check=True)
+        subprocess.run(["git", "commit", "-m", "fixture baseline"], cwd=self.root, check=True, capture_output=True)
 
     def tearDown(self):
         self.temp.cleanup()

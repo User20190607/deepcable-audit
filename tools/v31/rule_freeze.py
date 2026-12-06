@@ -147,6 +147,8 @@ def append_decision(
 
     log_path = Path(path)
     log = read_decision_log(log_path)
+    if log.get("batch_id") not in (None, batch_id):
+        raise RuleFreezeError("DECISION_LOG_BATCH_MISMATCH")
     events = log["events"]
     previous = events[-1]["event_hash"] if events else GENESIS_HASH
     event_id = f"{batch_id}-DEC-{len(events) + 1:04d}"
@@ -267,6 +269,7 @@ def freeze_batch(
         "tool_version": TOOL_VERSION,
         "batch_id": batch_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
+        "repository_root": str(root),
         "git_commit": _git_ref(root),
         "source": source_record,
         "rule_artifacts": sorted(artifacts, key=lambda item: item["role"]),
@@ -308,14 +311,22 @@ def verify_freeze(freeze_path: str | Path) -> dict[str, Any]:
     if not source.is_file() or sha256_file(source) != freeze["source"]["sha256"]:
         raise RuleFreezeError("SOURCE_CHANGED_AFTER_FREEZE")
 
-    root = path.parents[0]
+    root = Path(freeze["repository_root"]).resolve()
     for artifact in freeze["rule_artifacts"]:
         artifact_path = (root / artifact["path"]).resolve()
         if not artifact_path.is_file() or sha256_file(artifact_path) != artifact["sha256"]:
             raise RuleFreezeError(f"RULE_ARTIFACT_CHANGED:{artifact['path']}")
 
+    preflight = freeze.get("preflight_evidence")
+    if preflight is not None:
+        preflight_path = Path(preflight["path"])
+        if not preflight_path.is_file() or sha256_file(preflight_path) != preflight["sha256"]:
+            raise RuleFreezeError("PREFLIGHT_EVIDENCE_CHANGED")
+
     log_path = Path(freeze["decision_log"]["path"])
     log = read_decision_log(log_path)
+    if log.get("batch_id") != freeze["batch_id"]:
+        raise RuleFreezeError("DECISION_LOG_BATCH_MISMATCH")
     count = freeze["decision_log"]["event_count"]
     if len(log["events"]) < count:
         raise RuleFreezeError("FROZEN_DECISION_PREFIX_MISSING")

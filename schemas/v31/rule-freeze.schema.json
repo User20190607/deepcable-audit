@@ -74,7 +74,8 @@
           "role",
           "path",
           "size_bytes",
-          "sha256"
+          "sha256",
+          "git_blob_sha"
         ],
         "properties": {
           "role": {
@@ -90,6 +91,10 @@
           "sha256": {
             "type": "string",
             "pattern": "^[a-f0-9]{64}$"
+          },
+          "git_blob_sha": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
           }
         },
         "additionalProperties": false
@@ -101,7 +106,8 @@
         "config_path",
         "config_sha256",
         "evidence_path",
-        "evidence_sha256"
+        "evidence_sha256",
+        "config_git_blob_sha"
       ],
       "properties": {
         "config_path": {
@@ -117,6 +123,10 @@
         "evidence_sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
+        },
+        "config_git_blob_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
         }
       },
       "additionalProperties": false

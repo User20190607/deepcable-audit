@@ -183,3 +183,19 @@ Schema 文件：
 - `schemas/v31/decision-log.schema.json`
 
 本协议当前为设计与验收规范；测试通过并完成 34 行端到端对照前，不得标记为生产就绪。
+
+
+## 8.9 Rule Freeze / Decision Log 实现回归
+
+测试实现：`tests/v31/test_rule_freeze.py`
+
+必须覆盖：
+- Decision Log 事件按 SHA-256 前向哈希链追加；历史事件被修改、删除、重排或跨批次复用时拒绝。
+- 规则资产与 Preflight 配置必须是记录 Git commit 中的已提交版本；未提交或工作区内容漂移时拒绝冻结。
+- Freeze 必须计算并记录源文件、规则资产、Preflight 配置及 ENV-001 证据的实际内容哈希。
+- 冻结快照 create-once；重复写入同一路径必须拒绝，不覆盖历史签收材料。
+- 冻结后源文件、规则资产、Preflight 配置或 ENV-001 证据变化，验证必须失败。
+- PENDING/HOLD 可以被记录，但必须令 downstream release eligibility=false。
+- 冻结后的 Decision Log 可追加新事件；旧 Freeze 仍须验证其原始事件前缀，不能把新决定静默并入旧冻结。
+
+当前代码状态：Rule Freeze/Decision Log 候选 API 已提交；尚未接入 Preflight CLI/API 或强制 Orchestrator Gate。测试规范已定义，不代表目标 Python 3.11 环境中的测试已经执行通过。

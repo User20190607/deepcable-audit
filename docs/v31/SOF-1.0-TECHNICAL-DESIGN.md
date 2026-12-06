@@ -18,7 +18,7 @@
 
 注册库/标准证据/授权记录/Golden Dataset 是独立数据资产，不等同于 I 或 T，也不能被优化器随意改写。
 
-V31 燃烧特性前缀映射注册库：`registries/v31/combustion_prefix_mapping_registry.v1.json`（CPM Registry v1.0.0）。注册库记录用户授权的精确前缀别名、适用范围、禁止的子串替换、映射追踪字段和 Gate Policy。优化器只读；新增/变更映射必须经过人工授权并更新回归用例。前缀别名规范化不等于产品标准符合性认证，也不得据此推断阻燃试验等级。 已新增全局规则 CPM-007：精确型号族 `ZR-YJV → ZC-YJV`，优先级高于通用 `ZR → Z`（CPM-002）；仅替换完整前缀 `ZR-YJV`，保留电压、芯数、截面、数量、单位和备注，不得扩大到其他 ZR 产品族。
+V31 燃烧特性前缀映射注册库：`registries/v31/combustion_prefix_mapping_registry.v1.json`（CPM Registry v1.1.1）。注册库记录用户授权的精确前缀别名、适用范围、禁止的子串替换、映射追踪字段和 Gate Policy。优化器只读；新增/变更映射必须经过人工授权并更新回归用例。前缀别名规范化不等于产品标准符合性认证，也不得据此推断阻燃试验等级。 已新增全局规则 CPM-007：精确型号族 `ZR-YJV → ZC-YJV`，优先级高于通用 `ZR → Z`（CPM-002）；仅替换完整前缀 `ZR-YJV`，保留电压、芯数、截面、数量、单位和备注，不得扩大到其他 ZR 产品族。
 
 ### 1.1A Legacy Combustion Prefix Conversion Registry
 
@@ -367,3 +367,29 @@ M8 — V30.1/V31 双版本对照与发布评审
 `raw_output → strict_json_parse → json_schema_validate → field_completeness_check → candidate_workspace_write → python_compile_check → unit_tests → tool_contract_tests → validation_regression → independent_audit → gatekeeper`
 
 任何阶段失败即停止后续发布步骤。必须记录失败阶段、错误码、候选哈希和关联 Trace/FailureCase。禁止部分覆盖：候选文件应先写入临时隔离目录，全部校验通过后才形成不可变 Candidate Snapshot。
+
+
+## 16. Artifact Production & Audit Protocol（强制交付流水线）
+
+V31 清单审计与交付统一遵循 `docs/v31/ARTIFACT-PRODUCTION-AUDIT-PROTOCOL.md`。该协议针对 34 行清单审计复盘中发现的全量重建、重复角色复核、哈希重绑和共享文件抢写问题。
+
+固定四阶段：
+1. Rule Freeze：冻结原始 TSV/来源文件和 Git ref，提取全量行，输出 `CONFIRMED/PENDING/HOLD` 规则矩阵，集中裁决后冻结 decision log 与规则版本。
+2. Deterministic Execution：由确定性工具一次完成解析、标准化、聚合和 canonical checks；中间只维护结构化状态（`audit.json`、`decision_log.json`），不得因局部变化反复渲染 XLSX。
+3. Independent Review：机械检查由脚本执行；独立专家只审未闭环语义争议，审查一次冻结的争议包，不重复审核所有无争议记录。
+4. Final Sign-off：所有业务内容和元数据定稿后，按证据 → Gate → 独立复核 → 结论/索引 → 最终清单单向生成；最终 XLSX 最后渲染一次，签收后不可修改。
+
+强制工程约束：
+- Single Writer：每个共享文件只有一个指定写入者；专家角色只写自己的 review 文件，主代理独占 Gate、manifest、signoff 和最终清单。
+- Canonical Checks：同一机械检查只定义一次，以 check_id、输入指纹、工具/规则版本和证据引用复用结果。
+- One-way Evidence DAG：禁止循环哈希依赖；下游引用上游哈希，上游不引用下游哈希；最终 XLSX 哈希只写入外部 signoff。
+- Preflight：固定运行环境，检查依赖、语法、编码、文件占用、源文件和注册表哈希；失败即停止下游构建。
+- Minimal Evidence Output：默认报告摘要和失败项；完整证据存档并通过稳定引用定位，不反复复制大段 JSON/Markdown。
+- Re-run Scope：源数据变化触发新批次；规则变化重跑受影响依赖；仅展示文字变化不得触发无关机械检查和全角色复核。
+- Immutable Sign-off：签收后任何变化必须生成新 artifact version 和新签收，不覆盖既有签收。
+
+Schema：
+- `schemas/v31/audit.schema.json`
+- `schemas/v31/decision-log.schema.json`
+
+实施状态：本次提交完成设计协议、Schema 和测试规范；不代表 Preflight、Orchestrator、Canonical Checks、Renderer 或 Sign-off 运行时代码已经部署。端到端验收前状态为 DESIGN / PARTIALLY IMPLEMENTED。

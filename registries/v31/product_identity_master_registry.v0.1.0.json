@@ -1,0 +1,1013 @@
+{
+  "registry_id": "PRODUCT_IDENTITY_MASTER_REGISTRY",
+  "registry_version": "0.1.0",
+  "status": "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
+  "effective_branch": "v31/sof-1.0-design",
+  "purpose": "Unified product-identity inventory for CPCE. Separates base product identity and construction from combustion prefixes, voltage profiles, specification ranges, and manufacturer-specific claims.",
+  "design_invariants": [
+    "A product-family code is not a complete purchasable model; voltage, conductor/core structure and cross-section are separate fields.",
+    "Do not infer low-smoke/halogen-free, flame-retardant, fire-resistance or B1/B2 performance from a base product code.",
+    "Do not infer voltage from a neighboring family or from a broad category.",
+    "Do not map RVV/RVVP/RVSP to RYJY/RYJYP/RYJSP.",
+    "Preserve raw procurement model and source lineage; product identity recognition does not authorize substitution or prefix insertion.",
+    "Construction fields are populated only where supported by the cited product-standard table; otherwise remain null and HOLD.",
+    "Standard model-code existence does not by itself approve every size, voltage, construction variant or combustion-prefix combination."
+  ],
+  "source_inventory": {
+    "v30_1_voltage_registry": {
+      "path": "V30.1/v30core/rules/registry.json",
+      "rule_domain": "voltage",
+      "family_keys": [
+        "BLVV",
+        "BV",
+        "BVR",
+        "BVV",
+        "BYJ",
+        "BYJR",
+        "BYJS",
+        "BYR",
+        "JHS",
+        "N-RVS",
+        "PV1-F",
+        "RV",
+        "RVS",
+        "RVSP",
+        "RVV",
+        "RVVP",
+        "RVVSP",
+        "RYJ",
+        "RYJS",
+        "RYJSP",
+        "RYJY",
+        "RYJYP",
+        "RYS",
+        "RYSP",
+        "RYY",
+        "RYYP",
+        "RYYSP"
+      ],
+      "count": 27,
+      "other_non_product_keys": [
+        "POWER",
+        "CONTROL",
+        "COMPUTER",
+        "MINERAL",
+        "NO_POWER_VOLTAGE"
+      ]
+    },
+    "v31_low_smoke_candidate_registry": {
+      "path": "registries/v31/low_smoke_product_family_registry.v1.json",
+      "base_codes": [
+        "BY",
+        "BYJ",
+        "BYR",
+        "BYJR",
+        "RY",
+        "RYJ",
+        "YJY",
+        "RYY",
+        "RYJY",
+        "RYYP",
+        "RYJYP",
+        "RYS",
+        "RYJS",
+        "RYSP",
+        "RYJSP",
+        "KYJY",
+        "KYJYP",
+        "KYJYP2",
+        "KYJY23",
+        "KYJY33"
+      ],
+      "count": 20
+    },
+    "v31_prefix_mapping_registry": {
+      "path": "registries/v31/combustion_prefix_mapping_registry.v1.json",
+      "note": "Prefix transformations are separately governed; this master registry does not duplicate or expand their authorizations."
+    }
+  },
+  "product_code_composition_legend": {
+    "standard": "GB/T 9330-2020 Table 1",
+    "items": [
+      {
+        "code": "K",
+        "meaning": "控制电缆系列"
+      },
+      {
+        "code": "V",
+        "meaning": "聚氯乙烯绝缘或护套（位置决定含义）"
+      },
+      {
+        "code": "YJ",
+        "meaning": "交联聚乙烯绝缘"
+      },
+      {
+        "code": "Y",
+        "meaning": "聚乙烯或无卤聚烯烃护套"
+      },
+      {
+        "code": "P",
+        "meaning": "编织屏蔽"
+      },
+      {
+        "code": "P2",
+        "meaning": "铜带屏蔽"
+      },
+      {
+        "code": "P3",
+        "meaning": "铝/塑复合带屏蔽"
+      },
+      {
+        "code": "P4",
+        "meaning": "铜/塑复合带屏蔽"
+      },
+      {
+        "code": "R",
+        "meaning": "软结构"
+      },
+      {
+        "code": "2",
+        "meaning": "双钢带铠装（按型号位置解释）"
+      },
+      {
+        "code": "3",
+        "meaning": "钢丝铠装或相应外护套代号（按型号位置解释）"
+      }
+    ],
+    "warning": "数字代号必须结合型号位置解析，不能脱离完整型号作全局字符替换。"
+  },
+  "records": [
+    {
+      "family_id": "PF-KVV",
+      "base_code": "KVV",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVV22",
+      "base_code": "KVV22",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVV32",
+      "base_code": "KVV32",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/钢丝铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯钢丝铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVVP",
+      "base_code": "KVVP",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/编织屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯编织屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVVP2",
+      "base_code": "KVVP2",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/铜带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVVP2-22",
+      "base_code": "KVVP2-22",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/铜带屏蔽/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVVP3",
+      "base_code": "KVVP3",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/铝塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铝塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVVP4",
+      "base_code": "KVVP4",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/铜塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVVR",
+      "base_code": "KVVR",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/软结构",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯控制软电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KVVRP",
+      "base_code": "KVVRP",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/软结构/编织屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯编织屏蔽控制软电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJV",
+      "base_code": "KYJV",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯交联聚乙烯绝缘控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJV22",
+      "base_code": "KYJV22",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJV32",
+      "base_code": "KYJV32",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/钢丝铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯钢丝铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJVP",
+      "base_code": "KYJVP",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/编织屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯编织屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJVP2",
+      "base_code": "KYJVP2",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/铜带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJVP2-22",
+      "base_code": "KYJVP2-22",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/铜带屏蔽/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJVP3",
+      "base_code": "KYJVP3",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/铝塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铝塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJVP4",
+      "base_code": "KYJVP4",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/铜塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJYP2-23",
+      "base_code": "KYJYP2-23",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铜带屏蔽/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJYP3",
+      "base_code": "KYJYP3",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铝塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铝塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJYP4",
+      "base_code": "KYJYP4",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铜塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-BY",
+      "base_code": "BY",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "LOW_SMOKE_CANDIDATE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJY",
+      "base_code": "KYJY",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE或无卤聚烯烃护套",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯交联聚乙烯绝缘聚乙烯护套控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJY23",
+      "base_code": "KYJY23",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJY33",
+      "base_code": "KYJY33",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/钢丝铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯钢丝铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJYP",
+      "base_code": "KYJYP",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/编织屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯编织屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-KYJYP2",
+      "base_code": "KYJYP2",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铜带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯铜带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-RY",
+      "base_code": "RY",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "LOW_SMOKE_CANDIDATE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-YJY",
+      "base_code": "YJY",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "铜导体（型号中省略）/交联聚乙烯绝缘/聚乙烯或聚烯烃护套",
+      "sources": [
+        "GB/T 12706.1-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "不得仅凭YJY型号推断已满足低烟无卤性能"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-BLVV",
+      "base_code": "BLVV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-BV",
+      "base_code": "BV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-BVR",
+      "base_code": "BVR",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-BVV",
+      "base_code": "BVV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-BYJ",
+      "base_code": "BYJ",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-BYJR",
+      "base_code": "BYJR",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-BYJS",
+      "base_code": "BYJS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-BYR",
+      "base_code": "BYR",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-JHS",
+      "base_code": "JHS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-N-RVS",
+      "base_code": "N-RVS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-PV1-F",
+      "base_code": "PV1-F",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RV",
+      "base_code": "RV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RVS",
+      "base_code": "RVS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RVSP",
+      "base_code": "RVSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RVV",
+      "base_code": "RVV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RVVP",
+      "base_code": "RVVP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RVVSP",
+      "base_code": "RVVSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYJ",
+      "base_code": "RYJ",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYJS",
+      "base_code": "RYJS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYJSP",
+      "base_code": "RYJSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYJY",
+      "base_code": "RYJY",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYJYP",
+      "base_code": "RYJYP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYS",
+      "base_code": "RYS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYSP",
+      "base_code": "RYSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYY",
+      "base_code": "RYY",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYYP",
+      "base_code": "RYYP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-RYYSP",
+      "base_code": "RYYSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true
+    },
+    {
+      "family_id": "PF-YJV",
+      "base_code": "YJV",
+      "category": "power_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "铜导体（型号中省略）/交联聚乙烯绝缘/PVC护套",
+      "sources": [
+        "GB/T 12706.1-2020"
+      ],
+      "notes": [
+        "额定电压和具体结构须按适用分部分及产品规格核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false
+    }
+  ],
+  "governance": {
+    "statuses": [
+      "STANDARD_MODEL_CODE_CONFIRMED",
+      "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "LOW_SMOKE_CANDIDATE_ONLY",
+      "HOLD_FOR_EVIDENCE",
+      "DEPRECATED"
+    ],
+    "approval_policy": "This registry is an inventory and identity layer, not a production approval list. Only standard-backed identity fields may be used as confirmed construction facts; every family still requires applicable voltage/specification and evidence checks.",
+    "evidence_required_for_full_activation": [
+      "manufacturer_or_standard_owner",
+      "product_standard_id_and_edition",
+      "rated_voltage",
+      "conductor_class",
+      "insulation_material",
+      "sheath_material",
+      "screen_construction_if_any",
+      "armour_construction_if_any",
+      "size_and_core_range",
+      "datasheet_or_standard_clause_reference"
+    ],
+    "prohibited_automatic_actions": [
+      "insert WDZ/WDZA/WDZB/WDZC/WDZD",
+      "insert N/NJ/NS",
+      "add B1/B2",
+      "complete rated voltage",
+      "replace one product family with another",
+      "infer manufacturer-specific code equivalence"
+    ],
+    "release_gate": "Do not connect this registry to automatic production composition until independent validator and golden regression tests are added."
+  }
+}

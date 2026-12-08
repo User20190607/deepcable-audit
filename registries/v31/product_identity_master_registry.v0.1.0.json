@@ -1378,7 +1378,11 @@
       "T/CTBA 006.2—2025 Appendix A.1 contains 29 model codes, including KVVP-22, KFF and KFFP. Preserve the exact spelling and punctuation.",
       "Do not normalize KVVP-22 to KVVP2-22; they denote different screen constructions in the source.",
       "Appendix A.2 size ranges are family-specific and must be represented as a separate model × conductor-area × core-count matrix, not copied across all control cable families.",
-      "Appendix A footnote a requires combustion-performance model composition to follow GB/T 19666; footnote b states sheath code Y or 3 denotes halogen-free polyolefin sheath for the specified low-smoke flame-retardant and fire-resistant combinations."
+      "Appendix A footnote a requires combustion-performance model composition to follow GB/T 19666; footnote b states sheath code Y or 3 denotes halogen-free polyolefin sheath for the specified low-smoke flame-retardant and fire-resistant combinations.",
+      "Appendix A.2 must be stored as model-group × exact conductor cross-section × inclusive core-count range; grouped headings such as 0.75–2.5 are display conveniences only, never a substitute for individual column values.",
+      "Do not infer a dash as zero cores or as a prohibition under all product standards; preserve it as not listed in this informative common-specification table.",
+      "KVVRP uses separate core-count ranges: 2–61 cores for 0.5–1.0 mm² and 2–48 cores for 1.5–2.5 mm².",
+      "All A.2 profiles remain source-derived draft/informative common-specification data and require independent cell-level visual audit before production validation."
     ]
   },
   "standard_reference_catalog": [
@@ -1468,6 +1472,252 @@
       "KFF",
       "KFFP"
     ],
-    "ctba_appendix_a2": "pending_normalization"
+    "ctba_appendix_a2": "pending_normalization",
+    "ctba_appendix_a2_model_groups": 8,
+    "ctba_appendix_a2_cross_section_columns": 8,
+    "ctba_appendix_a2_profiles_status": "TRANSCRIBED_PENDING_CELL_AUDIT"
+  },
+  "specification_profiles": [
+    {
+      "profile_id": "CTBA-A2-G1",
+      "model_codes": [
+        "KVV",
+        "KVVP",
+        "KYJV",
+        "KYJVP",
+        "KYJY",
+        "KYJYP"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "2-19",
+        "6": "2-19",
+        "10": "2-10",
+        "0.5": null,
+        "0.75": "2-61",
+        "1.0": "2-61",
+        "1.5": "2-61",
+        "2.5": "2-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G2",
+      "model_codes": [
+        "KVVP2",
+        "KVVP3",
+        "KVVP4",
+        "KYJVP2",
+        "KYJVP3",
+        "KYJVP4",
+        "KYJYP2",
+        "KYJYP3",
+        "KYJYP4"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "4-19",
+        "6": "4-19",
+        "10": "4-10",
+        "0.5": null,
+        "0.75": "4-61",
+        "1.0": "4-61",
+        "1.5": "4-61",
+        "2.5": "4-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G3",
+      "model_codes": [
+        "KVV22",
+        "KYJV22",
+        "KYJY23"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "4-19",
+        "6": "4-19",
+        "10": "4-10",
+        "0.5": null,
+        "0.75": "7-61",
+        "1.0": "7-61",
+        "1.5": "7-61",
+        "2.5": "4-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G4",
+      "model_codes": [
+        "KVVP2-22",
+        "KYJVP2-22",
+        "KYJYP2-23"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "4-19",
+        "6": "4-19",
+        "10": "4-10",
+        "0.5": null,
+        "0.75": "7-61",
+        "1.0": "7-61",
+        "1.5": "7-61",
+        "2.5": "4-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G5",
+      "model_codes": [
+        "KVV32",
+        "KYJV32",
+        "KYJY33"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "4-19",
+        "6": "4-19",
+        "10": "4-10",
+        "0.5": null,
+        "0.75": "19-61",
+        "1.0": "19-61",
+        "1.5": "19-61",
+        "2.5": "4-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G6",
+      "model_codes": [
+        "KVVR"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": null,
+        "6": null,
+        "10": null,
+        "0.5": "2-61",
+        "0.75": "2-61",
+        "1.0": "2-61",
+        "1.5": "2-61",
+        "2.5": "2-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G7",
+      "model_codes": [
+        "KVVRP"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": null,
+        "6": null,
+        "10": null,
+        "0.5": "2-61",
+        "0.75": "2-61",
+        "1.0": "2-61",
+        "1.5": "2-48",
+        "2.5": "2-48"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G8",
+      "model_codes": [
+        "KFF",
+        "KFFP"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "2-12",
+        "6": "2-12",
+        "10": null,
+        "0.5": null,
+        "0.75": "2-19",
+        "1.0": "2-19",
+        "1.5": "2-19",
+        "2.5": "2-19"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    }
+  ],
+  "specification_matrix_metadata": {
+    "title": "Control Cable Common Specification Matrix",
+    "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+    "source_table": "附录A（资料性）表A.2",
+    "pdf_page": 36,
+    "printed_page": 28,
+    "cross_section_columns_mm2": [
+      "0.5",
+      "0.75",
+      "1.0",
+      "1.5",
+      "2.5",
+      "4",
+      "6",
+      "10"
+    ],
+    "model_group_count": 8,
+    "model_code_count": 29,
+    "extraction_status": "TRANSCRIBED_AS_GROUP_PROFILES_PENDING_INDEPENDENT_CELL_AUDIT",
+    "important": "KVVRP芯数区间需按截面积分段：0.5～1.0为2～61芯，1.5～2.5为2～48芯。表A.2属于常用规格，不可外推为产品标准的完整允许范围。"
   }
 }

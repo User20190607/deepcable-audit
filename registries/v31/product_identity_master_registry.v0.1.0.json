@@ -138,6 +138,56 @@
   },
   "records": [
     {
+      "family_id": "PF-KFF",
+      "base_code": "KFF",
+      "category": "control_cable",
+      "identity_status": "SOURCE_DOCUMENT_LISTED_DRAFT",
+      "construction": "氟塑料绝缘/氟塑料护套",
+      "sources": [
+        "TICW/03—2009（文件规范性引用）"
+      ],
+      "notes": [
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "铜芯氟塑料绝缘氟塑料护套控制电缆",
+      "insulation_material_code": "F"
+    },
+    {
+      "family_id": "PF-KFFP",
+      "base_code": "KFFP",
+      "category": "control_cable",
+      "identity_status": "SOURCE_DOCUMENT_LISTED_DRAFT",
+      "construction": "氟塑料绝缘/氟塑料护套/编织屏蔽",
+      "sources": [
+        "TICW/03—2009（文件规范性引用）"
+      ],
+      "notes": [
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "铜芯氟塑料绝缘氟塑料护套编织屏蔽控制电缆",
+      "insulation_material_code": "F"
+    },
+    {
       "family_id": "PF-KVV",
       "base_code": "KVV",
       "category": "control_cable",
@@ -148,10 +198,21 @@
       ],
       "notes": [
         "铜芯控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套控制电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVV22",
@@ -164,10 +225,21 @@
       ],
       "notes": [
         "铜芯钢带铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套钢带铠装控制电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVV32",
@@ -180,10 +252,21 @@
       ],
       "notes": [
         "铜芯钢丝铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套钢丝铠装控制电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVVP",
@@ -196,10 +279,44 @@
       ],
       "notes": [
         "铜芯编织屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽控制电缆",
+      "insulation_material_code": "PVC"
+    },
+    {
+      "family_id": "PF-KVVP-22",
+      "base_code": "KVVP-22",
+      "category": "control_cable",
+      "identity_status": "SOURCE_DOCUMENT_LISTED_DRAFT",
+      "construction": "PVC绝缘/PVC护套/编织屏蔽/钢带铠装",
+      "sources": [],
+      "notes": [
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽钢带铠装控制电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVVP2",
@@ -212,10 +329,21 @@
       ],
       "notes": [
         "铜芯铜带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜带屏蔽控制电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVVP2-22",
@@ -228,42 +356,75 @@
       ],
       "notes": [
         "铜芯铜带屏蔽钢带铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜带屏蔽钢带铠装控制电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVVP3",
       "base_code": "KVVP3",
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "PVC绝缘/PVC护套/铝塑复合带屏蔽",
+      "construction": "PVC绝缘/PVC护套/铝/塑复合带屏蔽",
       "sources": [
         "GB/T 9330-2020"
       ],
       "notes": [
         "铜芯铝塑复合带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铝/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVVP4",
       "base_code": "KVVP4",
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "PVC绝缘/PVC护套/铜塑复合带屏蔽",
+      "construction": "PVC绝缘/PVC护套/铜/塑复合带屏蔽",
       "sources": [
         "GB/T 9330-2020"
       ],
       "notes": [
         "铜芯铜塑复合带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVVR",
@@ -276,26 +437,48 @@
       ],
       "notes": [
         "铜芯控制软电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套控制软电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KVVRP",
       "base_code": "KVVRP",
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "PVC绝缘/PVC护套/软结构/编织屏蔽",
+      "construction": "PVC绝缘/PVC护套/编织屏蔽/软结构",
       "sources": [
         "GB/T 9330-2020"
       ],
       "notes": [
         "铜芯编织屏蔽控制软电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽控制软电缆",
+      "insulation_material_code": "PVC"
     },
     {
       "family_id": "PF-KYJV",
@@ -308,10 +491,21 @@
       ],
       "notes": [
         "铜芯交联聚乙烯绝缘控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJV22",
@@ -324,10 +518,21 @@
       ],
       "notes": [
         "铜芯钢带铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套钢带铠装控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJV32",
@@ -340,10 +545,21 @@
       ],
       "notes": [
         "铜芯钢丝铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套钢丝铠装控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJVP",
@@ -356,10 +572,21 @@
       ],
       "notes": [
         "铜芯编织屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套编织屏蔽控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJVP2",
@@ -372,10 +599,21 @@
       ],
       "notes": [
         "铜芯铜带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜带屏蔽控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJVP2-22",
@@ -388,90 +626,296 @@
       ],
       "notes": [
         "铜芯铜带屏蔽钢带铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜带屏蔽钢带铠装控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJVP3",
       "base_code": "KYJVP3",
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PVC护套/铝塑复合带屏蔽",
+      "construction": "XLPE绝缘/PVC护套/铝/塑复合带屏蔽",
       "sources": [
         "GB/T 9330-2020"
       ],
       "notes": [
         "铜芯铝塑复合带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铝/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJVP4",
       "base_code": "KYJVP4",
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PVC护套/铜塑复合带屏蔽",
+      "construction": "XLPE绝缘/PVC护套/铜/塑复合带屏蔽",
       "sources": [
         "GB/T 9330-2020"
       ],
       "notes": [
         "铜芯铜塑复合带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "XLPE"
+    },
+    {
+      "family_id": "PF-KYJY",
+      "base_code": "KYJY",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯交联聚乙烯绝缘聚乙烯护套控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套控制电缆",
+      "insulation_material_code": "XLPE"
+    },
+    {
+      "family_id": "PF-KYJY23",
+      "base_code": "KYJY23",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套钢带铠装控制电缆",
+      "insulation_material_code": "XLPE"
+    },
+    {
+      "family_id": "PF-KYJY33",
+      "base_code": "KYJY33",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/钢丝铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯钢丝铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套钢丝铠装控制电缆",
+      "insulation_material_code": "XLPE"
+    },
+    {
+      "family_id": "PF-KYJYP",
+      "base_code": "KYJYP",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/编织屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯编织屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套编织屏蔽控制电缆",
+      "insulation_material_code": "XLPE"
+    },
+    {
+      "family_id": "PF-KYJYP2",
+      "base_code": "KYJYP2",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/铜带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯铜带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜带屏蔽控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJYP2-23",
       "base_code": "KYJYP2-23",
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铜带屏蔽/钢带铠装",
+      "construction": "XLPE绝缘/PE护套/铜带屏蔽/钢带铠装",
       "sources": [
         "GB/T 9330-2020"
       ],
       "notes": [
         "铜芯铜带屏蔽钢带铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜带屏蔽钢带铠装控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJYP3",
       "base_code": "KYJYP3",
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铝塑复合带屏蔽",
+      "construction": "XLPE绝缘/PE护套/铝/塑复合带屏蔽",
       "sources": [
         "GB/T 9330-2020"
       ],
       "notes": [
         "铜芯铝塑复合带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套铝/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-KYJYP4",
       "base_code": "KYJYP4",
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铜塑复合带屏蔽",
+      "construction": "XLPE绝缘/PE护套/铜/塑复合带屏蔽",
       "sources": [
         "GB/T 9330-2020"
       ],
       "notes": [
         "铜芯铜塑复合带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "XLPE"
     },
     {
       "family_id": "PF-BY",
@@ -487,91 +931,6 @@
       "voltage_registry_entry": false
     },
     {
-      "family_id": "PF-KYJY",
-      "base_code": "KYJY",
-      "category": "control_cable",
-      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PE或无卤聚烯烃护套",
-      "sources": [
-        "GB/T 9330-2020"
-      ],
-      "notes": [
-        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
-        "铜芯交联聚乙烯绝缘聚乙烯护套控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
-      ],
-      "low_smoke_candidate": true,
-      "voltage_registry_entry": false
-    },
-    {
-      "family_id": "PF-KYJY23",
-      "base_code": "KYJY23",
-      "category": "control_cable",
-      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/钢带铠装",
-      "sources": [
-        "GB/T 9330-2020"
-      ],
-      "notes": [
-        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
-        "铜芯钢带铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
-      ],
-      "low_smoke_candidate": true,
-      "voltage_registry_entry": false
-    },
-    {
-      "family_id": "PF-KYJY33",
-      "base_code": "KYJY33",
-      "category": "control_cable",
-      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/钢丝铠装",
-      "sources": [
-        "GB/T 9330-2020"
-      ],
-      "notes": [
-        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
-        "铜芯钢丝铠装控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
-      ],
-      "low_smoke_candidate": true,
-      "voltage_registry_entry": false
-    },
-    {
-      "family_id": "PF-KYJYP",
-      "base_code": "KYJYP",
-      "category": "control_cable",
-      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/编织屏蔽",
-      "sources": [
-        "GB/T 9330-2020"
-      ],
-      "notes": [
-        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
-        "铜芯编织屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
-      ],
-      "low_smoke_candidate": true,
-      "voltage_registry_entry": false
-    },
-    {
-      "family_id": "PF-KYJYP2",
-      "base_code": "KYJYP2",
-      "category": "control_cable",
-      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铜带屏蔽",
-      "sources": [
-        "GB/T 9330-2020"
-      ],
-      "notes": [
-        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
-        "铜芯铜带屏蔽控制电缆",
-        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验"
-      ],
-      "low_smoke_candidate": true,
-      "voltage_registry_entry": false
-    },
-    {
       "family_id": "PF-RY",
       "base_code": "RY",
       "category": "existing_low_smoke_candidate_family",
@@ -580,22 +939,6 @@
       "sources": [],
       "notes": [
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
-      ],
-      "low_smoke_candidate": true,
-      "voltage_registry_entry": false
-    },
-    {
-      "family_id": "PF-YJY",
-      "base_code": "YJY",
-      "category": "power_cable",
-      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
-      "construction": "铜导体（型号中省略）/交联聚乙烯绝缘/聚乙烯或聚烯烃护套",
-      "sources": [
-        "GB/T 12706.1-2020"
-      ],
-      "notes": [
-        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
-        "不得仅凭YJY型号推断已满足低烟无卤性能"
       ],
       "low_smoke_candidate": true,
       "voltage_registry_entry": false
@@ -977,6 +1320,22 @@
       ],
       "low_smoke_candidate": false,
       "voltage_registry_entry": false
+    },
+    {
+      "family_id": "PF-YJY",
+      "base_code": "YJY",
+      "category": "power_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "铜导体（型号中省略）/交联聚乙烯绝缘/聚乙烯或聚烯烃护套",
+      "sources": [
+        "GB/T 12706.1-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "不得仅凭YJY型号推断已满足低烟无卤性能"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false
     }
   ],
   "governance": {
@@ -1013,6 +1372,13 @@
       "GB/T 9330-2020已有修订计划20257007-T-604；新版本正式发布前继续按现行版标识，发布后必须更新型号表和材料语义。",
       "GB/T 12706.1-2020官方复审结论为修订；持续跟踪新版本。",
       "产品型号代码确认不等于额定电压、芯数/截面范围、燃烧性能或认证已通过。"
+    ],
+    "source_evidence_rules": [
+      "A model listed in an informative annex of a draft group standard must be tagged as draft-source-listed; do not promote it to mandatory national-standard status.",
+      "T/CTBA 006.2—2025 Appendix A.1 contains 29 model codes, including KVVP-22, KFF and KFFP. Preserve the exact spelling and punctuation.",
+      "Do not normalize KVVP-22 to KVVP2-22; they denote different screen constructions in the source.",
+      "Appendix A.2 size ranges are family-specific and must be represented as a separate model × conductor-area × core-count matrix, not copied across all control cable families.",
+      "Appendix A footnote a requires combustion-performance model composition to follow GB/T 19666; footnote b states sheath code Y or 3 denotes halogen-free polyolefin sheath for the specified low-smoke flame-retardant and fire-resistant combinations."
     ]
   },
   "standard_reference_catalog": [
@@ -1041,5 +1407,67 @@
       "official_status_source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=A24AF19F413B5C2EE05397BE0A0A5E0D",
       "note": "型号附录中的YJV/YJY及铠装变体信息可供结构参考；不能将35kV部分的条款直接套用于低压产品。"
     }
-  ]
+  ],
+  "source_evidence_documents": [
+    {
+      "document_id": "SRC-TCTBA-006.2-2025-DRAFT",
+      "title": "发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆",
+      "document_type": "团体标准征求意见稿",
+      "identifier": "T/CTBA 006.2—2025",
+      "evidence_scope": "仅用于收录附录A（资料性）表A.1的型号清单及表A.2的规格范围；不作为国家标准强制要求或产品认证证明。",
+      "exact_source_location": {
+        "table_a1": "PDF第35–36页，印刷页码27–28",
+        "table_a2": "PDF第36页，印刷页码28",
+        "footnotes": "PDF第36页，印刷页码28"
+      },
+      "model_count": 29,
+      "model_codes": [
+        "KVV",
+        "KVVP",
+        "KVVP2",
+        "KVVP3",
+        "KVVP4",
+        "KVV22",
+        "KVVP-22",
+        "KVVP2-22",
+        "KVV32",
+        "KVVR",
+        "KVVRP",
+        "KYJV",
+        "KYJVP",
+        "KYJVP2",
+        "KYJVP3",
+        "KYJVP4",
+        "KYJV22",
+        "KYJVP2-22",
+        "KYJV32",
+        "KYJY",
+        "KYJYP",
+        "KYJYP2",
+        "KYJYP3",
+        "KYJYP4",
+        "KYJY23",
+        "KYJYP2-23",
+        "KYJY33",
+        "KFF",
+        "KFFP"
+      ],
+      "key_footnotes": [
+        "脚注a：阻燃电缆、无卤低烟阻燃电缆、耐火电缆及其组合型电缆的名称和型号，应按GB/T 19666的规定在上述型号基础上编制。",
+        "脚注b：无卤低烟阻燃电缆和无卤低烟阻燃耐火电缆，护套代号Y或3表示无卤聚烯烃护套。"
+      ],
+      "specification_table": "A.2",
+      "specification_table_status": "SOURCE_EXTRACTED_NOT_YET_NORMALIZED"
+    }
+  ],
+  "inventory_counts": {
+    "unique_product_family_records": 60,
+    "ctba_appendix_a1_models": 29,
+    "ctba_appendix_a1_new_records": [
+      "KVVP-22",
+      "KFF",
+      "KFFP"
+    ],
+    "ctba_appendix_a2": "pending_normalization"
+  }
 }

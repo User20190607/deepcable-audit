@@ -489,7 +489,7 @@
     {
       "family_id": "PF-KYJY",
       "base_code": "KYJY",
-      "category": "existing_low_smoke_candidate_family",
+      "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
       "construction": "XLPE绝缘/PE或无卤聚烯烃护套",
       "sources": [
@@ -506,7 +506,7 @@
     {
       "family_id": "PF-KYJY23",
       "base_code": "KYJY23",
-      "category": "existing_low_smoke_candidate_family",
+      "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
       "construction": "XLPE绝缘/PE或无卤聚烯烃护套/钢带铠装",
       "sources": [
@@ -523,7 +523,7 @@
     {
       "family_id": "PF-KYJY33",
       "base_code": "KYJY33",
-      "category": "existing_low_smoke_candidate_family",
+      "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
       "construction": "XLPE绝缘/PE或无卤聚烯烃护套/钢丝铠装",
       "sources": [
@@ -540,7 +540,7 @@
     {
       "family_id": "PF-KYJYP",
       "base_code": "KYJYP",
-      "category": "existing_low_smoke_candidate_family",
+      "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
       "construction": "XLPE绝缘/PE或无卤聚烯烃护套/编织屏蔽",
       "sources": [
@@ -557,7 +557,7 @@
     {
       "family_id": "PF-KYJYP2",
       "base_code": "KYJYP2",
-      "category": "existing_low_smoke_candidate_family",
+      "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
       "construction": "XLPE绝缘/PE或无卤聚烯烃护套/铜带屏蔽",
       "sources": [
@@ -587,7 +587,7 @@
     {
       "family_id": "PF-YJY",
       "base_code": "YJY",
-      "category": "existing_low_smoke_candidate_family",
+      "category": "power_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
       "construction": "铜导体（型号中省略）/交联聚乙烯绝缘/聚乙烯或聚烯烃护套",
       "sources": [
@@ -1008,6 +1008,38 @@
       "replace one product family with another",
       "infer manufacturer-specific code equivalence"
     ],
-    "release_gate": "Do not connect this registry to automatic production composition until independent validator and golden regression tests are added."
-  }
+    "release_gate": "Do not connect this registry to automatic production composition until independent validator and golden regression tests are added.",
+    "standard_watch": [
+      "GB/T 9330-2020已有修订计划20257007-T-604；新版本正式发布前继续按现行版标识，发布后必须更新型号表和材料语义。",
+      "GB/T 12706.1-2020官方复审结论为修订；持续跟踪新版本。",
+      "产品型号代码确认不等于额定电压、芯数/截面范围、燃烧性能或认证已通过。"
+    ]
+  },
+  "standard_reference_catalog": [
+    {
+      "standard_id": "GB/T 9330-2020",
+      "title": "塑料绝缘控制电缆",
+      "status": "CURRENT_STANDARD_REVISION_PLAN_EXISTS",
+      "official_status_source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=Ufm9RF%2BBvc8%3D&mode=p",
+      "published": "2020-03-31",
+      "implemented": "2020-10-01",
+      "note": "现行标准；国家标准计划20257007-T-604正在修订GB/T 9330-2020。型号与代号依据表1、表2；正式发布新版本后须复核。"
+    },
+    {
+      "standard_id": "GB/T 12706.1-2020",
+      "title": "额定电压1kV(Um=1.2kV)和3kV(Um=3.6kV)电缆",
+      "status": "CURRENT_STANDARD_REVIEW_CONCLUSION_REVISION",
+      "official_status_source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=A24AF19F413B5C2EE05397BE0A0A5E0D",
+      "published": "2020-03-31",
+      "implemented": "2020-10-01",
+      "note": "现行产品标准；官方平台记录2026-05-22复审结论为修订。YJV产品结构与额定电压仍须按对应产品分部分、条款和规格核验。"
+    },
+    {
+      "standard_id": "GB/T 12706.3-2020",
+      "title": "额定电压35kV(Um=40.5kV)电缆",
+      "status": "CURRENT_STANDARD_REVISION_PLAN_EXISTS",
+      "official_status_source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=A24AF19F413B5C2EE05397BE0A0A5E0D",
+      "note": "型号附录中的YJV/YJY及铠装变体信息可供结构参考；不能将35kV部分的条款直接套用于低压产品。"
+    }
+  ]
 }

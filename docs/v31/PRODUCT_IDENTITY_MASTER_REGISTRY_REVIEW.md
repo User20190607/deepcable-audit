@@ -108,3 +108,16 @@ The source footnotes state:
 **Evidence boundary:** T/CTBA 006.2—2025 is treated here as a draft group-standard source and Appendix A as informative material. Its 29-model list is a source-backed candidate inventory, not a mandatory national-standard catalogue or product certification. KFF/KFFP also reference TICW/03—2009 in the document's normative-reference list.
 
 Table A.2 has been extracted as a separate pending task. Its core-count ranges vary by model group and conductor cross-section; do not flatten them into a single generic control-cable range. The exact matrix must be transcribed and independently checked before registration.
+
+
+## 9. Appendix A.2 specification matrix transcribed
+
+The registry now contains eight model-group profiles for Appendix A.2, with eight exact conductor cross-section columns (0.5, 0.75, 1.0, 1.5, 2.5, 4, 6, 10 mm²). Core-count intervals are stored per exact cross-section, not only as merged display ranges.
+
+- A.2 contains **8 model groups covering 28 model codes**.
+- A.1 contains 29 model codes. `KVVP-22` appears in A.1 but is not listed in any A.2 model group; it must remain without an A.2 common-specification profile. Do not borrow the `KVVP2-22` range.
+- `KVVRP`: 2–61 cores for 0.5–1.0 mm²; 2–48 cores for 1.5–2.5 mm².
+- Dashes are preserved as “not listed in this informative common-specification table”, not converted to zero or a universal prohibition.
+- Source: PDF page 36, printed page 28, Appendix A (informative), Table A.2.
+
+Status: **TRANSCRIBED_PENDING_CELL_AUDIT**. The structured profiles are committed, but the independent cell-by-cell visual audit remains a release-gate item. These are common specifications in a draft group-standard document, not universal mandatory limits.

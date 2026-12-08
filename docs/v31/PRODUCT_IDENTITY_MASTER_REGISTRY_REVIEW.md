@@ -84,3 +84,27 @@ Before production use:
 3. Build product × combustion compatibility records.
 4. Add positive, negative and near-neighbour confusion Golden tests.
 5. Run the independent validator and V31 Release Gate.
+
+
+## 8. Source correction — T/CTBA 006.2—2025 draft Appendix A
+
+The Library copy of `塑料绝缘控制电缆.pdf` was reopened and pages checked directly. The source identifies itself as T/CTBA 006.2—2025 and the supplied document context identifies it as a draft for comments. Appendix A is explicitly **informative**.
+
+Exact source locations:
+- PDF pages 35–36, printed pages 27–28: Table A.1, common cable models.
+- PDF page 36, printed page 28: Table A.2, common specifications and footnotes.
+
+Table A.1 contains exactly **29** model codes:
+- PVC-insulated control cables (11): KVV, KVVP, KVVP2, KVVP3, KVVP4, KVV22, **KVVP-22**, KVVP2-22, KVV32, KVVR, KVVRP.
+- XLPE-insulated control cables (16): KYJV, KYJVP, KYJVP2, KYJVP3, KYJVP4, KYJV22, KYJVP2-22, KYJV32, KYJY, KYJYP, KYJYP2, KYJYP3, KYJYP4, KYJY23, KYJYP2-23, KYJY33.
+- Fluoroplastic-insulated control cables (2): **KFF, KFFP**.
+
+This corrects the earlier inventory omissions: `KVVP-22`, `KFF`, and `KFFP` have now been added as distinct records. Preserve the exact `KVVP-22` spelling: its source name specifies braided screen plus steel-tape armour; it is not interchangeable with `KVVP2-22` (copper-tape screen plus steel-tape armour).
+
+The source footnotes state:
+- Flame-retardant, low-smoke halogen-free flame-retardant, fire-resistant and combined-performance model names/codes are to be composed on the basis of the listed models according to GB/T 19666.
+- For the specified low-smoke halogen-free flame-retardant and fire-resistant cables, sheath code `Y` or `3` denotes halogen-free polyolefin sheath.
+
+**Evidence boundary:** T/CTBA 006.2—2025 is treated here as a draft group-standard source and Appendix A as informative material. Its 29-model list is a source-backed candidate inventory, not a mandatory national-standard catalogue or product certification. KFF/KFFP also reference TICW/03—2009 in the document's normative-reference list.
+
+Table A.2 has been extracted as a separate pending task. Its core-count ranges vary by model group and conductor cross-section; do not flatten them into a single generic control-cable range. The exact matrix must be transcribed and independently checked before registration.

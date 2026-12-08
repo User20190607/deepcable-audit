@@ -1719,5 +1719,16 @@
     "model_code_count": 29,
     "extraction_status": "TRANSCRIBED_AS_GROUP_PROFILES_PENDING_INDEPENDENT_CELL_AUDIT",
     "important": "KVVRP芯数区间需按截面积分段：0.5～1.0为2～61芯，1.5～2.5为2～48芯。表A.2属于常用规格，不可外推为产品标准的完整允许范围。"
-  }
+  },
+  "related_registries": [
+    {
+      "registry_id": "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY",
+      "version": "0.1.0",
+      "path": "registries/v31/flexible_cable_type_designation_registry.v0.1.0.json",
+      "relationship": "separate_source_transcription_registry",
+      "model_count": 34,
+      "status": "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED",
+      "note": "Keep separate from generic product identity records until source standard/document identity is confirmed."
+    }
+  ]
 }

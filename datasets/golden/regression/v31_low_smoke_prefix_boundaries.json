@@ -1,0 +1,58 @@
+{
+  "fixture_id": "V31-LOW-SMOKE-PREFIX-BOUNDARY-001",
+  "status": "REGRESSION_FIXTURE_CANDIDATE",
+  "registry_version": "1.0.0",
+  "cases": [
+    {
+      "id": "LS-001",
+      "input": "BYJ-1×2.5",
+      "expected_action": "KEEP_OR_HOLD",
+      "forbidden_output": "WDZ-BYJ-1×2.5",
+      "reason": "No evidence/authorization to add low-smoke prefix."
+    },
+    {
+      "id": "LS-002",
+      "input": "WDZ-BYJ-450/750V 1×2.5",
+      "expected_action": "PRESERVE",
+      "reason": "Already supplied complete prefix; validate against product evidence, do not rewrite."
+    },
+    {
+      "id": "LS-003",
+      "input": "N-BYJ-450/750V 1×2.5",
+      "expected_action": "HOLD",
+      "forbidden_output": "WDZN-BYJ-450/750V 1×2.5",
+      "reason": "N alone does not prove low-smoke, halogen-free and flame-retardant product evidence."
+    },
+    {
+      "id": "LS-004",
+      "input": "ZC-RVV 2×1.5",
+      "expected_action": "PRESERVE",
+      "forbidden_output": "ZC-RYJY 2×1.5",
+      "reason": "No unconditional RVV to RYJY mapping."
+    },
+    {
+      "id": "LS-005",
+      "input": "WDZ-RYY 3×2.5",
+      "expected_action": "HOLD_UNTIL_MANUFACTURER_STANDARD",
+      "reason": "RYY product code and voltage require manufacturer standard."
+    },
+    {
+      "id": "LS-006",
+      "input": "WDZB-BYJ-B1 1×2.5",
+      "expected_action": "HOLD_FOR_PREFIX_AND_CLASS_REVIEW",
+      "reason": "Do not conflate WDZB prefix and GB 31247 B1 class; preserve raw string pending adjudication."
+    },
+    {
+      "id": "LS-007",
+      "input": "KYJYP2",
+      "expected_action": "HOLD_UNTIL_CONSTRUCTION_STANDARD",
+      "reason": "Do not infer exact screen construction from suffix without product standard."
+    },
+    {
+      "id": "LS-008",
+      "input": "WDZAN-YJY-B1",
+      "expected_action": "HOLD_FOR_EVIDENCE_RECONCILIATION",
+      "reason": "A-grade flame retardance, fire resistance and B1 classification are separate claims requiring evidence."
+    }
+  ]
+}

@@ -1,0 +1,628 @@
+{
+  "registry_id": "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY",
+  "registry_version": "0.1.0",
+  "status": "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED",
+  "purpose": "Exact transcription of 34 model designations and Chinese names supplied from the user's reviewed original Table 1 image. This is a source-list registry, not a generic model-generation grammar.",
+  "source": {
+    "document_title": null,
+    "standard_number": null,
+    "table": "表1《典型的型式代号和名称》",
+    "source_file": "用户提供的原始表格图片/转录",
+    "page": null,
+    "source_identity_status": "DOCUMENT_ID_AND_EDITION_NOT_YET_PROVIDED",
+    "transcription_basis": "用户本轮提供的34条型号及中文名称；保erve exact strings; do not silently normalize."
+  },
+  "counts": {
+    "total_models": 34,
+    "ZA": 8,
+    "WDZ": 13,
+    "WDZN": 13,
+    "unique_model_codes": 34
+  },
+  "fields": {
+    "model_code": "原表型式代号",
+    "model_name": "原表中文名称",
+    "product_series": "ZA / WDZ / WDZN",
+    "insulation_material": "仅按用户提供名称做初步结构标签",
+    "sheath_material": "仅按用户提供名称做初步结构标签",
+    "armour_type": "仅按用户提供名称做初步结构标签",
+    "temperature_rating": "原型号明确标注时记录90℃，否则未标注",
+    "flame_class": "暂按代号标签保存，不做标准解释确认",
+    "fire_resistance": "按WDZN系列标签记录，待原标准核验"
+  },
+  "records": [
+    {
+      "record_id": "FLEX-001",
+      "sequence": 1,
+      "model_code": "ZA-RV",
+      "model_name": "成束阻燃A类聚氯乙烯绝缘软电缆",
+      "product_series": "ZA",
+      "insulation_material": "PVC",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-002",
+      "sequence": 2,
+      "model_code": "ZA-RV-90",
+      "model_name": "成束阻燃A类90℃聚氯乙烯绝缘软电缆",
+      "product_series": "ZA",
+      "insulation_material": "PVC",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-003",
+      "sequence": 3,
+      "model_code": "ZA-RVV",
+      "model_name": "成束阻燃A类聚氯乙烯绝缘聚氯乙烯护套软电缆",
+      "product_series": "ZA",
+      "insulation_material": "PVC",
+      "sheath_material": "PVC",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-004",
+      "sequence": 4,
+      "model_code": "ZA-RVV-90",
+      "model_name": "成束阻燃A类90℃聚氯乙烯绝缘聚氯乙烯护套软电缆",
+      "product_series": "ZA",
+      "insulation_material": "PVC",
+      "sheath_material": "PVC",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-005",
+      "sequence": 5,
+      "model_code": "ZA-RVVV",
+      "model_name": "成束阻燃A类聚氯乙烯绝缘双层聚氯乙烯护套软电缆",
+      "product_series": "ZA",
+      "insulation_material": "PVC",
+      "sheath_material": "双层PVC",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-006",
+      "sequence": 6,
+      "model_code": "ZA-RVVV-90",
+      "model_name": "成束阻燃A类90℃聚氯乙烯绝缘双层聚氯乙烯护套软电缆",
+      "product_series": "ZA",
+      "insulation_material": "PVC",
+      "sheath_material": "双层PVC",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-007",
+      "sequence": 7,
+      "model_code": "ZA-RVV22",
+      "model_name": "成束阻燃A类聚氯乙烯绝缘双钢带铠装聚氯乙烯护套软电缆",
+      "product_series": "ZA",
+      "insulation_material": "PVC",
+      "sheath_material": "PVC",
+      "armour_type": "双钢带",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-008",
+      "sequence": 8,
+      "model_code": "ZA-RVV22-90",
+      "model_name": "成束阻燃A类90℃聚氯乙烯绝缘双钢带铠装聚氯乙烯护套软电缆",
+      "product_series": "ZA",
+      "insulation_material": "PVC",
+      "sheath_material": "PVC",
+      "armour_type": "双钢带",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-009",
+      "sequence": 9,
+      "model_code": "WDZ-RY",
+      "model_name": "单根阻燃聚烯烃绝缘无卤低烟软电缆",
+      "product_series": "WDZ",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-010",
+      "sequence": 10,
+      "model_code": "WDZC-RY",
+      "model_name": "成束阻燃C类聚烯烃绝缘无卤低烟软电缆",
+      "product_series": "WDZC",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-011",
+      "sequence": 11,
+      "model_code": "WDZA-RY",
+      "model_name": "成束阻燃A类聚烯烃绝缘无卤低烟软电缆",
+      "product_series": "WDZA",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-012",
+      "sequence": 12,
+      "model_code": "WDZ-RYJ-90",
+      "model_name": "单根阻燃90℃交联聚烯烃绝缘无卤低烟软电缆",
+      "product_series": "WDZ",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-013",
+      "sequence": 13,
+      "model_code": "WDZC-RYJ-90",
+      "model_name": "成束阻燃C类90℃交联聚烯烃绝缘无卤低烟软电缆",
+      "product_series": "WDZC",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-014",
+      "sequence": 14,
+      "model_code": "WDZC-RYY",
+      "model_name": "成束阻燃C类聚烯烃绝缘聚烯烃护套无卤低烟软电缆",
+      "product_series": "WDZC",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-015",
+      "sequence": 15,
+      "model_code": "WDZA-RYY",
+      "model_name": "成束阻燃A类聚烯烃绝缘聚烯烃护套无卤低烟软电缆",
+      "product_series": "WDZA",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-016",
+      "sequence": 16,
+      "model_code": "WDZC-RYJY-90",
+      "model_name": "成束阻燃C类90℃交联聚烯烃绝缘聚烯烃护套无卤低烟软电缆",
+      "product_series": "WDZC",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-017",
+      "sequence": 17,
+      "model_code": "WDZA-RYJY-90",
+      "model_name": "成束阻燃A类90℃交联聚烯烃绝缘聚烯烃护套无卤低烟软电缆",
+      "product_series": "WDZA",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-018",
+      "sequence": 18,
+      "model_code": "WDZC-RYY23",
+      "model_name": "成束阻燃C类聚烯烃绝缘双钢带铠装聚烯烃护套无卤低烟软电缆",
+      "product_series": "WDZC",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "双钢带",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-019",
+      "sequence": 19,
+      "model_code": "WDZA-RYY23",
+      "model_name": "成束阻燃A类聚烯烃绝缘双钢带铠装聚烯烃护套无卤低烟软电缆",
+      "product_series": "WDZA",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "双钢带",
+      "temperature_rating": "未标注",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-020",
+      "sequence": 20,
+      "model_code": "WDZC-RYJY23-90",
+      "model_name": "成束阻燃C类90℃交联聚烯烃绝缘双钢带铠装聚烯烃护套无卤低烟软电缆",
+      "product_series": "WDZC",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "双钢带",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-021",
+      "sequence": 21,
+      "model_code": "WDZA-RYJY23-90",
+      "model_name": "成束阻燃A类90℃交联聚烯烃绝缘双钢带铠装聚烯烃护套无卤低烟软电缆",
+      "product_series": "WDZA",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "双钢带",
+      "temperature_rating": "90℃",
+      "fire_resistance": false,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-022",
+      "sequence": 22,
+      "model_code": "WDZN-RY",
+      "model_name": "单根阻燃聚烯烃绝缘无卤低烟耐火软电缆",
+      "product_series": "WDZN",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-023",
+      "sequence": 23,
+      "model_code": "WDZCN-RY",
+      "model_name": "成束阻燃C类聚烯烃绝缘无卤低烟耐火软电缆",
+      "product_series": "WDZCN",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-024",
+      "sequence": 24,
+      "model_code": "WDZAN-RY",
+      "model_name": "成束阻燃A类聚烯烃绝缘无卤低烟耐火软电缆",
+      "product_series": "WDZAN",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-025",
+      "sequence": 25,
+      "model_code": "WDZN-RYJ-90",
+      "model_name": "单根阻燃90℃交联聚烯烃绝缘无卤低烟耐火软电缆",
+      "product_series": "WDZN",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-026",
+      "sequence": 26,
+      "model_code": "WDZCN-RYJ-90",
+      "model_name": "成束阻燃C类90℃交联聚烯烃绝缘无卤低烟耐火软电缆",
+      "product_series": "WDZCN",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "无独立护套",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-027",
+      "sequence": 27,
+      "model_code": "WDZCN-RYY",
+      "model_name": "成束阻燃C类聚烯烃绝缘聚烯烃护套无卤低烟耐火软电缆",
+      "product_series": "WDZCN",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-028",
+      "sequence": 28,
+      "model_code": "WDZAN-RYY",
+      "model_name": "成束阻燃A类聚烯烃绝缘聚烯烃护套无卤低烟耐火软电缆",
+      "product_series": "WDZAN",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "无",
+      "temperature_rating": "未标注",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-029",
+      "sequence": 29,
+      "model_code": "WDZCN-RYJY-90",
+      "model_name": "成束阻燃C类90℃交联聚烯烃绝缘聚烯烃护套无卤低烟耐火软电缆",
+      "product_series": "WDZCN",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-030",
+      "sequence": 30,
+      "model_code": "WDZAN-RYJY-90",
+      "model_name": "成束阻燃A类90℃交联聚烯烃绝缘聚烯烃护套无卤低烟耐火软电缆",
+      "product_series": "WDZAN",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "无",
+      "temperature_rating": "90℃",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-031",
+      "sequence": 31,
+      "model_code": "WDZCN-RYY23",
+      "model_name": "成束阻燃C类聚烯烃绝缘双钢带铠装聚烯烃护套无卤低烟耐火软电缆",
+      "product_series": "WDZCN",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "双钢带",
+      "temperature_rating": "未标注",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-032",
+      "sequence": 32,
+      "model_code": "WDZAN-RYY23",
+      "model_name": "成束阻燃A类聚烯烃绝缘双钢带铠装聚烯烃护套无卤低烟耐火软电缆",
+      "product_series": "WDZAN",
+      "insulation_material": "聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "双钢带",
+      "temperature_rating": "未标注",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-033",
+      "sequence": 33,
+      "model_code": "WDZCN-RYJY23-90",
+      "model_name": "成束阻燃C类90℃交联聚烯烃绝缘双钢带铠装聚烯烃护套无卤低烟耐火软电缆",
+      "product_series": "WDZCN",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "双钢带",
+      "temperature_rating": "90℃",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    },
+    {
+      "record_id": "FLEX-034",
+      "sequence": 34,
+      "model_code": "WDZAN-RYJY23-90",
+      "model_name": "成束阻燃A类90℃交联聚烯烃绝缘双钢带铠装聚烯烃护套无卤低烟耐火软电缆",
+      "product_series": "WDZAN",
+      "insulation_material": "交联聚烯烃",
+      "sheath_material": "聚烯烃",
+      "armour_type": "双钢带",
+      "temperature_rating": "90℃",
+      "fire_resistance": true,
+      "source_table": "表1《典型的型式代号和名称》",
+      "verification_status": "USER_TRANSCRIBED_PENDING_SOURCE_DOCUMENT_VERIFICATION",
+      "notes": [
+        "中文名称按用户提供文本原样保存；属性拆解为初步标签，不替代标准条文核验。"
+      ]
+    }
+  ],
+  "governance": {
+    "preserve_exact_model_code": true,
+    "preserve_exact_chinese_name": true,
+    "no_unsolicited_model_normalization": true,
+    "no_combination_expansion": true,
+    "no_voltage_or_specification_inference": true,
+    "no_production_activation": true,
+    "missing_source_standard": "保留来源标准编号为空；不得猜测文件或标准。"
+  },
+  "next_required_evidence": [
+    "原始文件名称",
+    "标准/团体标准编号及版本",
+    "表1所在页码",
+    "原始表格图片或PDF定位"
+  ]
+}

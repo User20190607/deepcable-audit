@@ -1,0 +1,298 @@
+{
+  "registry_id": "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY",
+  "registry_version": "1.0.0",
+  "status": "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED",
+  "effective_branch": "v31/sof-1.0-design",
+  "purpose": "Catalog product-family candidates and evidence requirements. This registry does not authorize automatic prefix insertion, product-family substitution, voltage completion, or certification claims.",
+  "governing_references": [
+    {
+      "id": "GB/T 19666-2019",
+      "role": "Combustion-characteristic prefix grammar; does not define every manufacturer product-family code."
+    },
+    {
+      "id": "GB 31247-2014",
+      "role": "Cable fire-performance classification; B1/B2 is separate from GB/T 19666 prefix grammar."
+    },
+    {
+      "id": "PRODUCT_STANDARD_OR_MANUFACTURER_SPEC",
+      "role": "Required to establish product construction, rated voltage, applicable cross-sections and exact model availability."
+    }
+  ],
+  "invariants": [
+    "Preserve raw_model and source prefix; never silently rewrite customer procurement requirements.",
+    "Product-family recognition is not mapping authorization.",
+    "WDZ/WDZA/WDZB/WDZC and WDZN/WDZAN/WDZBN/WDZCN are not interchangeable aliases.",
+    "B1/B2 is a separate fire-performance classification and must not be inferred from WDZB or inserted/removed without source authorization.",
+    "N/NJ/NS are fire-resistance attributes in the GB/T 19666 combustion-prefix grammar; do not treat N as a standalone product-family prefix.",
+    "A fire-resistant combination requires evidence for the required flame-retardant and fire-resistance performance; never synthesize a target model from letters alone.",
+    "Do not infer rated voltage from a neighboring family; resolve it from the exact product standard, manufacturer specification or an explicitly scoped voltage registry rule.",
+    "Do not convert RVV/RVVP/RVSP to RYJY/RYJYP/RYJSP without exact, scoped, authorized evidence.",
+    "Unknown product codes, construction conflicts or missing evidence produce HOLD."
+  ],
+  "product_families": [
+    {
+      "family_id": "PF-BY",
+      "base_code": "BY",
+      "category": "fixed_wiring_wire",
+      "candidate_low_smoke_code": "WDZ-BY",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Not asserted; verify insulation material, conductor class and absence/presence of sheath from exact product documentation.",
+      "voltage_profile_ref": null,
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-BYJ",
+      "base_code": "BYJ",
+      "category": "fixed_wiring_wire",
+      "candidate_low_smoke_code": "WDZ-BYJ",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Cross-linked polyolefin-insulated building wire is a candidate description only; verify exact standard and product structure.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-BYR",
+      "base_code": "BYR",
+      "category": "flexible_building_wire",
+      "candidate_low_smoke_code": "WDZ-BYR",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Do not infer conductor class or material from suffix R alone.",
+      "voltage_profile_ref": null,
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-BYJR",
+      "base_code": "BYJR",
+      "category": "flexible_building_wire",
+      "candidate_low_smoke_code": "WDZ-BYJR",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify conductor class, insulation material and manufacturer code definition.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RY",
+      "base_code": "RY",
+      "category": "flexible_wire",
+      "candidate_low_smoke_code": "WDZ-RY",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify exact manufacturer definition and conductor/insulation structure.",
+      "voltage_profile_ref": null,
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYJ",
+      "base_code": "RYJ",
+      "category": "flexible_wire",
+      "candidate_low_smoke_code": "WDZ-RYJ",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify exact manufacturer definition and insulation structure.",
+      "voltage_profile_ref": null,
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-YJY",
+      "base_code": "YJY",
+      "category": "power_cable",
+      "candidate_low_smoke_code": "WDZ-YJY",
+      "status": "MATERIAL_AND_PREFIX_EVIDENCE_REQUIRED",
+      "construction_claim": "Do not assume every YJY product is low-smoke halogen-free; verify sheath/insulation compounds and test evidence.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYY",
+      "base_code": "RYY",
+      "category": "flexible_cable",
+      "candidate_low_smoke_code": "WDZ-RYY",
+      "status": "MANUFACTURER_STANDARD_REQUIRED",
+      "construction_claim": "Manufacturer-defined product code; exact standard and rated voltage must be supplied.",
+      "voltage_profile_ref": "MANUFACTURER_STANDARD_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYJY",
+      "base_code": "RYJY",
+      "category": "flexible_cable",
+      "candidate_low_smoke_code": "WDZ-RYJY",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify insulation and sheath material; do not treat as equivalent to RYY or RVV.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYYP",
+      "base_code": "RYYP",
+      "category": "screened_flexible_cable",
+      "candidate_low_smoke_code": "WDZ-RYYP",
+      "status": "MANUFACTURER_STANDARD_REQUIRED",
+      "construction_claim": "Verify screen construction, insulation/sheath material and manufacturer code definition.",
+      "voltage_profile_ref": "MANUFACTURER_STANDARD_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYJYP",
+      "base_code": "RYJYP",
+      "category": "screened_flexible_cable",
+      "candidate_low_smoke_code": "WDZ-RYJYP",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify screen construction and material structure; not a generic substitute for RVVP.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYS",
+      "base_code": "RYS",
+      "category": "twisted_pair_wire",
+      "candidate_low_smoke_code": "WDZ-RYS",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify paired/twisted construction and manufacturer product code.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYJS",
+      "base_code": "RYJS",
+      "category": "twisted_pair_wire",
+      "candidate_low_smoke_code": "WDZ-RYJS",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify paired/twisted construction, conductor and insulation.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYSP",
+      "base_code": "RYSP",
+      "category": "screened_twisted_pair",
+      "candidate_low_smoke_code": "WDZ-RYSP",
+      "status": "MANUFACTURER_STANDARD_REQUIRED",
+      "construction_claim": "Verify pair count, screen structure and material; preserve exact notation.",
+      "voltage_profile_ref": "MANUFACTURER_STANDARD_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-RYJSP",
+      "base_code": "RYJSP",
+      "category": "screened_twisted_pair",
+      "candidate_low_smoke_code": "WDZ-RYJSP",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify pair count, screen structure and material; not a generic substitute for RVSP.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-KYJY",
+      "base_code": "KYJY",
+      "category": "control_cable",
+      "candidate_low_smoke_code": "WDZ-KYJY",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify insulation/sheath materials and control-cable product standard.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-KYJYP",
+      "base_code": "KYJYP",
+      "category": "screened_control_cable",
+      "candidate_low_smoke_code": "WDZ-KYJYP",
+      "status": "CANDIDATE_REQUIRES_PRODUCT_STANDARD",
+      "construction_claim": "Verify screen type and exact construction.",
+      "voltage_profile_ref": "VOLTAGE_REGISTRY_EXACT_FAMILY_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-KYJYP2",
+      "base_code": "KYJYP2",
+      "category": "copper_tape_screened_control_cable",
+      "candidate_low_smoke_code": "WDZ-KYJYP2",
+      "status": "HOLD_UNTIL_STANDARD_VERIFIED",
+      "construction_claim": "Do not infer copper-tape screen construction from suffix alone; verify applicable standard and manufacturer documentation.",
+      "voltage_profile_ref": "MANUFACTURER_STANDARD_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-KYJY23",
+      "base_code": "KYJY23",
+      "category": "armoured_control_cable",
+      "candidate_low_smoke_code": "WDZ-KYJY23",
+      "status": "HOLD_UNTIL_STANDARD_VERIFIED",
+      "construction_claim": "Verify armour and outer-sheath construction under the exact product standard.",
+      "voltage_profile_ref": "MANUFACTURER_STANDARD_REQUIRED",
+      "auto_prefix_allowed": false
+    },
+    {
+      "family_id": "PF-KYJY33",
+      "base_code": "KYJY33",
+      "category": "armoured_control_cable",
+      "candidate_low_smoke_code": "WDZ-KYJY33",
+      "status": "HOLD_UNTIL_STANDARD_VERIFIED",
+      "construction_claim": "Verify armour and outer-sheath construction under the exact product standard.",
+      "voltage_profile_ref": "MANUFACTURER_STANDARD_REQUIRED",
+      "auto_prefix_allowed": false
+    }
+  ],
+  "prefix_policy": {
+    "flame_retardant_prefixes": [
+      "WDZ",
+      "WDZA",
+      "WDZB",
+      "WDZC",
+      "WDZD"
+    ],
+    "fire_resistant_prefix_examples": [
+      "WDZN",
+      "WDZAN",
+      "WDZBN",
+      "WDZCN"
+    ],
+    "rule": "These are distinct performance declarations. Prefix selection requires documented test/performance evidence and a compatible product construction. This registry does not generate these prefixes automatically.",
+    "b1_b2": "B1/B2 classification is separately governed by GB 31247 and is not synonymous with WDZB/WDZC. Do not add, remove or translate B1/B2 by string substitution.",
+    "n_rule": "N/NJ/NS must be interpreted within the full GB/T 19666 combustion prefix grammar; a bare N-BYJ input is not sufficient evidence to emit WDZN-BYJ."
+  },
+  "mapping_policy": {
+    "default_action": "KEEP_RAW_OR_HOLD",
+    "prefix_insertion": "HUMAN_AUTHORIZED_ONLY_AFTER_EVIDENCE",
+    "product_family_substitution": "PROHIBITED_WITHOUT_EXACT_SCOPED_AUTHORIZATION",
+    "voltage_completion": "EXACT_PRODUCT_STANDARD_OR_SCOPED_VOLTAGE_RULE_REQUIRED",
+    "preserve_fields": [
+      "raw_model",
+      "source_prefix",
+      "product_code",
+      "voltage",
+      "core_or_pair_structure",
+      "cross_section",
+      "quantity",
+      "unit",
+      "remarks"
+    ],
+    "hold_conditions": [
+      "missing product standard",
+      "unknown manufacturer code",
+      "material construction not evidenced",
+      "fire-performance evidence missing",
+      "voltage profile missing",
+      "compound prefix not explicitly registered"
+    ]
+  },
+  "required_evidence_fields": [
+    "manufacturer",
+    "product_standard_id_and_revision",
+    "datasheet_ref",
+    "rated_voltage",
+    "conductor_class",
+    "insulation_material",
+    "sheath_material",
+    "screen_construction",
+    "armour_construction",
+    "flame_retardant_test_class",
+    "halogen_free_test_evidence",
+    "smoke_test_evidence",
+    "fire_resistance_test_evidence",
+    "B1_or_B2_report_if_claimed"
+  ],
+  "change_control": {
+    "new_family_requires": "Product-standard or manufacturer evidence plus explicit review",
+    "new_prefix_mapping_requires": "Explicit user authorization and exact scope",
+    "production_enablement_requires": "Independent validator, golden regression fixtures, reviewer approval and versioned release"
+  }
+}

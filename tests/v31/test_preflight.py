@@ -71,7 +71,7 @@ class PreflightTests(unittest.TestCase):
         ]
         runtime_entries = []
         for name, registry_id, filename, data in fixtures:
-            raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+            raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
             relative = f"V30.1/v30core/rules/{filename}"
             (self.root / relative).write_bytes(raw)
             blob = git_blob_sha(raw)
@@ -99,7 +99,7 @@ class PreflightTests(unittest.TestCase):
         for name, registry_id, filename, version, status in native:
             relative = f"registries/v31/{filename}"
             data = {"registry_id": registry_id, "registry_version": version, "status": status}
-            raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+            raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
             (self.root / relative).write_bytes(raw)
             runtime_entries.append({
                 "registry_name": name, "registry_id": registry_id,

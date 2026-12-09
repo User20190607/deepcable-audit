@@ -1,6 +1,6 @@
 {
   "registry_id": "COMBUSTION_PREFIX_MAPPING_REGISTRY",
-  "registry_version": "1.2.0",
+  "registry_version": "1.2.1",
   "status": "ACTIVE_USER_AUTHORIZED_RULESET",
   "effective_branch": "fix/v31-version-locked-runtime",
   "standard_reference": {
@@ -211,13 +211,14 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading compound prefix N-NH- only; normalize to N- and preserve the remaining product model.",
       "evidence": "V31 HERD HERD-N-0003; explicit user correction N-NH → N-.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_COMPOUND_PREFIX",
       "guardrails": [
         "Match exact leading token N-NH- only.",
         "Do not apply this rule to N-, NH-, ZRN- or other compound prefixes.",
         "Preserve the remainder of the model unchanged."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-013",
@@ -228,14 +229,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix YJY23- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-PREFIX-0001; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix YJY23- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-014",
@@ -246,14 +248,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix ZA-YJY23- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-PREFIX-0001; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix ZA-YJY23- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-015",
@@ -264,14 +267,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix ZB-YJY23- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-PREFIX-0001; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix ZB-YJY23- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-016",
@@ -282,14 +286,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix ZC-YJY23- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-PREFIX-0001; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix ZC-YJY23- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-017",
@@ -300,14 +305,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix ZAN-YJY23- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-PREFIX-0002; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix ZAN-YJY23- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-018",
@@ -318,14 +324,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix N-YJY23- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-N-0001; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix N-YJY23- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-019",
@@ -336,14 +343,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix N-YJY- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-N-0001; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix N-YJY- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-020",
@@ -354,14 +362,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix N-N-YJV22- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-N-0001; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix N-N-YJV22- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-021",
@@ -372,14 +381,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix YJY- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-PREFIX-0003; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix YJY- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-022",
@@ -390,14 +400,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix ZA-YJY- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-PREFIX-0003; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix ZA-YJY- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-023",
@@ -408,14 +419,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix YJ(F)E- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-MAP-0002; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix YJ(F)E- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-024",
@@ -426,14 +438,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix WDZ-WDZ-YJ(F)E- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-MAP-0002; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix WDZ-WDZ-YJ(F)E- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-025",
@@ -444,14 +457,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix YJFER- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-MAP-0003; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix YJFER- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-026",
@@ -462,14 +476,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix WDZ-YJFER- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-MAP-0003; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix WDZ-YJFER- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-027",
@@ -480,14 +495,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix YJRV- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-MAP-0004; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix YJRV- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     },
     {
       "rule_id": "CPM-028",
@@ -498,14 +514,15 @@
       "authorization": "EXPLICIT_USER_CONFIRMATION",
       "scope": "Exact leading model prefix ZA-YJRV- only; preserve voltage, conductor structure, cross-section, quantity, unit, row order and remarks.",
       "evidence": "V31 HERD HERD-MAP-0004; explicit user-confirmed normalization decision.",
-      "status": "ACTIVE",
+      "status": "CANDIDATE_REQUIRES_HERD_RUNTIME_VALIDATION",
       "precedence": "EXACT_MODEL_PREFIX",
       "guardrails": [
         "Match the complete leading model prefix ZA-YJRV- only; no substring replacement.",
         "Preserve all fields after the exact model prefix.",
         "Do not infer missing voltage, material, fire class, conductor structure or product certification.",
         "This is an enterprise list-normalization authorization, not proof of standards equivalence or product conformity."
-      ]
+      ],
+      "runtime_activation": false
     }
   ],
   "preserve_without_mapping": [
@@ -598,6 +615,30 @@
         "HERD-MAP-0004"
       ],
       "safety_boundary": "No KYJV control-cable family mappings added; no YJY22 project-bound mapping activated; unsupported product families remain HOLD."
+    },
+    {
+      "registry_version": "1.2.1",
+      "change": "Reclassify HERD-derived CPM-012..CPM-028 as non-active candidates until case-level runtime adapters and scope guards pass.",
+      "rule_ids": [
+        "CPM-012",
+        "CPM-013",
+        "CPM-014",
+        "CPM-015",
+        "CPM-016",
+        "CPM-017",
+        "CPM-018",
+        "CPM-019",
+        "CPM-020",
+        "CPM-021",
+        "CPM-022",
+        "CPM-023",
+        "CPM-024",
+        "CPM-025",
+        "CPM-026",
+        "CPM-027",
+        "CPM-028"
+      ],
+      "activation_policy": "Candidate entries are not returned by the active-rule selector. No new HERD-derived mappings are production-enabled by this migration branch."
     }
   ]
 }

@@ -53,11 +53,11 @@
       "cases/pending_review/historical_candidates.jsonl": "3dccf314455d2b6281af9ed02bfaf0980c4e3bca"
     },
     "copied_case_asset_git_blob_sha": {
-      "cases/adjudicated/confirmed_model_rules.jsonl": "5e99d273ef55aef797d3246b9f4e2c6509801a73",
-      "cases/defect_observations/legacy_beta2_known_findings.jsonl": "c9a852d1d74cf005d22e86dfa52e057f094561b2",
-      "cases/pending_review/historical_candidates.jsonl": "271d3c8d898395918752364af23a376db61b795b"
+      "cases/adjudicated/confirmed_model_rules.jsonl": "a599c12fcf21cb8162d912a661907d578a8654a4",
+      "cases/defect_observations/legacy_beta2_known_findings.jsonl": "242a32c0039f69572f7a3aee77cf3c391a300c18",
+      "cases/pending_review/historical_candidates.jsonl": "3dccf314455d2b6281af9ed02bfaf0980c4e3bca"
     },
-    "copy_note": "The GitHub Contents API normalized source line endings during UTF-8 file creation. original_assets retains the source Git Blob SHA values; copied_case_asset_git_blob_sha records the actual destination blob SHA values verified by the V31 test. JSONL record content and case ordering are preserved; byte-for-byte identity is not claimed."
+    "copy_integrity_note": "The three JSONL case files are byte-for-byte identical to their source blobs; their destination Git Blob SHA values match the original source Git Blob SHA values. The V31 schema is namespaced for V31 and is intentionally not byte-identical to the V30.1 schema."
   },
   "source_test_lineage": [
     "V30.1/tests/regression/test_herd_dataset_integrity.py",

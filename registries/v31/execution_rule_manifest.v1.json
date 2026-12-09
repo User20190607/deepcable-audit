@@ -8,7 +8,7 @@
     {
       "module_id": "V31-PIPELINE",
       "path": "tools/v31/pipeline.py",
-      "expected_git_blob_sha": "a222066d69abf159bac7bacdde1254b23281ed00"
+      "expected_git_blob_sha": "2588eb6e1ed311e255768a87cbe2387978b9f0df"
     },
     {
       "module_id": "V31-NPE-PEN",

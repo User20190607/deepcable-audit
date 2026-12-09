@@ -23,6 +23,7 @@ from tools.v31.provenance import validate_authorized_patch, build_row_provenance
 from tools.v31.independent_quality_audit import audit_twisted_pair, audit_byj_expansion
 from tools.v31.execution_rule_assets import load_execution_rule_assets
 from tools.v31.rule_freeze import read_decision_log
+from tools.v31.color_quantity_aggregator import aggregate_colour_quantities
 
 VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
 SIZE_RE = re.compile(r"(?P<count>\d+(?:\.\d+)?)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
@@ -185,9 +186,14 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
     if grade_token and f"-{grade_token}" not in canonical:
         canonical = canonical.replace(voltage_part, f"-{grade_token}{voltage_part}", 1) if voltage_part else canonical.replace(family_prefix, f"{family_prefix}{grade_token}-", 1)
     quantity = _decimal(row.get("quantity"))
+    unit = str(row.get("unit", "")).strip()
+    conversion_trace = []
+    if unit in {"卷", "圈"}:
+        quantity *= Decimal("100")
+        unit = "m"
+        conversion_trace.append({"rule_id": "UNIT-ROLL-100M-001", "factor": "100", "source_unit": "卷/圈", "target_unit": "m"})
     if quantity < 0:
         raise PipelineError(f"{row.get('row_id', '?')}: negative quantity")
-    unit = str(row.get("unit", "")).strip()
     if unit not in SUPPORTED_UNITS:
         raise PipelineError(f"{row.get('row_id', '?')}: unsupported or missing unit {unit!r}")
     remark = str(row.get("remark", "")).strip()
@@ -205,7 +211,7 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
         "section_values": [str(x) for x in sections],
         "conductor_colors": row.get("conductor_colors"),
         "color_segments": row.get("color_segments"),
-        "rule_trace": [{"rule_id": x, "applied": True} for x in prefix_trace] + [{"rule_id": rule["rule_id"], "applied": True}],
+        "rule_trace": [{"rule_id": x, "applied": True} for x in prefix_trace] + [{"rule_id": rule["rule_id"], "applied": True}] + conversion_trace,
     }
 
 def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any]]) -> list[str]:
@@ -296,8 +302,9 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     warnings = [x for x in findings if x.get("severity") == "WARN"]
     if blocking_findings:
         return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": blocking_findings, "warnings": warnings, "audits": {"independent_findings": independent_findings}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
+    colour_aggregated = aggregate_colour_quantities(parsed)
     grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
-    for row in parsed:
+    for row in colour_aggregated:
         key = (row["model"], row["unit"], row["remark"])
         if key not in grouped:
             grouped[key] = {**row, "quantity": Decimal("0"), "source_row_ids": []}

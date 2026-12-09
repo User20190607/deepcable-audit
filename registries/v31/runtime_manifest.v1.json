@@ -17,9 +17,9 @@
       "source_version": "V31",
       "source_path": "registries/v31/combustion_prefix_mapping_registry.v1.json",
       "version_field": "registry_version",
-      "registry_version": "1.2.0",
+      "registry_version": "1.2.1",
       "expected_status": "ACTIVE_USER_AUTHORIZED_RULESET",
-      "expected_git_blob_sha": "97d8de9c926cbc3f5319ba46541334fe0e720e90"
+      "expected_git_blob_sha": "388250116b50a4aab40ca60d8d2e92287bd37aba"
     },
     {
       "registry_name": "Flexible Cable Type Designation Registry",

@@ -32,19 +32,29 @@ def _repository_git_blob_sha(root: Path, path: Path, content: bytes) -> str:
     ``core.autocrlf``. The normalized fallback is only for non-Git fixtures.
     """
     try:
-        relative = path.relative_to(root).as_posix()
-        completed = subprocess.run(
-            ["git", "hash-object", "--", relative],
+        # hash-object also works outside a repository, but then it hashes raw
+        # CRLF worktree bytes instead of the canonical normalized fixture bytes.
+        inside = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
             cwd=root,
             capture_output=True,
             check=False,
-            timeout=30,
+            timeout=10,
         )
-        if completed.returncode == 0:
-            candidate = completed.stdout.decode("ascii", errors="strict").strip().lower()
-            if re.fullmatch(r"[0-9a-f]{40}", candidate):
-                return candidate
-    except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
+        if inside.returncode == 0:
+            relative = path.relative_to(root).as_posix()
+            completed = subprocess.run(
+                ["git", "hash-object", "--", relative],
+                cwd=root,
+                capture_output=True,
+                check=False,
+                timeout=30,
+            )
+            if completed.returncode == 0:
+                candidate = completed.stdout.decode("ascii", errors="strict").strip().lower()
+                if re.fullmatch(r"[0-9a-f]{40}", candidate):
+                    return candidate
+    except (OSError, subprocess.SubprocessError, UnicodeDecodeError, ValueError):
         pass
     normalized = content.replace(b"\r\n", b"\n")
     return _git_blob_sha(normalized)

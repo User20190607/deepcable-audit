@@ -16,7 +16,7 @@ class CurrentRuleAssetsTests(unittest.TestCase):
         root = Path(temp.name)
         entries = []
         specs = [
-            ("Combustion Prefix Mapping Registry", "COMBUSTION_PREFIX_MAPPING_REGISTRY", "registries/v31/combustion_prefix_mapping_registry.v1.json", "registry_version", "1.1.1", "ACTIVE_USER_AUTHORIZED_RULESET", "V31"),
+            ("Combustion Prefix Mapping Registry", "COMBUSTION_PREFIX_MAPPING_REGISTRY", "registries/v31/combustion_prefix_mapping_registry.v1.json", "registry_version", "1.2.0", "ACTIVE_USER_AUTHORIZED_RULESET", "V31"),
             ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "registries/v31/flexible_cable_type_designation_registry.v0.1.0.json", "registry_version", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED", "V31"),
             ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "registries/v31/low_smoke_product_family_registry.v1.json", "registry_version", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED", "V31"),
             ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "registries/v31/product_identity_master_registry.v0.1.0.json", "registry_version", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED", "V31"),

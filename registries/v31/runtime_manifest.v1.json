@@ -58,7 +58,7 @@
       "source_path": "V30.1/v30core/rules/conductor_nominal_size_registry.json",
       "version_field": "version",
       "registry_version": "1.0.0",
-      "expected_status": "ACTIVE",
+      "expected_status": "provisional",
       "expected_git_blob_sha": "2b457c8b1a3e76645ed552eb52fc1fa18ae5859f"
     },
     {
@@ -68,7 +68,7 @@
       "source_path": "V30.1/v30core/rules/auxiliary_core_sizing_registry.json",
       "version_field": "version",
       "registry_version": "1.0.0",
-      "expected_status": "ACTIVE",
+      "expected_status": "user_reference",
       "expected_git_blob_sha": "e7b17837a9910cedc0e2c0dce31fac0d5ebaa78f"
     }
   ]

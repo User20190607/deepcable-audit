@@ -1,0 +1,76 @@
+{
+  "dataset_id": "V31-HERD",
+  "name": "V31 Historical Error Regression Dataset",
+  "version": "1.0.0",
+  "status": "INITIAL_CURATED_SEED",
+  "created_from": [
+    "user-confirmed historical corrections",
+    "V30.1 adjudication workbooks",
+    "existing pinned beta2 defect cases",
+    "historical conversation failure reports"
+  ],
+  "counts": {
+    "adjudicated": 16,
+    "defect_observations": 5,
+    "pending_review": 3,
+    "total": 24
+  },
+  "execution": {
+    "integrity_test": "blocking",
+    "adjudicated": "approved-regression-oracle-candidates",
+    "defect_observations": "baseline-characterization-only",
+    "pending_review": "excluded",
+    "semantic_runtime_execution": "NOT_YET_WIRED"
+  },
+  "privacy": {
+    "raw_customer_workbooks_committed": false,
+    "raw_chat_exports_committed": false,
+    "public_fixtures_minimized": true
+  },
+  "rules": [
+    "Never use assistant output alone as a correct oracle.",
+    "Keep project/batch/global authorization scope explicit.",
+    "Parsing support does not imply mapping authorization.",
+    "Do not promote pending cases into blocking tests without evidence review.",
+    "Every bug fix must add or update a HERD case."
+  ],
+  "files": {
+    "schema": "schema/case.schema.json",
+    "adjudicated": "cases/adjudicated/confirmed_model_rules.jsonl",
+    "defect_observations": "cases/defect_observations/legacy_beta2_known_findings.jsonl",
+    "pending_review": "cases/pending_review/historical_candidates.jsonl"
+  },
+  "source_lineage": {
+    "repository": "User20190607/deepcable-audit",
+    "branch": "feat/v30.1-herd-v1",
+    "pull_request": 14,
+    "commit": "be0bb1bad017a86b40b9b17a277c1a1dbffb4d63",
+    "original_assets": {
+      "manifest.json": "afc77017a5c2bfc406a90e1f9e86eb366ccb1382",
+      "schema/case.schema.json": "97400f59b04f9e24882cdda9f11545b65d49dd52",
+      "cases/adjudicated/confirmed_model_rules.jsonl": "a599c12fcf21cb8162d912a661907d578a8654a4",
+      "cases/defect_observations/legacy_beta2_known_findings.jsonl": "242a32c0039f69572f7a3aee77cf3c391a300c18",
+      "cases/pending_review/historical_candidates.jsonl": "3dccf314455d2b6281af9ed02bfaf0980c4e3bca"
+    },
+    "copied_case_asset_git_blob_sha": {
+      "cases/adjudicated/confirmed_model_rules.jsonl": "a599c12fcf21cb8162d912a661907d578a8654a4",
+      "cases/defect_observations/legacy_beta2_known_findings.jsonl": "242a32c0039f69572f7a3aee77cf3c391a300c18",
+      "cases/pending_review/historical_candidates.jsonl": "3dccf314455d2b6281af9ed02bfaf0980c4e3bca"
+    }
+  },
+  "source_test_lineage": [
+    "V30.1/tests/regression/test_herd_dataset_integrity.py",
+    "V30.1/tests/regression/cases/beta2-known-findings.jsonl",
+    "V30.1/tests/regression/test_beta2_baseline.py",
+    "V30.1/tests/unit/test_preprocessing_and_typos.py",
+    "V30.1/tests/unit/test_twisted_pair_rules.py",
+    "V30.1/tests/regression/test_twisted_pair_golden_regression.py"
+  ],
+  "limitations": [
+    "This is a curated seed, not a complete extraction of every historical error.",
+    "The 2,989-row historical workbook is not copied into the public repository.",
+    "No accuracy metric is inferred from the number of cases.",
+    "The V31 integrity test validates corpus structure, provenance and evidence-class separation only. It does not yet execute all 16 adjudicated cases against the V31 runtime pipeline.",
+    "The 16 adjudicated cases are a curated seed, not a statistically representative accuracy benchmark."
+  ]
+}

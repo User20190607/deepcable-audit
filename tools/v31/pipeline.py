@@ -65,7 +65,7 @@ def _apply_prefix_mapping(model: str, rules: list[dict[str, Any]]) -> tuple[str,
             break
     return value, trace
 
-def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]]) -> tuple[str | None, str, str | None]:
+def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]]) -> tuple[str | None, str, str, str | None]:
     value = model.strip()
     vm = VOLTAGE_RE.search(value)
     explicit_voltage = _normalise_voltage(vm.group(0)) if vm else None
@@ -95,7 +95,7 @@ def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]
         if rest.startswith(token) and (len(rest) == len(token) or rest[len(token)] in "-0123456789×"):
             family = token_to_family.get(token, token)
             return family, prefix + token, rest[len(token):].lstrip("- "), explicit_voltage
-    return None, prefix + rest, explicit_voltage
+    return None, prefix + rest, "", explicit_voltage
 
 def _sections(spec: str) -> list[Decimal]:
     if not spec:
@@ -158,6 +158,7 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
         m = re.search(r"(?:^|[-×])(\d+(?:\.\d+)?)(?:mm²|平方)?$", spec)
         if m:
             sections = [_decimal(m.group(1))]
+            spec = "1×" + m.group(1)
     if not sections:
         raise PipelineError(f"{row.get('row_id', '?')}: conductor section unresolved: {raw_model}")
     allowed = {_decimal(x) for x in nominal["values_mm2"]}

@@ -70,7 +70,7 @@ class V31NewRuleIntegrationTests(unittest.TestCase):
         self.assertEqual(result["provenance"]["source_row_count"],4)
         self.assertEqual(len(result["provenance"]["rows"]),6)
         self.assertEqual(result["provenance"]["execution_id"],"V31-TEST-001")
-        self.assertEqual(result["audits"]["npe_pen"]["status"],"PASS")
+        self.assertEqual(result["audit"]["npe_pen"]["status"],"PASS")
         self.assertTrue(any(x["rule_trace"] for x in result["provenance"]["rows"]))
 
 if __name__=="__main__":

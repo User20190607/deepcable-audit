@@ -1,0 +1,21 @@
+name: V31 Version-Locked Runtime
+
+on:
+  push:
+    branches:
+      - "v31/**"
+      - "fix/v31-version-locked-runtime"
+  pull_request:
+    branches:
+      - "v31/**"
+
+jobs:
+  v31-runtime-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify current V31 rule assets and fail-closed behavior
+        run: python -m unittest tests.v31.test_current_rule_assets tests.v31.test_inherited_registry_loader tests.v31.test_registry_execution_gate

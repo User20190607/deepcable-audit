@@ -167,7 +167,7 @@ def load_current_rule_assets(repo_root: str | Path) -> dict[str, Any]:
             "source_path": rel,
             "status": expected_status,
             "production_enabled": expected_status in {
-                "ACTIVE", "ACTIVE_USER_AUTHORIZED_RULESET"
+                "ACTIVE", "ACTIVE_USER_AUTHORIZED_RULESET", "ACTIVE_INHERITED_RULES_PINNED"
             },
         }
 

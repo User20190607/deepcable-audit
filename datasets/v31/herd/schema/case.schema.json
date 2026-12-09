@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:deepcable-audit:v31:herd:case-schema:1.0.0",
+  "title": "V31 HERD Case",
+  "type": "object",
+  "required": [
+    "case_id",
+    "category",
+    "status",
+    "raw_input",
+    "failure_mode",
+    "expected_behavior",
+    "evidence",
+    "scope",
+    "execution"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^HERD-[A-Z0-9]+-[0-9]{4}$"
+    },
+    "category": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ADJUDICATED",
+        "DEFECT_OBSERVATION",
+        "PENDING_REVIEW"
+      ]
+    },
+    "raw_input": {
+      "type": "object"
+    },
+    "failure_mode": {
+      "type": "string"
+    },
+    "expected_behavior": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "type",
+        "source_ref",
+        "decision"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "standard_ref": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "type",
+        "description"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "GLOBAL_USER_AUTHORIZATION",
+            "PROJECT_BOUND",
+            "PRODUCT_STANDARD_PARSE_ONLY",
+            "BATCH_BOUND",
+            "UNRESOLVED"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "blocking",
+        "test_layer"
+      ],
+      "properties": {
+        "blocking": {
+          "type": "boolean"
+        },
+        "test_layer": {
+          "enum": [
+            "M1",
+            "M2",
+            "M3",
+            "RULE_ENGINE",
+            "PIPELINE",
+            "OUTPUT",
+            "BASELINE_ONLY",
+            "NONE"
+          ]
+        }
+      }
+    },
+    "related_existing_tests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "V31 copy of the V30.1 HERD case contract. Dataset migration does not imply runtime rule activation."
+}

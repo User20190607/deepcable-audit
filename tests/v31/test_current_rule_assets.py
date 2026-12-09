@@ -73,6 +73,22 @@ class CurrentRuleAssetsTests(unittest.TestCase):
         with temp, self.assertRaises(RuntimeManifestError):
             load_current_rule_assets(root)
 
+
+    def test_v31_runtime_preflights_all_six_assets_before_lookup(self):
+        from tools.v31.registry_runtime import run_auxiliary_registry_gate
+
+        repo_root = Path(__file__).resolve().parents[2]
+        result = run_auxiliary_registry_gate(
+            repo_root,
+            ["3×150+2×70"],
+            execution_id="v31-integration-001",
+            input_fingerprint="sha256:integration-fixture",
+        )
+        self.assertEqual(result["engine_version"], "31.0.0")
+        self.assertEqual(len(result["loaded_rule_assets"]), 6)
+        self.assertEqual(result["gate"]["status"], "PASS")
+        self.assertTrue(result["release_allowed"])
+
     def test_legacy_assets_cannot_be_added_as_fallback(self):
         temp, root = self.make_repo()
         with temp:

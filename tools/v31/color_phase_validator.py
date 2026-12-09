@@ -38,3 +38,24 @@ def validate_color_segments(row):
     if total!=declared:
       findings.append({"code":"COLOR_SEGMENT_TOTAL_MISMATCH","severity":"HOLD","row_id":row.get("row_id"),"segments_total":str(total),"declared_quantity":str(declared)})
     return findings
+
+
+def allocate_phase_roles(row):
+    """Return explicit conductor-to-role assignments from a supplied colour sequence."""
+    colors=row.get("conductor_colors")
+    if not colors: return []
+    colors=[str(x).strip() for x in colors]
+    if len(colors)==5 and colors[:3] in [list(PHASE_ORDER),list(VDE_ORDER)] and colors[3:]==[NEUTRAL,PE]:
+        phase_names=("L1","L2","L3")
+        return [{"conductor_index":i+1,"color":color,"role":phase_names[i]} for i,color in enumerate(colors[:3])] + [
+          {"conductor_index":4,"color":NEUTRAL,"role":"N"},
+          {"conductor_index":5,"color":PE,"role":"PE"}]
+    if len(colors)==3 and colors[1:]==[NEUTRAL,PE] and colors[0] in set(PHASE_ORDER)|set(VDE_ORDER):
+        return [{"conductor_index":1,"color":colors[0],"role":"L1"},
+                {"conductor_index":2,"color":NEUTRAL,"role":"N"},
+                {"conductor_index":3,"color":PE,"role":"PE"}]
+    if len(colors)==3 and colors==list(PHASE_ORDER):
+        return [{"conductor_index":i+1,"color":color,"role":f"L{i+1}"} for i,color in enumerate(colors)]
+    if len(colors)==3 and colors==list(VDE_ORDER):
+        return [{"conductor_index":i+1,"color":color,"role":f"L{i+1}"} for i,color in enumerate(colors)]
+    return []

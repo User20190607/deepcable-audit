@@ -313,7 +313,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     provenance = []
     for row in parsed:
         source_id = str(row.get("row_id", ""))
-        source = next((x for x in patched_sources if str(x.get("row_id", "")) == source_id), {})
+        source = next((x for x in source_rows if str(x.get("row_id", "")) == source_id), {})
         provenance.append(build_row_provenance(source, row, rule_asset_fingerprints, patch_events.get(source_id, [])))
     if audit:
         return {"status": "BLOCK", "tsv": None, "rows": parsed, "aggregate": aggregate, "findings": [{"severity": "BLOCK", "message": x} for x in audit]}

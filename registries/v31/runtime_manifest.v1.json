@@ -1,0 +1,75 @@
+{
+  "manifest_id": "V31_CURRENT_RUNTIME_RULE_MANIFEST",
+  "manifest_version": "1.0.0",
+  "engine_version": "31.0.0",
+  "status": "ACTIVE",
+  "policy": {
+    "source_of_truth": "This manifest and the exact registry blobs listed below",
+    "legacy_fallback": false,
+    "missing_or_hash_mismatch": "BLOCK",
+    "candidate_registries_may_be_loaded_but_not_implicitly_activated": true,
+    "v30_inheritance": "Only the explicitly listed V30.1 registries may be inherited; no V30.0 or beta2 fallback."
+  },
+  "registries": [
+    {
+      "registry_name": "Combustion Prefix Mapping Registry",
+      "registry_id": "COMBUSTION_PREFIX_MAPPING_REGISTRY",
+      "source_version": "V31",
+      "source_path": "registries/v31/combustion_prefix_mapping_registry.v1.json",
+      "version_field": "registry_version",
+      "registry_version": "1.1.1",
+      "expected_status": "ACTIVE_USER_AUTHORIZED_RULESET",
+      "expected_git_blob_sha": "2398e426d47ac50b4a60501665f17c8bb8a7bb8f"
+    },
+    {
+      "registry_name": "Flexible Cable Type Designation Registry",
+      "registry_id": "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY",
+      "source_version": "V31",
+      "source_path": "registries/v31/flexible_cable_type_designation_registry.v0.1.0.json",
+      "version_field": "registry_version",
+      "registry_version": "0.1.0",
+      "expected_status": "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED",
+      "expected_git_blob_sha": "15d799ebb32651ddfe7b3b51fee0df2d8bdd87a6"
+    },
+    {
+      "registry_name": "Low Smoke Product Family Registry",
+      "registry_id": "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY",
+      "source_version": "V31",
+      "source_path": "registries/v31/low_smoke_product_family_registry.v1.json",
+      "version_field": "registry_version",
+      "registry_version": "1.0.0",
+      "expected_status": "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED",
+      "expected_git_blob_sha": "8c5d21672359111ff0bb960cd5798efb296fce2e"
+    },
+    {
+      "registry_name": "Product Identity Master Registry",
+      "registry_id": "PRODUCT_IDENTITY_MASTER_REGISTRY",
+      "source_version": "V31",
+      "source_path": "registries/v31/product_identity_master_registry.v0.1.0.json",
+      "version_field": "registry_version",
+      "registry_version": "0.1.0",
+      "expected_status": "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
+      "expected_git_blob_sha": "e3d5e346739a778d3cc474e890f148da0c4f9789"
+    },
+    {
+      "registry_name": "Conductor Nominal Size Registry",
+      "registry_id": "CONDUCTOR-NOMINAL-SIZE-REGISTRY",
+      "source_version": "V30.1",
+      "source_path": "V30.1/v30core/rules/conductor_nominal_size_registry.json",
+      "version_field": "version",
+      "registry_version": "1.0.0",
+      "expected_status": "ACTIVE",
+      "expected_git_blob_sha": "2b457c8b1a3e76645ed552eb52fc1fa18ae5859f"
+    },
+    {
+      "registry_name": "Auxiliary Core Sizing Registry",
+      "registry_id": "AUXILIARY-CORE-SIZING-REGISTRY",
+      "source_version": "V30.1",
+      "source_path": "V30.1/v30core/rules/auxiliary_core_sizing_registry.json",
+      "version_field": "version",
+      "registry_version": "1.0.0",
+      "expected_status": "ACTIVE",
+      "expected_git_blob_sha": "e7b17837a9910cedc0e2c0dce31fac0d5ebaa78f"
+    }
+  ]
+}

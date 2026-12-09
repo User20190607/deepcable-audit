@@ -7,31 +7,6 @@ def _num(x):
         n=Decimal(str(x)); return n if n.is_finite() else None
     except (InvalidOperation,ValueError,TypeError): return None
 
-def audit_npe_pen(rows):
-    table={"2.5":"1.5","4":"2.5","6":"4","10":"6","16":"10","25":"16","35":"16","50":"25","70":"35","95":"50","120":"70","150":"70","185":"95","240":"120","300":"150","400":"185"}
-    pattern=re.compile(r"(\d+)\s*[×xX*]\s*(\d+(?:\.\d+)?)\s*\+\s*(\d+)\s*[×xX*]\s*(\d+(?:\.\d+)?)\s*$")
-    out=[]
-    for row in rows:
-        m=pattern.search(str(row.get("model","")))
-        if not m: continue
-        a,b=int(m.group(1)),int(m.group(3))
-        kind={(3,1):"3+1",(3,2):"3+2",(4,1):"4+1"}.get((a,b))
-        if not kind:
-            out.append({"code":"INDEPENDENT_AUX_SHAPE_UNSUPPORTED","severity":"HOLD","model":row.get("model")}); continue
-        main,actual=_num(m.group(2)),_num(m.group(4))
-        if main is None or actual is None or str(main) not in table:
-            out.append({"code":"INDEPENDENT_AUX_REFERENCE_UNAVAILABLE","severity":"HOLD","model":row.get("model")}); continue
-        target=Decimal(table[str(main)])
-        roles=row.get("auxiliary_conductor_roles") or row.get("conductor_roles")
-        roles=[str(x).upper() for x in roles] if roles else None
-        if actual<target: out.append({"code":"INDEPENDENT_AUX_SECTION_BELOW_REFERENCE","severity":"HOLD","model":row.get("model")})
-        if actual>target: out.append({"code":"INDEPENDENT_AUX_SECTION_ABOVE_REFERENCE","severity":"WARN","model":row.get("model")})
-        if kind=="3+2" and (roles is None or sorted(roles)!=["N","PE"]):
-            out.append({"code":"INDEPENDENT_AUX_ROLE_UNCONFIRMED_OR_INVALID","severity":"HOLD","model":row.get("model")})
-        if roles and "PEN" in roles:
-            out.append({"code":"INDEPENDENT_PEN_CRITERIA_UNAVAILABLE","severity":"HOLD","model":row.get("model")})
-    return out
-
 def audit_twisted_pair(source_rows, normalized_rows):
     byid={}
     for row in normalized_rows:

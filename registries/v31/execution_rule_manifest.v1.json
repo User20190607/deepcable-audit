@@ -11,11 +11,6 @@
       "expected_git_blob_sha": "0f79d715ac78be8b91b592ea363bd3a2ba1937ce"
     },
     {
-      "module_id": "V31-NPE-PEN",
-      "path": "tools/v31/npe_pen_validator.py",
-      "expected_git_blob_sha": "9f7e2a40f871b1c6c3aaec5ee1c2f635ec980745"
-    },
-    {
       "module_id": "V31-TWISTED-PAIR",
       "path": "tools/v31/twisted_pair_validator.py",
       "expected_git_blob_sha": "5afe9b79f8b7c8618cc437593fd7a7448b6b5cbb"

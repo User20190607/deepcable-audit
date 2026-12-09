@@ -16,6 +16,11 @@ from typing import Any
 
 from tools.v31.current_rule_assets import load_current_rule_assets
 from tools.v31.inherited_registry_loader import load_inherited_registries
+from tools.v31.npe_pen_validator import validate_npe_pen
+from tools.v31.twisted_pair_validator import apply_twisted_pair, validate_ryjsp
+from tools.v31.byj_circuit_validator import expand_byj_circuit
+from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments
+from tools.v31.provenance import validate_authorized_patch, build_row_provenance, canonical_fingerprint
 
 VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
 SIZE_RE = re.compile(r"(?P<count>\d+(?:\.\d+)?)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
@@ -196,6 +201,10 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
         "prefix_rule_ids": prefix_trace,
         "voltage_rule_id": rule["rule_id"],
         "section_values": [str(x) for x in sections],
+        "auxiliary_conductor_roles": row.get("auxiliary_conductor_roles") or row.get("conductor_roles"),
+        "conductor_colors": row.get("conductor_colors"),
+        "color_segments": row.get("color_segments"),
+        "rule_trace": [{"rule_id": x, "applied": True} for x in prefix_trace] + [{"rule_id": rule["rule_id"], "applied": True}],
     }
 
 def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any]]) -> list[str]:
@@ -218,7 +227,7 @@ def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any
             issues.append(f"INDEPENDENT_VOLTAGE_RULE_MISSING:{model}")
     return issues
 
-def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]]) -> dict[str, Any]:
+def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, source_metadata: dict[str, Any] | None = None, authorized_patches: list[dict[str, Any]] | None = None, execution_id: str | None = None) -> dict[str, Any]:
     """Run the full deterministic V31 list pipeline; no TSV on any HOLD/BLOCK."""
     if not source_rows:
         raise PipelineError("empty source batch")
@@ -232,14 +241,48 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]]) -> di
         raise PipelineError("voltage registry active-rule count mismatch")
     nominal = inherited["Conductor Nominal Size Registry"]["data"]
     parsed: list[dict[str, Any]] = []
-    findings: list[dict[str, str]] = []
-    for row in source_rows:
+    findings: list[dict[str, Any]] = []
+    patch_events: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    patched_sources: list[dict[str, Any]] = []
+    patches_by_row: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for patch in authorized_patches or []:
+        patches_by_row[str(patch.get("source_row_id", ""))].append(patch)
+    for original in source_rows:
+        row = dict(original)
+        rid = str(row.get("row_id", ""))
+        patch_failed = False
+        for patch in patches_by_row.get(rid, []):
+            decision = validate_authorized_patch(patch, row)
+            if decision["status"] != "AUTHORIZED":
+                findings.append({"row_id": rid, "severity": "HOLD", "message": decision})
+                patch_failed = True
+                continue
+            row[patch["field"]] = patch["new_value"]
+            patch_events[rid].append(decision)
+        if patch_failed:
+            continue
+        patched_sources.append(row)
         try:
-            parsed.append(_parse_row(row, _active_prefix_rules(prefix_registry), voltage_rules, nominal))
+            normalized = _parse_row(row, _active_prefix_rules(prefix_registry), voltage_rules, nominal)
+            normalized["source_row_ids"] = [rid]
+            normalized["source_rows"] = [{"row_id": rid, "raw_model": original.get("raw_model", original.get("model")), "quantity": str(original.get("quantity"))}]
+            normalized["rule_trace"].append({"rule_id": "SRC-001", "applied": True, "source_row_id": rid, "source_fingerprint": canonical_fingerprint(original)})
+            normalized["rule_trace"].extend([{"rule_id": p.get("patch_id") or "AUTHORIZED-PATCH", "authorization_ref": p["authorization_ref"], "applied": True} for p in patch_events[rid]])
+            findings.extend(validate_color_phase(normalized))
+            findings.extend(validate_color_segments(normalized))
+            twisted_rows, twisted_findings = apply_twisted_pair(normalized)
+            findings.extend(twisted_findings)
+            for twisted in twisted_rows:
+                findings.extend(validate_ryjsp(twisted["model"]))
+                byj_rows, byj_findings = expand_byj_circuit(twisted)
+                findings.extend(byj_findings)
+                parsed.extend(byj_rows)
         except PipelineError as exc:
-            findings.append({"row_id": str(row.get("row_id", "")), "severity": "HOLD", "message": str(exc)})
+            findings.append({"row_id": rid, "severity": "HOLD", "message": str(exc)})
+    npe_audit = validate_npe_pen(parsed)
+    findings.extend(npe_audit["findings"])
     if findings:
-        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": findings, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
+        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": findings, "audits": {"npe_pen": npe_audit}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
     grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
     for row in parsed:
         key = (row["model"], row["unit"], row["remark"])
@@ -249,6 +292,13 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]]) -> di
         grouped[key]["source_row_ids"].append(row["row_id"])
     aggregate = sorted(grouped.values(), key=lambda x: (x["family"], x["model"], x["unit"], x["remark"]))
     audit = _independent_audit(parsed, aggregate)
+    source_fingerprint = canonical_fingerprint(source_rows)
+    rule_asset_fingerprints = {k: {"version": v["registry_version"], "git_blob_sha": v["registry_hash"]} for k, v in current.items()}
+    provenance = []
+    for row in parsed:
+        source_id = str(row.get("row_id", ""))
+        source = next((x for x in patched_sources if str(x.get("row_id", "")) == source_id), {})
+        provenance.append(build_row_provenance(source, row, rule_asset_fingerprints, patch_events.get(source_id, [])))
     if audit:
         return {"status": "BLOCK", "tsv": None, "rows": parsed, "aggregate": aggregate, "findings": [{"severity": "BLOCK", "message": x} for x in audit]}
     lines = ["型号\t单位\t数量\t\t备注"]
@@ -258,6 +308,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]]) -> di
     return {
         "status": "PASS", "tsv": "\n".join(lines), "rows": parsed,
         "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
-        "findings": [], "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "quantity conservation", "serialized voltage completeness"]},
+        "findings": [], "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "N/PE/PEN auxiliary-core gate", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], "npe_pen": npe_audit},
+        "provenance": {"execution_id": execution_id, "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": (source_metadata or {}).get("sha256", source_fingerprint), "source_row_count": len(source_rows), "rows": provenance, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
         "runtime": {"engine_version": assets["engine_version"], "runtime_manifest": assets["manifest_path"], "rule_assets": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in current.items()}, "inherited_registries": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in inherited.items()}}
     }

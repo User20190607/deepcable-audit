@@ -6,10 +6,16 @@ def canonical_fingerprint(value: Any)->str:
     raw=json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),default=str).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
-def validate_authorized_patch(patch:dict,source_row:dict)->dict:
+def validate_authorized_patch(patch:dict,source_row:dict,decision_events:list[dict]|None=None)->dict:
     required=("authorization_ref","actor","scope","reason","source_row_id","field","new_value")
     missing=[k for k in required if patch.get(k) in (None,"")]
     if missing: return {"status":"BLOCK","code":"PATCH_AUTHORIZATION_INCOMPLETE","missing":missing}
+    events=decision_events or []
+    event=next((e for e in events if patch["authorization_ref"] in {e.get("event_id"),e.get("event_hash")}),None)
+    if event is None or event.get("decision_status")!="CONFIRMED":
+      return {"status":"BLOCK","code":"PATCH_AUTHORIZATION_NOT_IN_DECISION_LOG"}
+    if str(event.get("actor"))!=str(patch["actor"]) or str(event.get("scope"))!=str(patch["scope"]):
+      return {"status":"BLOCK","code":"PATCH_AUTHORIZATION_ACTOR_OR_SCOPE_MISMATCH"}
     if str(patch["source_row_id"])!=str(source_row.get("row_id")):
       return {"status":"BLOCK","code":"PATCH_SCOPE_ROW_MISMATCH"}
     if patch["scope"] not in {"single-row","current-batch"}:

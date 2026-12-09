@@ -141,6 +141,10 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
     rule = next((x for x in voltage_rules if x["condition"]["family"] == family), None)
     if rule is None:
         raise PipelineError(f"{row.get('row_id', '?')}: no active voltage rule for {family}")
+    grade = re.search(r"(?:^|-)(B1|B2)(?:-|$)", model_after_prefix, re.I)
+    grade_token = grade.group(1).upper() if grade else None
+    spec = re.sub(r"^(?:B1|B2)-", "", spec, flags=re.I)
+    spec = re.sub(r"(?:mm²|mm2|平方)$", "", spec, flags=re.I)
     expected_voltage, voltage_hold = _expected_voltage(family, spec, rule)
     if voltage_hold:
         raise PipelineError(f"{row.get('row_id', '?')}: {voltage_hold}: {raw_model}")
@@ -169,8 +173,6 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
     if family_prefix.startswith(("WDZ", "WDU")) and family in {"BVV", "VV", "RVV", "KVV", "KVVR", "KVVP", "KVVRP"}:
         raise PipelineError(f"{row.get('row_id', '?')}: low-smoke prefix/PVC product conflict")
     # Preserve fire grade markers exactly; never downgrade B1/B2.
-    grade = re.search(r"(?:^|-)(B1|B2)(?:-|$)", model_after_prefix, re.I)
-    grade_token = grade.group(1).upper() if grade else None
     voltage_part = f"-{canonical_voltage}" if canonical_voltage else ""
     canonical = f"{family_prefix}{voltage_part} {spec}".strip()
     if grade_token and f"-{grade_token}" not in canonical:

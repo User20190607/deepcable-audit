@@ -22,6 +22,7 @@ class CurrentRuleAssetsTests(unittest.TestCase):
             ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "registries/v31/product_identity_master_registry.v0.1.0.json", "registry_version", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED", "V31"),
             ("Conductor Nominal Size Registry", "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "V30.1/v30core/rules/conductor_nominal_size_registry.json", "version", "1.0.0", "provisional", "V30.1"),
             ("Auxiliary Core Sizing Registry", "AUXILIARY-CORE-SIZING-REGISTRY", "V30.1/v30core/rules/auxiliary_core_sizing_registry.json", "version", "1.0.0", "user_reference", "V30.1"),
+            ("Voltage Profile Registry", "V31_VOLTAGE_PROFILE_REGISTRY", "registries/v31/voltage_profile_registry.v1.json", "registry_version", "1.0.0", "ACTIVE_INHERITED_RULES_PINNED", "V31"),
         ]
         for name, rid, rel, vf, ver, status, source in specs:
             if name == omit:
@@ -54,9 +55,10 @@ class CurrentRuleAssetsTests(unittest.TestCase):
         temp, root = self.make_repo()
         with temp:
             result = load_current_rule_assets(root)
-            self.assertEqual(len(result["registries"]), 6)
+            self.assertEqual(len(result["registries"]), 7)
             self.assertFalse(result["legacy_fallback_enabled"])
             self.assertFalse(result["registries"]["Low Smoke Product Family Registry"]["production_enabled"])
+            self.assertTrue(result["registries"]["Voltage Profile Registry"]["production_enabled"])
 
     def test_missing_asset_blocks(self):
         temp, root = self.make_repo(omit="Product Identity Master Registry")

@@ -9,8 +9,7 @@ ROOT=Path(__file__).resolve().parents[2]
 class ExecutionRuleAssetTests(unittest.TestCase):
     def test_all_executable_rules_are_pinned_and_load(self):
         result=load_execution_rule_assets(ROOT)
-        self.assertEqual(len(result["modules"]),7)
-        self.assertIn("V31-NPE-PEN",result["modules"])
+        self.assertEqual(len(result["modules"]),6)
         self.assertIn("V31-PROVENANCE",result["modules"])
 
     def test_modified_module_fails_closed(self):

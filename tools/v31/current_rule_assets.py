@@ -178,6 +178,7 @@ def load_current_rule_assets(repo_root: str | Path) -> dict[str, Any]:
         "Product Identity Master Registry",
         "Conductor Nominal Size Registry",
         "Auxiliary Core Sizing Registry",
+        "Voltage Profile Registry",
     }
     if set(loaded) != required:
         raise RuntimeManifestError(

@@ -21,6 +21,7 @@ from tools.v31.twisted_pair_validator import apply_twisted_pair, validate_ryjsp
 from tools.v31.byj_circuit_validator import expand_byj_circuit
 from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments
 from tools.v31.provenance import validate_authorized_patch, build_row_provenance, canonical_fingerprint
+from tools.v31.independent_quality_audit import audit_npe_pen, audit_twisted_pair, audit_byj_expansion
 
 VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
 SIZE_RE = re.compile(r"(?P<count>\d+(?:\.\d+)?)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
@@ -281,8 +282,14 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
             findings.append({"row_id": rid, "severity": "HOLD", "message": str(exc)})
     npe_audit = validate_npe_pen(parsed)
     findings.extend(npe_audit["findings"])
+    independent_findings = (
+        audit_npe_pen(parsed)
+        + audit_twisted_pair(patched_sources, parsed)
+        + audit_byj_expansion(patched_sources, parsed)
+    )
+    findings.extend(independent_findings)
     if findings:
-        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": findings, "audits": {"npe_pen": npe_audit}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
+        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": findings, "audits": {"npe_pen": npe_audit, "independent_findings": independent_findings}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
     grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
     for row in parsed:
         key = (row["model"], row["unit"], row["remark"])
@@ -293,6 +300,13 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     aggregate = sorted(grouped.values(), key=lambda x: (x["family"], x["model"], x["unit"], x["remark"]))
     audit = _independent_audit(parsed, aggregate)
     source_fingerprint = canonical_fingerprint(source_rows)
+    source_path = (source_metadata or {}).get("path")
+    if source_path:
+        import hashlib
+        source_bytes = Path(source_path).read_bytes()
+        source_sha256 = hashlib.sha256(source_bytes).hexdigest()
+    else:
+        source_sha256 = source_fingerprint
     rule_asset_fingerprints = {k: {"version": v["registry_version"], "git_blob_sha": v["registry_hash"]} for k, v in current.items()}
     provenance = []
     for row in parsed:
@@ -309,6 +323,6 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
         "status": "PASS", "tsv": "\n".join(lines), "rows": parsed,
         "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
         "findings": [], "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "N/PE/PEN auxiliary-core gate", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], "npe_pen": npe_audit},
-        "provenance": {"execution_id": execution_id, "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": (source_metadata or {}).get("sha256", source_fingerprint), "source_row_count": len(source_rows), "rows": provenance, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
+        "provenance": {"execution_id": execution_id, "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": source_sha256, "source_row_count": len(source_rows), "rows": provenance, "input_fingerprint": source_fingerprint, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
         "runtime": {"engine_version": assets["engine_version"], "runtime_manifest": assets["manifest_path"], "rule_assets": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in current.items()}, "inherited_registries": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in inherited.items()}}
     }

@@ -1,0 +1,1071 @@
+{
+  "registry_id": "V31_VOLTAGE_PROFILE_REGISTRY",
+  "registry_version": "1.0.0",
+  "status": "ACTIVE_INHERITED_RULES_PINNED",
+  "source": {
+    "source_version": "V30.1",
+    "source_path": "V30.1/v30core/rules/registry.json",
+    "source_rulebook_id": "V30.1-CANONICAL",
+    "source_rulebook_version": "1.0.0",
+    "inheritance": "Explicitly pinned projection of active voltage-domain rules only; V31 owns runtime execution."
+  },
+  "rule_count": 32,
+  "rules": [
+    {
+      "rule_id": "VOLT-RVV-300-500",
+      "name": "Voltage profile: RVV",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RVV",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/500V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RVV"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYJY-300-500",
+      "name": "Voltage profile: RYJY",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYJY",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/500V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYJY"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYY-300-500",
+      "name": "Voltage profile: RYY",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYY",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/500V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYY"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-JHS-300-500",
+      "name": "Voltage profile: JHS",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "JHS",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/500V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "JHS"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RVVP-300-300",
+      "name": "Voltage profile: RVVP",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RVVP",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RVVP"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RVSP-300-300",
+      "name": "Voltage profile: RVSP",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RVSP",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RVSP"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYYP-300-300",
+      "name": "Voltage profile: RYYP",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYYP",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYYP"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYJYP-300-300",
+      "name": "Voltage profile: RYJYP",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYJYP",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYJYP"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYJSP-300-300",
+      "name": "Voltage profile: RYJSP",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYJSP",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYJSP"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RVS-300-300",
+      "name": "Voltage profile: RVS",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RVS",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RVS"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-N-RVS-300-300",
+      "name": "Voltage profile: N-RVS",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "N-RVS",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "N-RVS"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYJS-300-300",
+      "name": "Voltage profile: RYJS",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYJS",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYJS"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYS-300-300",
+      "name": "Voltage profile: RYS",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYS",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYS"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYSP-300-300",
+      "name": "Voltage profile: RYSP",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYSP",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYSP"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RVVSP-300-300",
+      "name": "Voltage profile: RVVSP",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RVVSP",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RVVSP"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYYSP-300-300",
+      "name": "Voltage profile: RYYSP",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYYSP",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/300V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYYSP"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-BVV-300-500",
+      "name": "Voltage profile: BVV",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BVV",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/500V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "BVV"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-BLVV-300-500",
+      "name": "Voltage profile: BLVV",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BLVV",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/500V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "BLVV"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-BVR-450-750",
+      "name": "Voltage profile: BVR",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BVR",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "450/750V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_bvr_and_byjr_are_always_450_750"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "BVR"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-BYJR-450-750",
+      "name": "Voltage profile: BYJR",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BYJR",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "450/750V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_bvr_and_byjr_are_always_450_750"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "BYJR"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-BV-SECTION",
+      "name": "Voltage profile: BV",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BV",
+        "kind": "SECTION"
+      },
+      "constraint": {
+        "expected": "section thresholds"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_byj_threshold_boundaries"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "BV"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-BYJ-SECTION",
+      "name": "Voltage profile: BYJ",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BYJ",
+        "kind": "SECTION"
+      },
+      "constraint": {
+        "expected": "section thresholds"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_byj_threshold_boundaries"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "BYJ"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-BYR-SECTION",
+      "name": "Voltage profile: BYR",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BYR",
+        "kind": "SECTION"
+      },
+      "constraint": {
+        "expected": "section thresholds"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_byr_and_byjs_follow_m4_threshold"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "BYR"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-BYJS-SECTION",
+      "name": "Voltage profile: BYJS",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BYJS",
+        "kind": "SECTION"
+      },
+      "constraint": {
+        "expected": "section thresholds"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_byr_and_byjs_follow_m4_threshold"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "BYJS"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RV-SECTION",
+      "name": "Voltage profile: RV",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RV",
+        "kind": "RV_SECTION"
+      },
+      "constraint": {
+        "expected": "<1.5:300/500V; >=1.5:450/750V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_rv_uses_strict_1_5_boundary"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RV"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-RYJ-SECTION",
+      "name": "Voltage profile: RYJ",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "RYJ",
+        "kind": "SECTION"
+      },
+      "constraint": {
+        "expected": "section thresholds"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_byj_threshold_boundaries"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "RYJ"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-CONTROL-450-750",
+      "name": "Voltage profile: CONTROL",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "CONTROL",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "450/750V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "CONTROL"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-COMPUTER-300-500",
+      "name": "Voltage profile: COMPUTER",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "COMPUTER",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "300/500V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "COMPUTER"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-PV1F-DC1500",
+      "name": "Voltage profile: PV1-F",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "PV1-F",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "DC1500V"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "PV1-F"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-POWER-LV",
+      "name": "Voltage profile: POWER",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "POWER",
+        "kind": "POWER"
+      },
+      "constraint": {
+        "expected": "0.6/1kV when section >=1.5"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_power_small_section_holds"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "POWER"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-MINERAL-LV",
+      "name": "Voltage profile: MINERAL",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "MINERAL",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "0.6/1kV"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_prompt_locked_families"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "MINERAL"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-NOT-APPLICABLE",
+      "name": "Voltage profile: NO_POWER_VOLTAGE",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "USER_CONFIRMED",
+      "scope": "global",
+      "severity": "INFO",
+      "condition": {
+        "family": "NO_POWER_VOLTAGE",
+        "kind": "NONE"
+      },
+      "constraint": {
+        "expected": "no power-cable voltage insertion"
+      },
+      "source": {
+        "type": "repository_rule_source",
+        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+      },
+      "tests": [
+        "test_voltage_matrix.py::test_weak_current_does_not_receive_power_voltage"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "v30core.validation.voltage_matrix",
+        "symbol": "PRODUCT_RULES",
+        "key": "NO_POWER_VOLTAGE"
+      },
+      "independent_runtime": {
+        "module": "v30core.validation.voltage_independent_validator",
+        "symbol": "validate_voltage_completeness_independently"
+      }
+    }
+  ]
+}

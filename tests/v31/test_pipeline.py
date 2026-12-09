@@ -16,7 +16,7 @@ class V31EndToEndPipelineTests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS", result.get("findings"))
         self.assertIn("RVV-300/500V 4×2.5", result["tsv"])
         self.assertIn("RVV-300/500V 4×0.75", result["tsv"])
-        self.assertIn("BVR-450/750V 2.5", result["tsv"])
+        self.assertIn("BVR-450/750V 1×2.5", result["tsv"])
         self.assertEqual(len(result["aggregate"]), 3)
         self.assertEqual(result["audit"]["status"], "PASS")
 

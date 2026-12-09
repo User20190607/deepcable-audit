@@ -90,7 +90,7 @@ def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]
     rest = re.sub(r"^(?:B1|B2)-", "", rest)
     families = {x["condition"]["family"] for x in voltage_rules}
     tokens: dict[str, tuple[str, ...]] = {
-        "POWER": ("YJV22", "YJLV", "YJLY", "YJV", "YJY", "VV", "YY"),
+        "POWER": ("YJY23", "YJY22", "YJV22", "YJLV", "YJLY", "YJV", "YJY", "VV", "YY"),
         "CONTROL": ("KVVRP", "KVVR", "KVVP", "KVV", "KYJYP", "KYJY", "KYYP", "KYY"),
         "COMPUTER": ("DJYPVP", "DJYJPV", "DJYPV", "DJYYP", "DJYVP"),
         "MINERAL": ("BTTZ", "BTTRZ", "BBTRZ", "YTTWY", "YTTW", "NG-A"),
@@ -321,7 +321,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
         provenance.append(build_row_provenance(source, row, rule_asset_fingerprints, patch_events.get(source_id, [])))
     if audit:
         return {"status": "BLOCK", "tsv": None, "rows": parsed, "aggregate": aggregate, "findings": [{"severity": "BLOCK", "message": x} for x in audit]}
-    lines = ["型号\t单位\t数量\t\t备注"]
+    lines: list[str] = []
     for row in aggregate:
         qty = format(row["quantity"], "f")
         lines.append(f"{row['model']}\t{row['unit']}\t{qty}\t\t{row['remark']}")

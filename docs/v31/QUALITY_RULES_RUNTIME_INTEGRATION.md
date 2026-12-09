@@ -14,14 +14,12 @@ Status: implemented on \`fix/v31-version-locked-runtime\`; CI acceptance require
 
 ## Mandatory orchestration
 
-\`tools/v31/pipeline.py\` invokes the validators before aggregation and TSV release. Independent checks in \`tools/v31/independent_quality_audit.py\` independently reconstruct N/PE/PEN, RYJS quantity factors and BYJ expansion. HOLD/BLOCK suppresses TSV; WARN is retained in the audit report.
+\`tools/v31/pipeline.py\` invokes the validators before aggregation and TSV release. Independent checks in \`tools/v31/independent_quality_audit.py\` independently reconstruct RYJS quantity factors and BYJ expansion. HOLD/BLOCK suppresses TSV; WARN is retained in the audit report.
 
 Executable modules are pinned by \`registries/v31/execution_rule_manifest.v1.json\`; \`tools/v31/execution_rule_assets.py\` verifies exact Git blob hashes before processing. A changed, missing or uncommitted pinned module fails closed.
 
 ## Known boundaries
 
-- True PEN is deliberately not declared compliant. Dedicated PEN criteria must be sourced from the applicable current standard and project design evidence before this gate can PASS.
-- The N/PE auxiliary sizing table is a user-confirmed common-pairing reference. It is not a statutory pass/fail table.
 - Colour assignment is performed only from explicit source colours; it does not infer missing phases from a circuit label.
 - The BYJ expansion currently targets explicit 3×S input notation. Ambiguous multi-segment or role-labelled forms remain for review.
 - Source SHA-256 is computed from the actual file when \`source_metadata.path\` is supplied; otherwise it is a canonical JSON fingerprint of the supplied source rows and is labelled accordingly.

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/User20190607/deepcable-audit/blob/fix/v31-version-locked-runtime/schemas/v31/agent_handoff.schema.json",
+  "title": "IEC Cable Agent Handoff Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "handoff_id",
+    "task_id",
+    "from_role",
+    "to_role",
+    "created_at",
+    "status",
+    "input_snapshot",
+    "deliverable",
+    "evidence_refs",
+    "decisions",
+    "assumptions",
+    "unresolved_issues",
+    "required_action",
+    "database_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "handoff_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "READY_FOR_REVIEW",
+        "NEEDS_REVISION",
+        "ACCEPTED",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "COMPLETED",
+        "CLOSED"
+      ]
+    },
+    "input_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "source_refs"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "frozen_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "deliverable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "artifact_refs"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "result_status": {
+          "enum": [
+            "PASS",
+            "PASS_WITH_WARNINGS",
+            "HOLD",
+            "FAIL",
+            "DATA_REVIEW_REQUIRED",
+            "SOURCE_UNVERIFIED"
+          ]
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "statement",
+          "status"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "CONFIRMED",
+              "INFERENCE",
+              "PENDING",
+              "REJECTED"
+            ]
+          },
+          "source_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "database_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "role_registry_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema_version_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent_handoff_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accepted_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accepted_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  }
+}

@@ -8,7 +8,7 @@
     {
       "module_id": "V31-PIPELINE",
       "path": "tools/v31/pipeline.py",
-      "expected_git_blob_sha": "be7cb71a4487978b3e6a32fe2992271116954397"
+      "expected_git_blob_sha": "0f79d715ac78be8b91b592ea363bd3a2ba1937ce"
     },
     {
       "module_id": "V31-NPE-PEN",
@@ -38,7 +38,7 @@
     {
       "module_id": "V31-INDEPENDENT-AUDIT",
       "path": "tools/v31/independent_quality_audit.py",
-      "expected_git_blob_sha": "f3fef4565c5755ff63299159da0186d653da6d2e"
+      "expected_git_blob_sha": "23b96106fcba1f02c6c812fbc4931b52dd00da33"
     }
   ]
 }

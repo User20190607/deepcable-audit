@@ -11,6 +11,39 @@ from typing import Any
 RUNTIME_MANIFEST = Path("registries/v31/runtime_manifest.v1.json")
 ENGINE_VERSION = "31.0.0"
 
+EXPECTED_ASSETS = {
+    "Combustion Prefix Mapping Registry": (
+        "COMBUSTION_PREFIX_MAPPING_REGISTRY", "V31",
+        "registries/v31/combustion_prefix_mapping_registry.v1.json",
+        "registry_version", "1.1.1", "ACTIVE_USER_AUTHORIZED_RULESET",
+    ),
+    "Flexible Cable Type Designation Registry": (
+        "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "V31",
+        "registries/v31/flexible_cable_type_designation_registry.v0.1.0.json",
+        "registry_version", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED",
+    ),
+    "Low Smoke Product Family Registry": (
+        "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "V31",
+        "registries/v31/low_smoke_product_family_registry.v1.json",
+        "registry_version", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED",
+    ),
+    "Product Identity Master Registry": (
+        "PRODUCT_IDENTITY_MASTER_REGISTRY", "V31",
+        "registries/v31/product_identity_master_registry.v0.1.0.json",
+        "registry_version", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
+    ),
+    "Conductor Nominal Size Registry": (
+        "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "V30.1",
+        "V30.1/v30core/rules/conductor_nominal_size_registry.json",
+        "version", "1.0.0", "provisional",
+    ),
+    "Auxiliary Core Sizing Registry": (
+        "AUXILIARY-CORE-SIZING-REGISTRY", "V30.1",
+        "V30.1/v30core/rules/auxiliary_core_sizing_registry.json",
+        "version", "1.0.0", "user_reference",
+    ),
+}
+
 
 class RuntimeManifestError(RuntimeError):
     """The V31 runtime cannot prove it loaded its pinned rule assets."""
@@ -82,6 +115,15 @@ def load_current_rule_assets(repo_root: str | Path) -> dict[str, Any]:
 
         if name in loaded or rel in paths:
             raise RuntimeManifestError(f"Duplicate registry name or path: {name!r}, {rel!r}")
+        expected = EXPECTED_ASSETS.get(name)
+        actual_binding = (
+            expected_id, entry.get("source_version"), rel,
+            version_field, str(expected_version), expected_status,
+        )
+        if expected is None or actual_binding != expected:
+            raise RuntimeManifestError(
+                f"Forbidden V31 rule source binding for {name}: {actual_binding!r}"
+            )
         paths.add(rel)
         path = (root / rel).resolve()
         if root not in path.parents:

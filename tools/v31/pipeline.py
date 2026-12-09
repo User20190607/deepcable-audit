@@ -22,6 +22,7 @@ from tools.v31.byj_circuit_validator import expand_byj_circuit
 from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments
 from tools.v31.provenance import validate_authorized_patch, build_row_provenance, canonical_fingerprint
 from tools.v31.independent_quality_audit import audit_npe_pen, audit_twisted_pair, audit_byj_expansion
+from tools.v31.execution_rule_assets import load_execution_rule_assets
 
 VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
 SIZE_RE = re.compile(r"(?P<count>\d+(?:\.\d+)?)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
@@ -233,6 +234,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     if not source_rows:
         raise PipelineError("empty source batch")
     assets = load_current_rule_assets(repo_root)
+    execution_assets = load_execution_rule_assets(repo_root)
     current = assets["registries"]
     inherited = load_inherited_registries(repo_root)
     prefix_registry = current["Combustion Prefix Mapping Registry"]["data"]
@@ -325,6 +327,6 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
         "status": "PASS", "tsv": "\n".join(lines), "rows": parsed,
         "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
         "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "N/PE/PEN auxiliary-core gate", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], "npe_pen": npe_audit},
-        "provenance": {"execution_id": execution_id, "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": source_sha256, "source_row_count": len(source_rows), "rows": provenance, "input_fingerprint": source_fingerprint, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
+        "provenance": {"execution_id": execution_id, "execution_rule_manifest_version": execution_assets["manifest_version"], "execution_rule_modules": execution_assets["modules"], "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": source_sha256, "source_row_count": len(source_rows), "rows": provenance, "input_fingerprint": source_fingerprint, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
         "runtime": {"engine_version": assets["engine_version"], "runtime_manifest": assets["manifest_path"], "rule_assets": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in current.items()}, "inherited_registries": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in inherited.items()}}
     }

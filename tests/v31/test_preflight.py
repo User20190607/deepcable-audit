@@ -60,27 +60,54 @@ class PreflightTests(unittest.TestCase):
                 "Conductor Nominal Size Registry",
                 "CONDUCTOR-NOMINAL-SIZE-REGISTRY",
                 "conductor_nominal_size_registry.json",
-                {"registry_id": "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "version": "1.0.0", "values_mm2": ["25", "50"]},
+                {"registry_id": "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "version": "1.0.0", "status": "provisional", "values_mm2": ["25", "50"]},
             ),
             (
                 "Auxiliary Core Sizing Registry",
                 "AUXILIARY-CORE-SIZING-REGISTRY",
                 "auxiliary_core_sizing_registry.json",
-                {"registry_id": "AUXILIARY-CORE-SIZING-REGISTRY", "version": "1.0.0", "structures": [], "entries": []},
+                {"registry_id": "AUXILIARY-CORE-SIZING-REGISTRY", "version": "1.0.0", "status": "user_reference", "structures": [], "entries": []},
             ),
         ]
+        runtime_entries = []
         for name, registry_id, filename, data in fixtures:
-            raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
             relative = f"V30.1/v30core/rules/{filename}"
             (self.root / relative).write_bytes(raw)
+            blob = git_blob_sha(raw)
             entries.append({
                 "registry_name": name,
                 "registry_id": registry_id,
                 "source_ref": "V30.1",
                 "source_path": relative,
                 "registry_version": "1.0.0",
-                "expected_git_blob_sha": git_blob_sha(raw),
+                "expected_git_blob_sha": blob,
             })
+            runtime_entries.append({
+                "registry_name": name, "registry_id": registry_id,
+                "source_version": "V30.1", "source_path": relative,
+                "version_field": "version", "registry_version": "1.0.0",
+                "expected_status": data["status"], "expected_git_blob_sha": blob,
+            })
+
+        native = [
+            ("Combustion Prefix Mapping Registry", "COMBUSTION_PREFIX_MAPPING_REGISTRY", "a.json", "1.1.1", "ACTIVE_USER_AUTHORIZED_RULESET"),
+            ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "b.json", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED"),
+            ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "c.json", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED"),
+            ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "d.json", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED"),
+        ]
+        for name, registry_id, filename, version, status in native:
+            relative = f"registries/v31/{filename}"
+            data = {"registry_id": registry_id, "registry_version": version, "status": status}
+            raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+            (self.root / relative).write_bytes(raw)
+            runtime_entries.append({
+                "registry_name": name, "registry_id": registry_id,
+                "source_version": "V31", "source_path": relative,
+                "version_field": "registry_version", "registry_version": version,
+                "expected_status": status, "expected_git_blob_sha": git_blob_sha(raw),
+            })
+
         manifest = {
             "manifest_id": "TEST",
             "manifest_version": "1.0.0",
@@ -89,6 +116,17 @@ class PreflightTests(unittest.TestCase):
         }
         self.registry_manifest = self.root / "registries" / "v31" / "inherited_registry_manifest.v1.json"
         self.registry_manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        runtime_manifest = {
+            "manifest_id": "V31_CURRENT_RUNTIME_RULE_MANIFEST",
+            "manifest_version": "1.0.0",
+            "engine_version": "31.0.0",
+            "status": "ACTIVE",
+            "registries": runtime_entries,
+        }
+        (self.root / "registries" / "v31" / "runtime_manifest.v1.json").write_text(
+            json.dumps(runtime_manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
 
     def source_sha(self):
         return sha256(self.source.read_bytes())
@@ -142,7 +180,7 @@ class PreflightTests(unittest.TestCase):
         self.assertFalse(result.stopped_early)
         self.assertEqual(result.to_dict()["checks"][0]["check_id"], "ENV-001")
         step_ids = [step.step_id for step in result.steps]
-        self.assertIn("REGISTRY-INHERITANCE", step_ids)
+        self.assertIn("V31-RULE-ASSET-LOCK", step_ids)
         self.assertIn("SCRIPTS-SYNTAX", step_ids)
         self.assertIn("OUTPUT-WRITABLE", step_ids)
         self.assertEqual(len(result.input_fingerprint), 64)
@@ -151,6 +189,14 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(document["status"], "PASS")
         self.assertIn("steps", document)
         self.assert_no_downstream()
+
+    def test_missing_v31_native_registry_blocks_before_output(self):
+        (self.root / "registries" / "v31" / "d.json").unlink()
+        result = run_preflight(self.make_config(), self.root)
+        self.assertEqual(result.status, "BLOCK")
+        self.assertEqual(result.failure_items[0]["code"], "V31_RULE_ASSET_LOCK_FAILED")
+        self.assertTrue(result.stopped_early)
+        self.assertFalse((self.root / "outputs" / "run").exists())
 
     def test_hash_mismatch_fails_fast_before_output(self):
         mapping = self.config_mapping()

@@ -15,7 +15,7 @@ EXPECTED_ASSETS = {
     "Combustion Prefix Mapping Registry": (
         "COMBUSTION_PREFIX_MAPPING_REGISTRY", "V31",
         "registries/v31/combustion_prefix_mapping_registry.v1.json",
-        "registry_version", "1.2.0", "ACTIVE_USER_AUTHORIZED_RULESET",
+        "registry_version", "1.2.1", "ACTIVE_USER_AUTHORIZED_RULESET",
     ),
     "Flexible Cable Type Designation Registry": (
         "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "V31",

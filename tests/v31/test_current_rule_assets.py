@@ -20,7 +20,7 @@ class CurrentRuleAssetsTests(unittest.TestCase):
             ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "registries/v31/flexible_cable_type_designation_registry.v0.1.0.json", "registry_version", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED", "V31"),
             ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "registries/v31/low_smoke_product_family_registry.v1.json", "registry_version", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED", "V31"),
             ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "registries/v31/product_identity_master_registry.v0.1.0.json", "registry_version", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED", "V31"),
-            ("Conductor Nominal Size Registry", "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "V30.1/v30core/rules/conductor_nominal_size_registry.json", "version", "1.0.0", "ACTIVE", "V30.1"),
+            ("Conductor Nominal Size Registry", "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "V30.1/v30core/rules/conductor_nominal_size_registry.json", "version", "1.0.0", "provisional", "V30.1"),
             ("Auxiliary Core Sizing Registry", "AUXILIARY-CORE-SIZING-REGISTRY", "V30.1/v30core/rules/auxiliary_core_sizing_registry.json", "version", "1.0.0", "ACTIVE", "V30.1"),
         ]
         for name, rid, rel, vf, ver, status, source in specs:

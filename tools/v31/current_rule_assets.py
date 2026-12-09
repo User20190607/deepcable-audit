@@ -32,7 +32,7 @@ def _git_blob_sha(root: Path, path: Path, raw: bytes) -> str:
     except (OSError, subprocess.SubprocessError, UnicodeDecodeError):
         pass
     normalized = raw.replace(b"\r\n", b"\n")
-    return hashlib.sha1(f"blob {len(normalized)}\\0".encode("ascii") + normalized).hexdigest()
+    return hashlib.sha1(f"blob {len(normalized)}\0".encode("ascii") + normalized).hexdigest()
 
 
 def load_current_rule_assets(repo_root: str | Path) -> dict[str, Any]:

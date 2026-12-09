@@ -1,0 +1,259 @@
+"""V31 end-to-end deterministic cable-list execution.
+
+The runtime is deliberately fail-closed: it loads only the pinned V31 manifest,
+executes active prefix and voltage rules, validates nominal sections, preserves
+units/quantities, aggregates only identical canonical keys, independently
+reconciles serialized output, and emits TSV only when every release gate passes.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from typing import Any
+
+from tools.v31.current_rule_assets import load_current_rule_assets
+from tools.v31.inherited_registry_loader import load_inherited_registries
+
+VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
+SIZE_RE = re.compile(r"(?P<count>\d+(?:\.\d+)?)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
+PAIR_RE = re.compile(r"(?P<count>\d+)\s*[×xX*]\s*2\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
+SUPPORTED_UNITS = {"m", "米", "M", "PCS", "pcs", "卷", "根", "套", "个"}
+
+class PipelineError(RuntimeError):
+    pass
+
+def _decimal(value: Any) -> Decimal:
+    try:
+        number = Decimal(str(value))
+    except (InvalidOperation, ValueError) as exc:
+        raise PipelineError(f"invalid Decimal quantity/section: {value!r}") from exc
+    if not number.is_finite():
+        raise PipelineError(f"non-finite Decimal value: {value!r}")
+    return number
+
+def _normalise_voltage(value: str) -> str:
+    value = re.sub(r"\s+", "", value).upper()
+    if value.startswith("DC"):
+        return "DC" + value[2:].replace("V", "") + "V"
+    if value.endswith("KV"):
+        return value[:-2] + "kV"
+    return value
+
+def _active_prefix_rules(registry: dict[str, Any]) -> list[dict[str, Any]]:
+    return [x for x in registry.get("rules", []) if x.get("status") == "ACTIVE"]
+
+def _apply_prefix_mapping(model: str, rules: list[dict[str, Any]]) -> tuple[str, list[str]]:
+    value = model.strip().replace("＊", "*")
+    trace: list[str] = []
+    # Exact product-family rules are evaluated before generic prefix aliases.
+    ordered = sorted(rules, key=lambda x: len(str(x.get("source_model_prefix", x.get("source_prefix", "")))), reverse=True)
+    for rule in ordered:
+        source = rule.get("source_model_prefix")
+        target = rule.get("canonical_model_prefix")
+        if source and target and value.startswith(source + "-"):
+            value = target + value[len(source):]
+            trace.append(str(rule["rule_id"]))
+            break
+        source = rule.get("source_prefix")
+        target = rule.get("canonical_prefix")
+        if source and target and value.startswith(source + "-"):
+            value = target + value[len(source):]
+            trace.append(str(rule["rule_id"]))
+            break
+    return value, trace
+
+def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]]) -> tuple[str | None, str, str | None]:
+    value = model.strip()
+    vm = VOLTAGE_RE.search(value)
+    explicit_voltage = _normalise_voltage(vm.group(0)) if vm else None
+    without_voltage = VOLTAGE_RE.sub("", value).strip(" -")
+    compact = re.sub(r"\s+", "", without_voltage).replace("＊", "*").replace("X", "×").replace("x", "×")
+    # Prefix and product code are separate. Do not delete B1/B2 or combustion grades.
+    prefixes = ("WDZBN", "WDZCN", "WDZAN", "WDZN", "WDZB", "WDZC", "WDZA", "WDZ", "WDU", "ZAN", "ZB", "ZC", "ZA", "NH", "N")
+    prefix = ""
+    rest = compact
+    for candidate in prefixes:
+        if rest.startswith(candidate + "-"):
+            prefix = candidate + "-"
+            rest = rest[len(candidate) + 1:]
+            break
+    rest = re.sub(r"^(?:B1|B2)-", "", rest)
+    families = {x["condition"]["family"] for x in voltage_rules}
+    tokens: dict[str, tuple[str, ...]] = {
+        "POWER": ("YJV22", "YJLV", "YJLY", "YJV", "YJY", "VV", "YY"),
+        "CONTROL": ("KVVRP", "KVVR", "KVVP", "KVV", "KYJYP", "KYJY", "KYYP", "KYY"),
+        "COMPUTER": ("DJYPVP", "DJYJPV", "DJYPV", "DJYYP", "DJYVP"),
+        "MINERAL": ("BTTZ", "BTTRZ", "BBTRZ", "YTTWY", "YTTW", "NG-A"),
+        "NO_POWER_VOLTAGE": ("CAT6", "CAT5E"),
+    }
+    candidates = set(families) - set(tokens)
+    candidates.update(token for group in tokens.values() for token in group)
+    for token in sorted(candidates, key=len, reverse=True):
+        if rest.startswith(token) and (len(rest) == len(token) or rest[len(token)] in "-0123456789×"):
+            return token, prefix + token, rest[len(token):].lstrip("- "), explicit_voltage
+    return None, prefix + rest, explicit_voltage
+
+def _sections(spec: str) -> list[Decimal]:
+    if not spec:
+        return []
+    pair = PAIR_RE.search(spec)
+    if pair:
+        return [_decimal(pair.group("size"))]
+    return [_decimal(m.group("size")) for m in SIZE_RE.finditer(spec)]
+
+def _expected_voltage(family: str, spec: str, rule: dict[str, Any]) -> tuple[str | None, str | None]:
+    kind = rule["condition"]["kind"]
+    expected = rule.get("constraint", {}).get("expected")
+    if kind == "NONE":
+        return None, None
+    if kind == "FIXED":
+        return expected, None
+    sections = _sections(spec)
+    if not sections:
+        return None, "VOLTAGE_SECTION_UNRESOLVED"
+    main = sections[0]
+    if kind == "POWER":
+        if main < Decimal("1.5"):
+            return None, "VOLTAGE_POWER_SMALL_SECTION_HOLD"
+        return "0.6/1kV", None
+    if kind == "RV_SECTION":
+        return ("300/500V" if main < Decimal("1.5") else "450/750V"), None
+    if kind == "SECTION":
+        if main <= Decimal("1.0"):
+            return "300/500V", None
+        if main >= Decimal("1.5"):
+            return "450/750V", None
+        return None, "VOLTAGE_THRESHOLD_GAP"
+    return None, "VOLTAGE_RULE_UNRESOLVED"
+
+def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_rules: list[dict[str, Any]], nominal: dict[str, Any]) -> dict[str, Any]:
+    raw_model = str(row.get("raw_model", row.get("model", ""))).strip()
+    if not raw_model:
+        raise PipelineError(f"{row.get('row_id', '?')}: missing model")
+    model_after_prefix, prefix_trace = _apply_prefix_mapping(raw_model, prefix_rules)
+    family, family_prefix, spec, explicit_voltage = _extract_family_and_remainder(model_after_prefix, voltage_rules)
+    if family is None:
+        raise PipelineError(f"{row.get('row_id', '?')}: product family not recognized; HOLD: {raw_model}")
+    rule = next((x for x in voltage_rules if x["condition"]["family"] == family), None)
+    if rule is None:
+        raise PipelineError(f"{row.get('row_id', '?')}: no active voltage rule for {family}")
+    expected_voltage, voltage_hold = _expected_voltage(family, spec, rule)
+    if voltage_hold:
+        raise PipelineError(f"{row.get('row_id', '?')}: {voltage_hold}: {raw_model}")
+    if explicit_voltage and expected_voltage and explicit_voltage.upper() != expected_voltage.upper():
+        raise PipelineError(f"{row.get('row_id', '?')}: voltage mismatch {explicit_voltage} != {expected_voltage}")
+    if expected_voltage is None and explicit_voltage is not None:
+        canonical_voltage = explicit_voltage
+    else:
+        canonical_voltage = expected_voltage
+    if family == "NO_POWER_VOLTAGE":
+        canonical_voltage = None
+    sections = _sections(spec)
+    if not sections:
+        # A single-core notation such as BVR-2.5 is allowed only when the size is explicit.
+        m = re.search(r"(?:^|[-×])(\d+(?:\.\d+)?)(?:mm²|平方)?$", spec)
+        if m:
+            sections = [_decimal(m.group(1))]
+    if not sections:
+        raise PipelineError(f"{row.get('row_id', '?')}: conductor section unresolved: {raw_model}")
+    allowed = {_decimal(x) for x in nominal["values_mm2"]}
+    invalid = [str(x) for x in sections if x not in allowed]
+    if invalid:
+        raise PipelineError(f"{row.get('row_id', '?')}: nominal section not registered: {invalid}")
+    # WDZ/WDZB/WDZA are low-smoke prefixes and must not be combined with PVC V-family.
+    if family_prefix.startswith(("WDZ", "WDU")) and family in {"BVV", "VV", "RVV", "KVV", "KVVR", "KVVP", "KVVRP"}:
+        raise PipelineError(f"{row.get('row_id', '?')}: low-smoke prefix/PVC product conflict")
+    # Preserve fire grade markers exactly; never downgrade B1/B2.
+    grade = re.search(r"(?:^|-)(B1|B2)(?:-|$)", model_after_prefix, re.I)
+    grade_token = grade.group(1).upper() if grade else None
+    voltage_part = f"-{canonical_voltage}" if canonical_voltage else ""
+    canonical = f"{family_prefix}{voltage_part} {spec}".strip()
+    if grade_token and f"-{grade_token}" not in canonical:
+        canonical = canonical.replace(voltage_part, f"-{grade_token}{voltage_part}", 1) if voltage_part else canonical.replace(family_prefix, f"{family_prefix}{grade_token}-", 1)
+    quantity = _decimal(row.get("quantity"))
+    if quantity < 0:
+        raise PipelineError(f"{row.get('row_id', '?')}: negative quantity")
+    unit = str(row.get("unit", "")).strip()
+    if unit not in SUPPORTED_UNITS:
+        raise PipelineError(f"{row.get('row_id', '?')}: unsupported or missing unit {unit!r}")
+    remark = str(row.get("remark", "")).strip()
+    return {
+        "row_id": str(row.get("row_id", "")),
+        "raw_model": raw_model,
+        "model": canonical,
+        "family": family,
+        "voltage": canonical_voltage,
+        "quantity": quantity,
+        "unit": "m" if unit in {"m", "米", "M"} else unit,
+        "remark": remark,
+        "prefix_rule_ids": prefix_trace,
+        "voltage_rule_id": rule["rule_id"],
+        "section_values": [str(x) for x in sections],
+    }
+
+def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any]]) -> list[str]:
+    issues: list[str] = []
+    source_total: dict[tuple[str, str, str], Decimal] = defaultdict(Decimal)
+    output_total: dict[tuple[str, str, str], Decimal] = defaultdict(Decimal)
+    for row in rows:
+        key = (row["model"], row["unit"], row["remark"])
+        source_total[key] += row["quantity"]
+    for row in aggregate:
+        key = (row["model"], row["unit"], row["remark"])
+        output_total[key] += _decimal(row["quantity"])
+    if source_total != output_total:
+        issues.append("INDEPENDENT_QUANTITY_CONSERVATION_FAILED")
+    for row in aggregate:
+        model = row["model"]
+        if VOLTAGE_RE.search(model) is None and row["family"] != "NO_POWER_VOLTAGE":
+            issues.append(f"INDEPENDENT_VOLTAGE_MISSING:{model}")
+        if not row["voltage_rule_id"]:
+            issues.append(f"INDEPENDENT_VOLTAGE_RULE_MISSING:{model}")
+    return issues
+
+def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Run the full deterministic V31 list pipeline; no TSV on any HOLD/BLOCK."""
+    if not source_rows:
+        raise PipelineError("empty source batch")
+    assets = load_current_rule_assets(repo_root)
+    current = assets["registries"]
+    inherited = load_inherited_registries(repo_root)
+    prefix_registry = current["Combustion Prefix Mapping Registry"]["data"]
+    voltage_registry = current["Voltage Profile Registry"]["data"]
+    voltage_rules = [x for x in voltage_registry["rules"] if x.get("status") == "active"]
+    if len(voltage_rules) != int(voltage_registry["rule_count"]):
+        raise PipelineError("voltage registry active-rule count mismatch")
+    nominal = inherited["Conductor Nominal Size Registry"]["data"]
+    parsed: list[dict[str, Any]] = []
+    findings: list[dict[str, str]] = []
+    for row in source_rows:
+        try:
+            parsed.append(_parse_row(row, _active_prefix_rules(prefix_registry), voltage_rules, nominal))
+        except PipelineError as exc:
+            findings.append({"row_id": str(row.get("row_id", "")), "severity": "HOLD", "message": str(exc)})
+    if findings:
+        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": findings, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
+    grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for row in parsed:
+        key = (row["model"], row["unit"], row["remark"])
+        if key not in grouped:
+            grouped[key] = {**row, "quantity": Decimal("0"), "source_row_ids": []}
+        grouped[key]["quantity"] += row["quantity"]
+        grouped[key]["source_row_ids"].append(row["row_id"])
+    aggregate = sorted(grouped.values(), key=lambda x: (x["family"], x["model"], x["unit"], x["remark"]))
+    audit = _independent_audit(parsed, aggregate)
+    if audit:
+        return {"status": "BLOCK", "tsv": None, "rows": parsed, "aggregate": aggregate, "findings": [{"severity": "BLOCK", "message": x} for x in audit]}
+    lines = ["型号\t单位\t数量\t\t备注"]
+    for row in aggregate:
+        qty = format(row["quantity"], "f")
+        lines.append(f"{row['model']}\t{row['unit']}\t{qty}\t\t{row['remark']}")
+    return {
+        "status": "PASS", "tsv": "\n".join(lines), "rows": parsed,
+        "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
+        "findings": [], "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "quantity conservation", "serialized voltage completeness"]},
+        "runtime": {"engine_version": assets["engine_version"], "runtime_manifest": assets["manifest_path"], "rule_assets": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in current.items()}, "inherited_registries": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in inherited.items()}}
+    }

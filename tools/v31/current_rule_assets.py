@@ -37,6 +37,11 @@ EXPECTED_ASSETS = {
         "V30.1/v30core/rules/conductor_nominal_size_registry.json",
         "version", "1.0.0", "provisional",
     ),
+    "Voltage Profile Registry": (
+        "V31_VOLTAGE_PROFILE_REGISTRY", "V31",
+        "registries/v31/voltage_profile_registry.v1.json",
+        "registry_version", "1.0.0", "ACTIVE_INHERITED_RULES_PINNED",
+    ),
     "Auxiliary Core Sizing Registry": (
         "AUXILIARY-CORE-SIZING-REGISTRY", "V30.1",
         "V30.1/v30core/rules/auxiliary_core_sizing_registry.json",

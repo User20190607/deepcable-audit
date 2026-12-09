@@ -95,6 +95,7 @@ class PreflightTests(unittest.TestCase):
             ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "flexible_cable_type_designation_registry.v0.1.0.json", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED"),
             ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "low_smoke_product_family_registry.v1.json", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED"),
             ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "product_identity_master_registry.v0.1.0.json", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED"),
+            ("Voltage Profile Registry", "V31_VOLTAGE_PROFILE_REGISTRY", "voltage_profile_registry.v1.json", "1.0.0", "ACTIVE_INHERITED_RULES_PINNED"),
         ]
         for name, registry_id, filename, version, status in native:
             relative = f"registries/v31/{filename}"

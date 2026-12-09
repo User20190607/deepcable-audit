@@ -203,7 +203,6 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
         "prefix_rule_ids": prefix_trace,
         "voltage_rule_id": rule["rule_id"],
         "section_values": [str(x) for x in sections],
-        "auxiliary_conductor_roles": row.get("auxiliary_conductor_roles") or row.get("conductor_roles"),
         "conductor_colors": row.get("conductor_colors"),
         "color_segments": row.get("color_segments"),
         "rule_trace": [{"rule_id": x, "applied": True} for x in prefix_trace] + [{"rule_id": rule["rule_id"], "applied": True}],

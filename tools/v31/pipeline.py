@@ -89,11 +89,12 @@ def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]
         "MINERAL": ("BTTZ", "BTTRZ", "BBTRZ", "YTTWY", "YTTW", "NG-A"),
         "NO_POWER_VOLTAGE": ("CAT6", "CAT5E"),
     }
-    candidates = set(families) - set(tokens)
-    candidates.update(token for group in tokens.values() for token in group)
+    token_to_family = {token: family for family, group in tokens.items() for token in group}
+    candidates = (set(families) - set(tokens)) | set(token_to_family)
     for token in sorted(candidates, key=len, reverse=True):
         if rest.startswith(token) and (len(rest) == len(token) or rest[len(token)] in "-0123456789×"):
-            return token, prefix + token, rest[len(token):].lstrip("- "), explicit_voltage
+            family = token_to_family.get(token, token)
+            return family, prefix + token, rest[len(token):].lstrip("- "), explicit_voltage
     return None, prefix + rest, explicit_voltage
 
 def _sections(spec: str) -> list[Decimal]:

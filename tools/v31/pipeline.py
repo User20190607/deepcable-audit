@@ -19,7 +19,7 @@ from tools.v31.inherited_registry_loader import load_inherited_registries
 from tools.v31.npe_pen_validator import validate_npe_pen
 from tools.v31.twisted_pair_validator import apply_twisted_pair, validate_ryjsp
 from tools.v31.byj_circuit_validator import expand_byj_circuit
-from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments
+from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments, allocate_phase_roles
 from tools.v31.provenance import validate_authorized_patch, build_row_provenance, canonical_fingerprint
 from tools.v31.independent_quality_audit import audit_npe_pen, audit_twisted_pair, audit_byj_expansion
 from tools.v31.execution_rule_assets import load_execution_rule_assets
@@ -279,6 +279,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
             normalized["rule_trace"].extend([{"rule_id": p.get("patch_id") or "AUTHORIZED-PATCH", "authorization_ref": p["authorization_ref"], "applied": True} for p in patch_events[rid]])
             findings.extend(validate_color_phase(normalized))
             findings.extend(validate_color_segments(normalized))
+            normalized["conductor_assignments"] = allocate_phase_roles(normalized)
             twisted_rows, twisted_findings = apply_twisted_pair(normalized)
             findings.extend(twisted_findings)
             for twisted in twisted_rows:

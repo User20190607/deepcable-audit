@@ -31,7 +31,7 @@ class CurrentRuleAssetsTests(unittest.TestCase):
             data = {"registry_id": rid, vf: ver, "status": status}
             raw = (json.dumps(data, separators=(",", ":")) + "\n").encode()
             path.write_bytes(raw)
-            sha = hashlib.sha1(f"blob {len(raw)}\\0".encode() + raw).hexdigest()
+            sha = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
             if tamper and name == "Combustion Prefix Mapping Registry":
                 sha = "0" * 40
             entries.append({

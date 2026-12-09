@@ -1,0 +1,38 @@
+import unittest
+from pathlib import Path
+from decimal import Decimal
+
+from tools.v31.pipeline import run_pipeline
+from tools.v31.execution_rule_assets import load_execution_rule_assets
+
+ROOT=Path(__file__).resolve().parents[2]
+
+class ZCBVRBatchExecutionTests(unittest.TestCase):
+    def test_twenty_rows_roll_conversion_voltage_sections_and_colour_aggregation(self):
+        specs=[
+          ("6","黄色",2),("6","绿色",2),("6","红色",2),("6","蓝色",4),
+          ("4","黄色",22),("4","绿色",22),("4","红色",22),("4","蓝色",40),("4","双色",8),
+          ("2.5","黄色",25),("2.5","绿色",25),("2.5","红色",25),("2.5","蓝色",60),("2.5","双色",40),
+          ("1.5","黄色",10),("1.5","绿色",10),("1.5","红色",10),("1.5","蓝色",25),("1.5","双色",60),
+        ]
+        rows=[
+          {"row_id":f"B{i+1:02d}","raw_model":f"ZC-BVR {section}平方","quantity":str(rolls),"unit":"卷","remark":colour}
+          for i,(section,colour,rolls) in enumerate(specs)
+        ]
+        rows.append({"row_id":"R20","raw_model":"ZC-RVV 2×1.0","quantity":"2","unit":"卷","remark":"白色"})
+        result=run_pipeline(ROOT,rows,execution_id="V31-ZCBVR-20261210")
+        self.assertEqual(result["status"],"PASS",result.get("findings"))
+        got={x["model"]:(x["quantity"],x["remark"]) for x in result["aggregate"]}
+        self.assertEqual(got["ZC-BVR-450/750V 1×6"],("1000","黄200绿200红200蓝400"))
+        self.assertEqual(got["ZC-BVR-450/750V 1×4"],("11400","黄2200绿2200红2200蓝4000双800"))
+        self.assertEqual(got["ZC-BVR-450/750V 1×2.5"],("17500","黄2500绿2500红2500蓝6000双4000"))
+        self.assertEqual(got["ZC-BVR-450/750V 1×1.5"],("11500","黄1000绿1000红1000蓝2500双6000"))
+        self.assertEqual(got["ZC-RVV-300/500V 2×1.0"],("200","白200"))
+        self.assertEqual(sum(Decimal(x["quantity"]) for x in result["aggregate"]),Decimal("41600"))
+        self.assertEqual(result["audit"]["status"],"PASS")
+        self.assertEqual(result["provenance"]["source_row_count"],20)
+        self.assertEqual(result["tsv"].splitlines()[0].startswith("ZC-"),True)
+        self.assertNotIn("型号\t单位",result["tsv"])
+
+if __name__=="__main__":
+    unittest.main()

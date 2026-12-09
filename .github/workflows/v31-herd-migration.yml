@@ -1,0 +1,18 @@
+name: V31 HERD migration integrity
+
+on:
+  push:
+    branches:
+      - "migration/v31-herd-regression-20261209"
+  workflow_dispatch:
+
+jobs:
+  herd-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify migrated HERD corpus and provenance
+        run: python -m unittest discover -s tests/v31 -p "test_herd_dataset_integrity.py" -v

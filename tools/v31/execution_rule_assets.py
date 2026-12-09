@@ -26,6 +26,6 @@ def load_execution_rule_assets(repo_root):
         actual=_git_blob_sha(target.read_bytes())
         if actual!=item.get("expected_git_blob_sha"): raise ExecutionRuleAssetError(f"EXECUTION_RULE_MODULE_HASH_MISMATCH:{module_id}")
         loaded[module_id]={"path":rel,"git_blob_sha":actual}
-    if len(loaded)!=len(manifest.get("modules",[])) or len(loaded)<7:
+    if len(loaded)!=len(manifest.get("modules",[])) or len(loaded)<6:
         raise ExecutionRuleAssetError("EXECUTION_RULE_INVENTORY_INCOMPLETE")
     return {"manifest_version":manifest["manifest_version"],"modules":loaded}

@@ -1,9 +1,10 @@
-"""V31 runtime entry point: load inherited registries, execute lookups, then gate."""
+"""V31 runtime entry point: verify the complete V31 rule set before execution."""
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
+from tools.v31.current_rule_assets import load_current_rule_assets
 from tools.v31.inherited_registry_loader import (
     load_inherited_registries,
     validate_auxiliary_cable,
@@ -18,11 +19,13 @@ def run_auxiliary_registry_gate(
     execution_id: str,
     input_fingerprint: str,
 ) -> dict[str, Any]:
-    """Execute both canonical V30.1 registry lookups for every supplied cable.
+    """Execute current V31 asset preflight, then the explicitly inherited lookups.
 
-    A lookup result is aggregated per registry. Missing files/hash mismatch raise
-    RegistryLoadError and must be treated as BLOCK by the caller.
+    All six pinned assets must be present and match the V31 runtime manifest.
+    Only the two explicitly declared V30.1 registries are inherited. No V30.0,
+    beta2, root-level legacy module, or unlisted registry fallback is allowed.
     """
+    current_assets = load_current_rule_assets(repo_root)
     registries = load_inherited_registries(repo_root)
     per_model = [
         validate_auxiliary_cable(registries, model)
@@ -73,17 +76,26 @@ def run_auxiliary_registry_gate(
     gate = validate_registry_execution(task_features, evidence)
     return {
         "gate": gate.to_dict(),
+        "engine_version": current_assets["engine_version"],
+        "runtime_manifest": current_assets["manifest_path"],
+        "loaded_rule_assets": {
+            name: {
+                "version": meta["registry_version"],
+                "hash": meta["registry_hash"],
+                "source_version": meta["source_version"],
+                "source_path": meta["source_path"],
+                "status": meta["status"],
+                "production_enabled": meta["production_enabled"],
+            }
+            for name, meta in current_assets["registries"].items()
+        },
         "registries": {
-            "Auxiliary Core Sizing Registry": {
-                "version": aux_meta["registry_version"],
-                "hash": aux_meta["registry_hash"],
-                "source_path": aux_meta["source_path"],
-            },
-            "Conductor Nominal Size Registry": {
-                "version": nominal_meta["registry_version"],
-                "hash": nominal_meta["registry_hash"],
-                "source_path": nominal_meta["source_path"],
-            },
+            name: {
+                "version": meta["registry_version"],
+                "hash": meta["registry_hash"],
+                "source_path": meta["source_path"],
+            }
+            for name, meta in registries.items()
         },
         "per_model_results": per_model,
         "release_allowed": gate.status == "PASS" and all(

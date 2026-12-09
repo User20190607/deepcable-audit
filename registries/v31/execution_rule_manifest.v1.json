@@ -8,7 +8,7 @@
     {
       "module_id": "V31-PIPELINE",
       "path": "tools/v31/pipeline.py",
-      "expected_git_blob_sha": "2588eb6e1ed311e255768a87cbe2387978b9f0df"
+      "expected_git_blob_sha": "be7cb71a4487978b3e6a32fe2992271116954397"
     },
     {
       "module_id": "V31-NPE-PEN",
@@ -23,17 +23,17 @@
     {
       "module_id": "V31-BYJ-CIRCUIT",
       "path": "tools/v31/byj_circuit_validator.py",
-      "expected_git_blob_sha": "7b7ee5a18adaec3455ee850e6080c8f63d33a06b"
+      "expected_git_blob_sha": "5e14d35763cc1b894c20a399976573eb03021cef"
     },
     {
       "module_id": "V31-COLOR-PHASE",
       "path": "tools/v31/color_phase_validator.py",
-      "expected_git_blob_sha": "49e8dd7561e294eb0c71d28c42b5d0c6115bfafe"
+      "expected_git_blob_sha": "260fe1de84c48b4a3bf7d6cb5464d2ea9912ba47"
     },
     {
       "module_id": "V31-PROVENANCE",
       "path": "tools/v31/provenance.py",
-      "expected_git_blob_sha": "9cb37a0fb28b67fc158879ebc057de0546f15234"
+      "expected_git_blob_sha": "e68ef897a126e4c6730c982515ef9c717c8f7124"
     },
     {
       "module_id": "V31-INDEPENDENT-AUDIT",

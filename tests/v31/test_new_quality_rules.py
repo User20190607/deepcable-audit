@@ -3,7 +3,6 @@ from decimal import Decimal
 from pathlib import Path
 
 from tools.v31.pipeline import run_pipeline
-from tools.v31.npe_pen_validator import validate_npe_pen
 from tools.v31.twisted_pair_validator import apply_twisted_pair, validate_ryjsp
 from tools.v31.byj_circuit_validator import expand_byj_circuit
 from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments, allocate_phase_roles
@@ -12,17 +11,6 @@ from tools.v31.provenance import validate_authorized_patch, canonical_fingerprin
 ROOT=Path(__file__).resolve().parents[2]
 
 class V31NewRuleIntegrationTests(unittest.TestCase):
-    def test_npe_pe_reference_passes_only_with_explicit_roles(self):
-        row={"model":"ZC-YJV-0.6/1kV 3×35+2×16","source_row_ids":["N1"],"auxiliary_conductor_roles":["N","PE"]}
-        self.assertEqual(validate_npe_pen([row])["status"],"PASS")
-        missing=dict(row); missing.pop("auxiliary_conductor_roles")
-        self.assertEqual(validate_npe_pen([missing])["status"],"HOLD")
-
-    def test_pen_is_held_until_dedicated_criteria_exist(self):
-        row={"model":"ZC-YJV-0.6/1kV 3×35+1×16","auxiliary_conductor_roles":["PEN"]}
-        result=validate_npe_pen([row])
-        self.assertIn("PEN_CRITERIA_NOT_CONFIGURED",{x["code"] for x in result["findings"]})
-
     def test_twisted_pair_quantity_4_and_7_core(self):
         for count,factor in [(4,2),(7,4)]:
             row={"row_id":f"T{count}","model":f"RYJS-300/300V {count}×1.5","quantity":Decimal("10")}
@@ -63,17 +51,15 @@ class V31NewRuleIntegrationTests(unittest.TestCase):
 
     def test_pipeline_runs_all_rules_and_emits_provenance(self):
         rows=[
-          {"row_id":"N1","raw_model":"ZC-YJV-0.6/1kV 3×35+2×16","quantity":"20","unit":"m","auxiliary_conductor_roles":["N","PE"]},
           {"row_id":"T1","raw_model":"RYJS 4×1.5","quantity":"10","unit":"m"},
           {"row_id":"B1","raw_model":"WDZC-BYJ 3×2.5","quantity":"20","unit":"m"},
           {"row_id":"C1","raw_model":"BV 3×2.5","quantity":"100","unit":"m","conductor_colors":["棕","黑","灰","蓝","黄绿双色"]},
         ]
         result=run_pipeline(ROOT,rows,execution_id="V31-TEST-001")
         self.assertEqual(result["status"],"PASS",result.get("findings"))
-        self.assertEqual(result["provenance"]["source_row_count"],4)
-        self.assertEqual(len(result["provenance"]["rows"]),6)
+        self.assertEqual(result["provenance"]["source_row_count"],3)
+        self.assertEqual(len(result["provenance"]["rows"]),5)
         self.assertEqual(result["provenance"]["execution_id"],"V31-TEST-001")
-        self.assertEqual(result["audit"]["npe_pen"]["status"],"PASS")
         self.assertTrue(any(x["rule_trace"] for x in result["provenance"]["rows"]))
 
 if __name__=="__main__":

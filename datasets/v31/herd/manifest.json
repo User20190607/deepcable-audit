@@ -20,7 +20,9 @@
     "adjudicated": "approved-regression-oracle-candidates",
     "defect_observations": "baseline-characterization-only",
     "pending_review": "excluded",
-    "semantic_runtime_execution": "NOT_YET_WIRED"
+    "semantic_runtime_execution": "PARTIALLY_WIRED_CASE_ADAPTER_PENDING",
+    "case_adapter_status": "PLANNED",
+    "runtime_registry_version": "1.2.0"
   },
   "privacy": {
     "raw_customer_workbooks_committed": false,
@@ -72,6 +74,7 @@
     "The 2,989-row historical workbook is not copied into the public repository.",
     "No accuracy metric is inferred from the number of cases.",
     "The V31 integrity test validates corpus structure, provenance and evidence-class separation only. It does not yet execute all 16 adjudicated cases against the V31 runtime pipeline.",
-    "The 16 adjudicated cases are a curated seed, not a statistically representative accuracy benchmark."
+    "The 16 adjudicated cases are a curated seed, not a statistically representative accuracy benchmark.",
+    "Exact runtime adapter coverage is partial; HERD cases requiring project-bound authorization, complex model-family recognition, multi-item mapping, or output contract validation remain separately classified and must not be counted as passed until their dedicated tests execute."
   ]
 }

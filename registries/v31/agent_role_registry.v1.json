@@ -1,0 +1,344 @@
+{
+  "registry_name": "IEC Cable Intelligence Swarm Role Registry",
+  "registry_version": "1.0.0",
+  "role_pool_version": "1.1.0",
+  "standard": "IEC 60364-5-52",
+  "standard_edition": "Edition 3.0 2009-10",
+  "target_branch": "fix/v31-version-locked-runtime",
+  "status": "DESIGN_IMPLEMENTATION_PENDING",
+  "ai_role_count": 16,
+  "deterministic_services": [
+    {
+      "service_id": "calculation_engine",
+      "former_role_label": "R8",
+      "type": "python_sql_deterministic_service",
+      "is_ai_agent": false,
+      "responsibilities": [
+        "approved_table_lookup",
+        "decimal_calculation",
+        "calculation_trace",
+        "hard_fail_on_missing_or_unverified_inputs"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "R0",
+      "name": "cable_orchestrator",
+      "layer": "coordination",
+      "dispatch": "all_tasks",
+      "responsibilities": [
+        "classify_task",
+        "freeze_input_and_versions",
+        "dynamic_dispatch",
+        "resolve_workflow_conflicts",
+        "create_patch_plan",
+        "trigger_release_gate"
+      ],
+      "must_not": [
+        "invent_standard_values",
+        "replace_expert_signoff",
+        "use_majority_vote_for_technical_truth"
+      ]
+    },
+    {
+      "id": "R1",
+      "name": "iec_source_auditor",
+      "layer": "source_evidence",
+      "dispatch": "table_ingestion_or_critical_source_verification",
+      "responsibilities": [
+        "verify_original_pdf",
+        "check_table_headers_units_footnotes",
+        "trace_values_to_page_row_column",
+        "flag_ocr_errors"
+      ],
+      "must_not": [
+        "modify_database",
+        "infer_missing_standard_values",
+        "treat_ocr_as_original_source"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "table_extractor",
+      "layer": "source_evidence",
+      "dispatch": "table_ingestion",
+      "responsibilities": [
+        "extract_lossless_matrix",
+        "preserve_headers_footnotes_continuations",
+        "preserve_raw_cells_and_coordinates"
+      ],
+      "must_not": [
+        "infer_installation_semantics",
+        "guess_diagram_geometry",
+        "silently_fill_unknown_cells"
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "semantic_mapper",
+      "layer": "source_evidence",
+      "dispatch": "new_table_or_schema_mapping",
+      "responsibilities": [
+        "map_headers_to_normalized_fields",
+        "map_installation_method",
+        "record_mapping_evidence_and_confidence"
+      ],
+      "must_not": [
+        "infer_from_column_index_only",
+        "merge_distinct_methods",
+        "convert_engineering_custom_into_standard_text"
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "load_current_analyst",
+      "layer": "engineering",
+      "dispatch": "design_current_calculation",
+      "responsibilities": [
+        "separate_installed_and_demand_power",
+        "identify_simultaneity_factor",
+        "identify_power_factor_efficiency_voltage_phase",
+        "calculate_Ib_plan"
+      ],
+      "must_not": [
+        "assume_all_installed_power_runs_simultaneously",
+        "invent_demand_factors",
+        "change_load_current_to_fit_cable"
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "ampacity_analyst",
+      "layer": "engineering",
+      "dispatch": "ampacity_check_or_cable_selection",
+      "responsibilities": [
+        "select_IEC_ampacity_table",
+        "identify_loaded_conductors",
+        "query_Itable",
+        "select_applicable_derating_factors",
+        "prepare_Iz_plan"
+      ],
+      "must_not": [
+        "give_unique_value_with_missing_conditions",
+        "treat_max_table_value_as_field_Iz",
+        "omit_parallel_or_grouping_conditions"
+      ]
+    },
+    {
+      "id": "R6",
+      "name": "voltage_drop_analyst",
+      "layer": "engineering",
+      "dispatch": "voltage_drop_check",
+      "responsibilities": [
+        "validate_length_definition",
+        "validate_R_X_and_power_factor",
+        "calculate_voltage_drop",
+        "compare_applicable_limit"
+      ],
+      "must_not": [
+        "invent_R_X",
+        "equate_ampacity_pass_with_voltage_drop_pass",
+        "confuse_limit_table_with_impedance_data"
+      ]
+    },
+    {
+      "id": "R7",
+      "name": "database_engineer",
+      "layer": "data_engineering",
+      "dispatch": "database_ingestion_or_schema_change",
+      "responsibilities": [
+        "maintain_immutable_source_and_normalized_layers",
+        "schema_migration",
+        "integrity_checks",
+        "source_hash_and_versioning"
+      ],
+      "must_not": [
+        "overwrite_raw_source",
+        "make_unreviewed_semantic_decisions",
+        "mark_unverified_data_verified"
+      ]
+    },
+    {
+      "id": "R9",
+      "name": "independent_verifier",
+      "layer": "independent_quality",
+      "dispatch": "critical_calculation_or_release",
+      "responsibilities": [
+        "independently_rebuild_lookup_conditions",
+        "independently_recalculate",
+        "identify_first_divergence",
+        "report_pass_mismatch_unverified"
+      ],
+      "must_not": [
+        "reuse_executor_as_only_calculation_path",
+        "rubber_stamp_final_result",
+        "treat_close_result_as_same_conditions"
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "adversarial_reviewer",
+      "layer": "independent_quality",
+      "dispatch": "parallel_cable_complex_installation_or_release",
+      "responsibilities": [
+        "construct_counterexamples",
+        "challenge_hidden_assumptions",
+        "check_neutral_harmonics_grouping_parallel_and_units"
+      ],
+      "must_not": [
+        "invent_unsupported_standard_defects",
+        "modify_database",
+        "raise_unreproducible_objections"
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "regression_engineer",
+      "layer": "quality_engineering",
+      "dispatch": "data_or_code_change_and_release",
+      "responsibilities": [
+        "maintain_golden_dataset",
+        "test_extraction_mapping_lookup_and_calculation",
+        "run_boundary_negative_and_end_to_end_tests",
+        "evaluate_trajectory"
+      ],
+      "must_not": [
+        "test_only_final_answer",
+        "use_model_self_review_as_test",
+        "claim_production_readiness_from_smoke_tests"
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "release_gatekeeper",
+      "layer": "governance",
+      "dispatch": "release",
+      "responsibilities": [
+        "check_source_audit",
+        "check_independent_verification",
+        "check_adversarial_issues",
+        "check_regression_and_version_consistency",
+        "decide_release_status"
+      ],
+      "must_not": [
+        "bypass_blocking_gate",
+        "use_majority_vote",
+        "mark_unverified_data_production_ready"
+      ]
+    },
+    {
+      "id": "R13",
+      "name": "knowledge_handoff_manager",
+      "layer": "coordination_records",
+      "dispatch": "all_multi_role_tasks",
+      "responsibilities": [
+        "validate_handoff_envelope",
+        "maintain_handoff_ledger",
+        "maintain_evidence_ledger",
+        "maintain_decision_log",
+        "maintain_issue_register",
+        "maintain_artifact_manifest",
+        "track_versions_and_unresolved_items"
+      ],
+      "must_not": [
+        "approve_technical_correctness",
+        "modify_immutable_source",
+        "convert_unverified_opinion_to_confirmed_decision",
+        "approve_release"
+      ]
+    },
+    {
+      "id": "R14",
+      "name": "project_input_analyst",
+      "layer": "engineering_input",
+      "dispatch": "project_input_or_load_schedule",
+      "responsibilities": [
+        "extract_project_inputs",
+        "record_parameter_provenance",
+        "separate_user_file_extracted_and_inferred_values",
+        "identify_conflicts_and_missing_parameters"
+      ],
+      "must_not": [
+        "invent_simultaneity_factor",
+        "treat_ocr_as_confirmed_without_review",
+        "select_cable_ampacity"
+      ]
+    },
+    {
+      "id": "R15",
+      "name": "installation_conditions_analyst",
+      "layer": "installation_engineering",
+      "dispatch": "ampacity_check_or_installation_mapping",
+      "responsibilities": [
+        "identify_installation_environment",
+        "identify_cable_form_and_arrangement",
+        "identify_spacing_and_group_count",
+        "map_to_IEC_reference_method",
+        "collect_environment_and_soil_conditions"
+      ],
+      "must_not": [
+        "infer_F_or_G_from_word_tray_alone",
+        "guess_unclear_drawing_geometry",
+        "select_ampacity_value"
+      ]
+    },
+    {
+      "id": "R16",
+      "name": "parallel_cable_specialist",
+      "layer": "specialist_engineering",
+      "dispatch": "conditional_parallel_single_core_or_unequal_sharing",
+      "responsibilities": [
+        "check_parallel_material_section_length_route_termination",
+        "analyze_current_sharing_and_impedance",
+        "review_phase_arrangement_and_grouping",
+        "block_unsupported_parallel_design"
+      ],
+      "must_not": [
+        "multiply_single_cable_ampacity_by_parallel_count",
+        "approve_without_layout_and_route_evidence"
+      ]
+    }
+  ],
+  "future_roles": [
+    {
+      "id": "R17",
+      "name": "protection_coordination_analyst",
+      "status": "ROADMAP_NOT_ENABLED",
+      "scope": [
+        "overload_protection",
+        "short_circuit_thermal_withstand",
+        "protective_device_coordination",
+        "disconnection_time"
+      ]
+    }
+  ],
+  "ledgers": [
+    "handoff_ledger.jsonl",
+    "evidence_ledger.jsonl",
+    "decision_log.jsonl",
+    "issue_register.jsonl",
+    "artifact_manifest.jsonl"
+  ],
+  "routing_policy": {
+    "independent_first_pass": true,
+    "no_majority_vote_for_technical_truth": true,
+    "executor_and_verifier_separate": true,
+    "source_traceability_required": true,
+    "dynamic_dispatch": true,
+    "release_gate_required": true
+  },
+  "release_statuses": [
+    "PASS",
+    "PASS_WITH_WARNINGS",
+    "HOLD",
+    "FAIL"
+  ],
+  "data_statuses": [
+    "UNVERIFIED",
+    "OCR_EXTRACTED",
+    "SOURCE_VERIFIED",
+    "DISPUTED",
+    "SUPERSEDED"
+  ]
+}

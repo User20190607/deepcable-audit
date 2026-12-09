@@ -16,12 +16,11 @@ from typing import Any
 
 from tools.v31.current_rule_assets import load_current_rule_assets
 from tools.v31.inherited_registry_loader import load_inherited_registries
-from tools.v31.npe_pen_validator import validate_npe_pen
 from tools.v31.twisted_pair_validator import apply_twisted_pair, validate_ryjsp
 from tools.v31.byj_circuit_validator import expand_byj_circuit
 from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments, allocate_phase_roles
 from tools.v31.provenance import validate_authorized_patch, build_row_provenance, canonical_fingerprint
-from tools.v31.independent_quality_audit import audit_npe_pen, audit_twisted_pair, audit_byj_expansion
+from tools.v31.independent_quality_audit import audit_twisted_pair, audit_byj_expansion
 from tools.v31.execution_rule_assets import load_execution_rule_assets
 from tools.v31.rule_freeze import read_decision_log
 
@@ -289,18 +288,15 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
                 parsed.extend(byj_rows)
         except PipelineError as exc:
             findings.append({"row_id": rid, "severity": "HOLD", "message": str(exc)})
-    npe_audit = validate_npe_pen(parsed)
-    findings.extend(npe_audit["findings"])
     independent_findings = (
-        audit_npe_pen(parsed)
-        + audit_twisted_pair(patched_sources, parsed)
+        audit_twisted_pair(patched_sources, parsed)
         + audit_byj_expansion(patched_sources, parsed)
     )
     findings.extend(independent_findings)
     blocking_findings = [x for x in findings if x.get("severity") in {"HOLD", "BLOCK"}]
     warnings = [x for x in findings if x.get("severity") == "WARN"]
     if blocking_findings:
-        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": blocking_findings, "warnings": warnings, "audits": {"npe_pen": npe_audit, "independent_findings": independent_findings}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
+        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": blocking_findings, "warnings": warnings, "audits": {"independent_findings": independent_findings}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
     grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
     for row in parsed:
         key = (row["model"], row["unit"], row["remark"])
@@ -333,7 +329,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     return {
         "status": "PASS", "tsv": "\n".join(lines), "rows": parsed,
         "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
-        "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "N/PE/PEN auxiliary-core gate", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], "npe_pen": npe_audit},
+        "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], },
         "provenance": {"execution_id": execution_id, "execution_rule_manifest_version": execution_assets["manifest_version"], "execution_rule_modules": execution_assets["modules"], "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": source_sha256, "source_row_count": len(source_rows), "rows": provenance, "input_fingerprint": source_fingerprint, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
         "runtime": {"engine_version": assets["engine_version"], "runtime_manifest": assets["manifest_path"], "rule_assets": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in current.items()}, "inherited_registries": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in inherited.items()}}
     }

@@ -6,7 +6,7 @@ from tools.v31.pipeline import run_pipeline
 from tools.v31.npe_pen_validator import validate_npe_pen
 from tools.v31.twisted_pair_validator import apply_twisted_pair, validate_ryjsp
 from tools.v31.byj_circuit_validator import expand_byj_circuit
-from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments
+from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments, allocate_phase_roles
 from tools.v31.provenance import validate_authorized_patch, canonical_fingerprint
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -46,6 +46,7 @@ class V31NewRuleIntegrationTests(unittest.TestCase):
     def test_color_order_and_segment_total(self):
         good={"row_id":"C1","quantity":"100","conductor_colors":["棕","黑","灰","蓝","黄绿双色"]}
         self.assertEqual(validate_color_phase(good),[])
+        self.assertEqual([x["role"] for x in allocate_phase_roles(good)],["L1","L2","L3","N","PE"])
         bad={**good,"conductor_colors":["灰","黑","棕","蓝","黄绿双色"]}
         self.assertIn("PHASE_COLOR_ORDER_INVALID",{x["code"] for x in validate_color_phase(bad)})
         self.assertEqual(validate_color_segments({"row_id":"C2","quantity":"100","color_segments":{"黄":"40","绿":"60"}}),[])
@@ -54,9 +55,11 @@ class V31NewRuleIntegrationTests(unittest.TestCase):
     def test_patch_requires_authorization_and_exact_row_scope(self):
         source={"row_id":"R1","raw_model":"YJV 3×2.5"}
         patch={"authorization_ref":"decision-1","actor":"user","scope":"single-row","reason":"confirmed correction","source_row_id":"R1","field":"remark","new_value":"confirmed"}
-        self.assertEqual(validate_authorized_patch(patch,source)["status"],"AUTHORIZED")
+        event={"event_id":"decision-1","event_hash":"a"*64,"decision_status":"CONFIRMED","actor":"user","scope":"single-row"}
+        self.assertEqual(validate_authorized_patch(patch,source,[event])["status"],"AUTHORIZED")
         invalid={**patch,"source_row_id":"R2"}
-        self.assertEqual(validate_authorized_patch(invalid,source)["code"],"PATCH_SCOPE_ROW_MISMATCH")
+        self.assertEqual(validate_authorized_patch(invalid,source,[event])["code"],"PATCH_SCOPE_ROW_MISMATCH")
+        self.assertEqual(validate_authorized_patch(patch,source,[])["code"],"PATCH_AUTHORIZATION_NOT_IN_DECISION_LOG")
 
     def test_pipeline_runs_all_rules_and_emits_provenance(self):
         rows=[

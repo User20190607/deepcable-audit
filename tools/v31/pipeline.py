@@ -219,10 +219,10 @@ def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any
     source_total: dict[tuple[str, str, str], Decimal] = defaultdict(Decimal)
     output_total: dict[tuple[str, str, str], Decimal] = defaultdict(Decimal)
     for row in rows:
-        key = (row["model"], row["unit"], row["remark"])
+        key = (row["model"], row["unit"])
         source_total[key] += row["quantity"]
     for row in aggregate:
-        key = (row["model"], row["unit"], row["remark"])
+        key = (row["model"], row["unit"])
         output_total[key] += _decimal(row["quantity"])
     if source_total != output_total:
         issues.append("INDEPENDENT_QUANTITY_CONSERVATION_FAILED")

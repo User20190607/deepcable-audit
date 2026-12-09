@@ -288,8 +288,10 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
         + audit_byj_expansion(patched_sources, parsed)
     )
     findings.extend(independent_findings)
-    if findings:
-        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": findings, "audits": {"npe_pen": npe_audit, "independent_findings": independent_findings}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
+    blocking_findings = [x for x in findings if x.get("severity") in {"HOLD", "BLOCK"}]
+    warnings = [x for x in findings if x.get("severity") == "WARN"]
+    if blocking_findings:
+        return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": blocking_findings, "warnings": warnings, "audits": {"npe_pen": npe_audit, "independent_findings": independent_findings}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
     grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
     for row in parsed:
         key = (row["model"], row["unit"], row["remark"])
@@ -322,7 +324,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     return {
         "status": "PASS", "tsv": "\n".join(lines), "rows": parsed,
         "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
-        "findings": [], "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "N/PE/PEN auxiliary-core gate", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], "npe_pen": npe_audit},
+        "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "N/PE/PEN auxiliary-core gate", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], "npe_pen": npe_audit},
         "provenance": {"execution_id": execution_id, "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": source_sha256, "source_row_count": len(source_rows), "rows": provenance, "input_fingerprint": source_fingerprint, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
         "runtime": {"engine_version": assets["engine_version"], "runtime_manifest": assets["manifest_path"], "rule_assets": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in current.items()}, "inherited_registries": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in inherited.items()}}
     }

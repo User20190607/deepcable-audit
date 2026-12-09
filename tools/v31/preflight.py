@@ -23,6 +23,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from tools.v31.current_rule_assets import (
+    RUNTIME_MANIFEST,
+    RuntimeManifestError,
+    load_current_rule_assets,
+)
 from tools.v31.inherited_registry_loader import (
     MANIFEST_RELATIVE_PATH,
     RegistryLoadError,
@@ -819,29 +824,42 @@ def run_preflight(config: PreflightConfig, repo_root: str | Path) -> PreflightRe
                 failures.append({"code": "REGISTRY_MANIFEST_PATH_INVALID", "message": artifact.path})
                 return _finalize(config, steps, failures, started_at, started_monotonic, True)
             try:
+                # Validate the complete current V31 inventory first. The
+                # inherited V30.1 pair is permitted only because it is
+                # explicitly pinned by this V31 runtime manifest.
+                current_assets = load_current_rule_assets(root)
                 loaded = load_inherited_registries(root)
-            except (RegistryLoadError, KeyError, json.JSONDecodeError, OSError) as exc:
-                steps.append(StepResult("REGISTRY-INHERITANCE", "BLOCK", f"Inherited registry validation failed: {exc}"))
-                failures.append({"code": "REGISTRY_VALIDATION_FAILED", "message": str(exc)})
+            except (RuntimeManifestError, RegistryLoadError, KeyError, json.JSONDecodeError, OSError) as exc:
+                steps.append(StepResult("V31-RULE-ASSET-LOCK", "BLOCK", f"Current V31 rule asset validation failed: {exc}"))
+                failures.append({"code": "V31_RULE_ASSET_LOCK_FAILED", "message": str(exc)})
                 return _finalize(config, steps, failures, started_at, started_monotonic, True)
+
             loaded_data = {}
             refs = []
-            for name, item in loaded.items():
+            for name, item in current_assets["registries"].items():
                 raw = (root / item["source_path"]).read_bytes()
                 digest = _sha256(raw)
                 loaded_data[name] = {
                     "version": item["registry_version"],
+                    "source_version": item["source_version"],
+                    "status": item["status"],
+                    "production_enabled": item["production_enabled"],
                     "sha256": digest,
                     "git_blob_sha": item["registry_hash"],
                     "source_path": item["source_path"],
                 }
                 refs.append(_ref(root, root / item["source_path"], digest))
             steps.append(StepResult(
-                "REGISTRY-INHERITANCE",
+                "V31-RULE-ASSET-LOCK",
                 "PASS",
-                f"Validated {len(loaded)} inherited registries",
+                f"Validated {len(loaded_data)} pinned current/inherited V31 rule assets",
                 refs,
-                {"registries": loaded_data},
+                {
+                    "engine_version": current_assets["engine_version"],
+                    "runtime_manifest": current_assets["manifest_path"],
+                    "legacy_fallback_enabled": False,
+                    "registries": loaded_data,
+                },
             ))
 
         step, failure = _syntax_step(root, config.syntax_targets)

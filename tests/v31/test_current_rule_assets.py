@@ -16,12 +16,12 @@ class CurrentRuleAssetsTests(unittest.TestCase):
         root = Path(temp.name)
         entries = []
         specs = [
-            ("Combustion Prefix Mapping Registry", "COMBUSTION_PREFIX_MAPPING_REGISTRY", "registries/v31/a.json", "registry_version", "1.1.1", "ACTIVE_USER_AUTHORIZED_RULESET", "V31"),
-            ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "registries/v31/b.json", "registry_version", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED", "V31"),
-            ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "registries/v31/c.json", "registry_version", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED", "V31"),
-            ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "registries/v31/d.json", "registry_version", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED", "V31"),
-            ("Conductor Nominal Size Registry", "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "V30.1/a.json", "version", "1.0.0", "ACTIVE", "V30.1"),
-            ("Auxiliary Core Sizing Registry", "AUXILIARY-CORE-SIZING-REGISTRY", "V30.1/b.json", "version", "1.0.0", "ACTIVE", "V30.1"),
+            ("Combustion Prefix Mapping Registry", "COMBUSTION_PREFIX_MAPPING_REGISTRY", "registries/v31/combustion_prefix_mapping_registry.v1.json", "registry_version", "1.1.1", "ACTIVE_USER_AUTHORIZED_RULESET", "V31"),
+            ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "registries/v31/flexible_cable_type_designation_registry.v0.1.0.json", "registry_version", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED", "V31"),
+            ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "registries/v31/low_smoke_product_family_registry.v1.json", "registry_version", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED", "V31"),
+            ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "registries/v31/product_identity_master_registry.v0.1.0.json", "registry_version", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED", "V31"),
+            ("Conductor Nominal Size Registry", "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "V30.1/v30core/rules/conductor_nominal_size_registry.json", "version", "1.0.0", "ACTIVE", "V30.1"),
+            ("Auxiliary Core Sizing Registry", "AUXILIARY-CORE-SIZING-REGISTRY", "V30.1/v30core/rules/auxiliary_core_sizing_registry.json", "version", "1.0.0", "ACTIVE", "V30.1"),
         ]
         for name, rid, rel, vf, ver, status, source in specs:
             if name == omit:
@@ -67,6 +67,18 @@ class CurrentRuleAssetsTests(unittest.TestCase):
         temp, root = self.make_repo(tamper=True)
         with temp, self.assertRaises(RuntimeManifestError):
             load_current_rule_assets(root)
+
+    def test_manifest_cannot_redirect_to_v30_or_beta2(self):
+        temp, root = self.make_repo()
+        with temp:
+            path = root / "registries/v31/runtime_manifest.v1.json"
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            item = next(x for x in manifest["registries"] if x["registry_name"] == "Combustion Prefix Mapping Registry")
+            item["source_version"] = "V30"
+            item["source_path"] = "archive/V30/beta2/rulebook/rulebook.json"
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaises(RuntimeManifestError):
+                load_current_rule_assets(root)
 
     def test_wrong_engine_version_blocks(self):
         temp, root = self.make_repo(version="30.1")

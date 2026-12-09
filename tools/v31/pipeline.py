@@ -23,6 +23,7 @@ from tools.v31.color_phase_validator import validate_color_phase, validate_color
 from tools.v31.provenance import validate_authorized_patch, build_row_provenance, canonical_fingerprint
 from tools.v31.independent_quality_audit import audit_npe_pen, audit_twisted_pair, audit_byj_expansion
 from tools.v31.execution_rule_assets import load_execution_rule_assets
+from tools.v31.rule_freeze import read_decision_log
 
 VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
 SIZE_RE = re.compile(r"(?P<count>\d+(?:\.\d+)?)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
@@ -229,7 +230,7 @@ def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any
             issues.append(f"INDEPENDENT_VOLTAGE_RULE_MISSING:{model}")
     return issues
 
-def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, source_metadata: dict[str, Any] | None = None, authorized_patches: list[dict[str, Any]] | None = None, execution_id: str | None = None) -> dict[str, Any]:
+def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, source_metadata: dict[str, Any] | None = None, authorized_patches: list[dict[str, Any]] | None = None, decision_log_path: str | Path | None = None, execution_id: str | None = None) -> dict[str, Any]:
     """Run the full deterministic V31 list pipeline; no TSV on any HOLD/BLOCK."""
     if not source_rows:
         raise PipelineError("empty source batch")
@@ -248,6 +249,11 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     patch_events: dict[str, list[dict[str, Any]]] = defaultdict(list)
     patched_sources: list[dict[str, Any]] = []
     patches_by_row: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    decision_events: list[dict[str, Any]] = []
+    if authorized_patches:
+        if decision_log_path is None:
+            raise PipelineError("PATCH_DECISION_LOG_REQUIRED")
+        decision_events = read_decision_log(decision_log_path).get("events", [])
     for patch in authorized_patches or []:
         patches_by_row[str(patch.get("source_row_id", ""))].append(patch)
     for original in source_rows:
@@ -255,7 +261,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
         rid = str(row.get("row_id", ""))
         patch_failed = False
         for patch in patches_by_row.get(rid, []):
-            decision = validate_authorized_patch(patch, row)
+            decision = validate_authorized_patch(patch, row, decision_events)
             if decision["status"] != "AUTHORIZED":
                 findings.append({"row_id": rid, "severity": "HOLD", "message": decision})
                 patch_failed = True

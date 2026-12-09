@@ -70,6 +70,16 @@
       "registry_version": "1.0.0",
       "expected_status": "user_reference",
       "expected_git_blob_sha": "e7b17837a9910cedc0e2c0dce31fac0d5ebaa78f"
+    },
+    {
+      "registry_name": "Voltage Profile Registry",
+      "registry_id": "V31_VOLTAGE_PROFILE_REGISTRY",
+      "source_version": "V31",
+      "source_path": "registries/v31/voltage_profile_registry.v1.json",
+      "version_field": "registry_version",
+      "registry_version": "1.0.0",
+      "expected_status": "ACTIVE_INHERITED_RULES_PINNED",
+      "expected_git_blob_sha": "9b42b035760a62f95c642227b0af6eade94bf73a"
     }
   ]
 }

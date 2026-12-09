@@ -6,7 +6,6 @@ Status: implemented on \`fix/v31-version-locked-runtime\`; CI acceptance require
 
 | Domain | Runtime | Rule/evidence boundary | Release behavior |
 |---|---|---|---|
-| N / PE / | \`tools/v31/npe__validator.py\` | Inherits the V30.1 user-confirmed auxiliary sizing reference. This is an engineering comparison table, not a verbatim national-standard clause. | Below-reference, unknown roles, unsupported structure and true without dedicated criteria = HOLD; above-reference = WARN. |
 | RYJS / RYJSP | \`tools/v31/twisted_pair_validator.py\` | Model notation and quantity arithmetic are separate. RYJS 4-core factor 2; RYJS 7-core factor 4. RYJSP requires pairs × 2 × section notation. | Unsupported structures and invalid RYJSP notation = HOLD. Source model is retained; pair-equivalent structure is recorded separately. |
 | BYJ / BYJR | \`tools/v31/byj_circuit_validator.py\` | A 3×S circuit expression expands into three 1×S single-core rows. Each conductor retains the full circuit length; aggregation conserves three conductor-lengths. | Invalid colour count = HOLD; no inferred conductor colours. |
 | Colour / phase | \`tools/v31/color_phase_validator.py\` | Validates explicit CN phase sequence (黄/绿/红) or VDE sequence (棕/黑/灰), with blue N and 黄绿双色 PE; allocates L1/L2/L3/ only when supplied sequence is unambiguous. Segment totals use Decimal. | Unknown, conflicting or incomplete explicit assignments = HOLD; no automatic colour invention. |

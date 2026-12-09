@@ -91,10 +91,10 @@ class PreflightTests(unittest.TestCase):
             })
 
         native = [
-            ("Combustion Prefix Mapping Registry", "COMBUSTION_PREFIX_MAPPING_REGISTRY", "a.json", "1.1.1", "ACTIVE_USER_AUTHORIZED_RULESET"),
-            ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "b.json", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED"),
-            ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "c.json", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED"),
-            ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "d.json", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED"),
+            ("Combustion Prefix Mapping Registry", "COMBUSTION_PREFIX_MAPPING_REGISTRY", "combustion_prefix_mapping_registry.v1.json", "1.1.1", "ACTIVE_USER_AUTHORIZED_RULESET"),
+            ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "flexible_cable_type_designation_registry.v0.1.0.json", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED"),
+            ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "low_smoke_product_family_registry.v1.json", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED"),
+            ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "product_identity_master_registry.v0.1.0.json", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED"),
         ]
         for name, registry_id, filename, version, status in native:
             relative = f"registries/v31/{filename}"
@@ -191,7 +191,7 @@ class PreflightTests(unittest.TestCase):
         self.assert_no_downstream()
 
     def test_missing_v31_native_registry_blocks_before_output(self):
-        (self.root / "registries" / "v31" / "d.json").unlink()
+        (self.root / "registries" / "v31" / "product_identity_master_registry.v0.1.0.json").unlink()
         result = run_preflight(self.make_config(), self.root)
         self.assertEqual(result.status, "BLOCK")
         self.assertEqual(result.failure_items[0]["code"], "V31_RULE_ASSET_LOCK_FAILED")

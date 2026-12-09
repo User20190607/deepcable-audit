@@ -23,6 +23,7 @@ def expand_byj_circuit(row):
         item["quantity"]=qty
         item["rule_trace"]=list(row.get("rule_trace",[]))+[{"rule_id":RULE_ID,"applied":True,"source_expression":"3×"+section,"output_expression":"1×"+section,"circuit_length":str(qty),"conductor_index":i+1}]
         if colors:
+            item["conductor_colors"]=[colors[i]]
             item["remark"]=(str(row.get("remark","")).strip()+" "+str(colors[i])).strip()
         output.append(item)
     return output,[]

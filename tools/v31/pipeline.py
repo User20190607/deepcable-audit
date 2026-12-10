@@ -18,9 +18,10 @@ from tools.v31.current_rule_assets import load_current_rule_assets
 from tools.v31.inherited_registry_loader import load_inherited_registries
 from tools.v31.twisted_pair_validator import apply_twisted_pair, validate_ryjsp
 from tools.v31.byj_circuit_validator import expand_byj_circuit
+from tools.v31.composite_cable_to_single_core import expand_composite_cable_to_single_cores
 from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments, allocate_phase_roles
 from tools.v31.provenance import validate_authorized_patch, build_row_provenance, canonical_fingerprint
-from tools.v31.independent_quality_audit import audit_twisted_pair, audit_byj_expansion
+from tools.v31.independent_quality_audit import audit_twisted_pair, audit_byj_expansion, audit_composite_cable_to_single_core
 from tools.v31.execution_rule_assets import load_execution_rule_assets
 from tools.v31.rule_freeze import read_decision_log
 from tools.v31.color_quantity_aggregator import aggregate_colour_quantities
@@ -111,6 +112,14 @@ def _sections(spec: str) -> list[Decimal]:
     pair = PAIR_RE.search(spec)
     if pair:
         return [_decimal(pair.group("size"))]
+    if "+" in spec:
+        sections: list[Decimal] = []
+        for term in spec.split("+"):
+            match = re.fullmatch(r"\s*(?:(\d+)\s*[×xX*]\s*)?(\d+(?:\.\d+)?)\s*", term)
+            if match is None:
+                return []
+            sections.append(_decimal(match.group(2)))
+        return sections
     return [_decimal(m.group("size")) for m in SIZE_RE.finditer(spec)]
 
 def _expected_voltage(family: str, spec: str, rule: dict[str, Any]) -> tuple[str | None, str | None]:
@@ -290,12 +299,16 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
                 findings.extend(validate_ryjsp(twisted["model"]))
                 byj_rows, byj_findings = expand_byj_circuit(twisted)
                 findings.extend(byj_findings)
-                parsed.extend(byj_rows)
+                for byj_row in byj_rows:
+                    composite_rows, composite_findings = expand_composite_cable_to_single_cores(byj_row)
+                    findings.extend(composite_findings)
+                    parsed.extend(composite_rows)
         except PipelineError as exc:
             findings.append({"row_id": rid, "severity": "HOLD", "message": str(exc)})
     independent_findings = (
         audit_twisted_pair(patched_sources, parsed)
         + audit_byj_expansion(patched_sources, parsed)
+        + audit_composite_cable_to_single_core(patched_sources, parsed)
     )
     findings.extend(independent_findings)
     blocking_findings = [x for x in findings if x.get("severity") in {"HOLD", "BLOCK"}]
@@ -335,7 +348,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     return {
         "status": "PASS", "tsv": "\n".join(lines), "rows": parsed,
         "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
-        "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], },
+        "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "composite YJV 3+1+1 to single-core expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], },
         "provenance": {"execution_id": execution_id, "execution_rule_manifest_version": execution_assets["manifest_version"], "execution_rule_modules": execution_assets["modules"], "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": source_sha256, "source_row_count": len(source_rows), "rows": provenance, "input_fingerprint": source_fingerprint, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
         "runtime": {"engine_version": assets["engine_version"], "runtime_manifest": assets["manifest_path"], "rule_assets": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in current.items()}, "inherited_registries": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in inherited.items()}}
     }

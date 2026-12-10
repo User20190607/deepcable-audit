@@ -224,3 +224,19 @@ Required regression assertions:
 - Any unmatched nearby pattern must remain unchanged or HOLD; no generalized inference.
 
 Hard invariant: only the explicitly designated four-core RYS/RYJS correction cases multiply quantity by 2. Structure notation changes and auxiliary-core corrections do not change quantity.
+
+
+## 8.11 Aggregation & Sorting Golden Regression
+
+Policy: `registries/v31/aggregation_sorting_policy.v1.json`
+
+Required tests:
+- 用户Golden清单的一级分组顺序必须严格保持：中高压 → 矿物 → 消防低烟无卤电力 → 消防单芯 → 消防控制 → 消防弱电 → 耐火弱电/控制 → 普通低烟无卤电力 → 普通阻燃电力 → 普通低烟无卤单芯 → 普通低烟无卤控制 → 普通低烟无卤弱电 → 普通阻燃弱电 → 普通控制 → 普通单芯 → 通信及其他弱电。
+- BTTRZ 结构顺序按用户Golden：4+1 → 3+2 → 4芯 → 3芯 → 5芯；组内主芯截面降序。
+- 消防与普通低烟无卤电力、控制和弱电必须分组，不得混排。
+- 相同截面但不同产品族，必须服从产品族优先级，而不是全局按截面交叉排列。
+- B1/B2、前缀、电压、铠装、芯数结构不同的型号不得合并。
+- 排序前后记录数、数量总和、型号指纹集合必须一致。
+- 原始顺序模式下输出顺序必须与输入行序完全一致，且禁止排序和聚合。
+- 聚合模式只合并完整物料指纹一致的记录；颜色/分段备注按既定规则合并。
+- Golden sequence 的组别边界和组内次序均需逐项断言；不接受仅检查大类存在的弱测试。

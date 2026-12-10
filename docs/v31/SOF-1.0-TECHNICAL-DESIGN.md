@@ -393,3 +393,15 @@ Schema：
 - `schemas/v31/decision-log.schema.json`
 
 实施状态（2026-12-06）：`ENV-001` Preflight 已实现并通过独立回归测试，但仍未接入完整 V31 运行时；Rule Freeze、Decision Log、Canonical Checks、Orchestrator、Evidence DAG/Gate、Renderer 和 Sign-off 继续待实现。端到端验收前状态仍为 PARTIALLY IMPLEMENTED，Preflight 单项通过不得解释为生产就绪。
+
+
+## 17. Aggregation & Sorting Policy（多级排序规则）
+
+V31 排序执行 `registries/v31/aggregation_sorting_policy.v1.json`，以用户最近确认的完整型号排序序列作为 Golden 基准。不得退化为全清单统一按截面大小排序。
+
+主分类顺序：
+`HV_POWER → MINERAL → FIRE_LSZH_POWER → FIRE_LSZH_SINGLE_WIRE → FIRE_LSZH_CONTROL → FIRE_LSZH_WEAK → FIRE_WEAK_RESISTANT → LSZH_POWER → FLAME_POWER → LSZH_SINGLE_WIRE → LSZH_CONTROL → LSZH_WEAK → FLAME_WEAK → CONTROL → SINGLE_WIRE → COMMUNICATION`。
+
+组内排序必须使用显式产品族优先级；矿物电缆按用户指定的结构族排序，电力电缆按结构族/主截面/附加芯截面排序，控制线按产品族/芯数/截面排序，弱电线按产品族/对绞结构/截面排序。
+
+用户要求保留原始顺序时，必须关闭排序和聚合。排序只改变行顺序，不改变型号、数量、单位和备注。不同前缀、B1/B2、电压、铠装及芯数结构不得错误合并。

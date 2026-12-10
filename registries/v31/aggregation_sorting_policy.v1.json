@@ -18,11 +18,12 @@
       "group_id": "HV_POWER",
       "label": "中高压电力电缆",
       "match": [
-        "8.7/15kV",
-        "6/10kV",
-        "8.7/10kV"
+        "WDZAN-YJY23",
+        "ZC-YJV22-8.7/15kV",
+        "WDZAN-YJY-8.7/15kV",
+        "ZA-YJV-8.7/15kV"
       ],
-      "notes": "高压电力电缆置于清单最前；组内按用户确认的产品族顺序，再按电压和主截面。"
+      "notes": "按用户Golden顺序排列高压电力电缆；同组先按型号族，再按截面。"
     },
     {
       "rank": 20,
@@ -35,51 +36,51 @@
         "YTTW",
         "YTTWY"
       ],
-      "notes": "BTTRZ 按专用结构顺序，不与普通电力电缆混排。"
+      "notes": "矿物绝缘电缆独立成组；先四芯+附加芯，再三芯+双附加芯，再单结构。"
     },
     {
       "rank": 30,
-      "group_id": "FIRE_POWER",
+      "group_id": "FIRE_LSZH_POWER",
       "label": "消防低烟无卤电力电缆",
       "match": [
-        "WDZN-YJY",
-        "WDZCN-YJY",
-        "WDZB-YJY",
-        "WDZAN-YJY",
-        "WDZAN-YJY23"
+        "WDZN-YJY"
       ],
-      "notes": "先电力电缆，再消防单芯电线、控制电缆和消防弱电线。"
+      "notes": "先按用户指定结构族排序。"
     },
     {
       "rank": 31,
-      "group_id": "FIRE_SINGLE_WIRE",
+      "group_id": "FIRE_LSZH_SINGLE_WIRE",
       "label": "消防低烟无卤单芯电线",
       "match": [
         "WDZN-BYJ",
-        "WDZBN-BYJ",
-        "WDZB-BYJ",
-        "WDZ-BYJ"
+        "WDZBN-BYJ"
       ]
     },
     {
       "rank": 32,
-      "group_id": "FIRE_CONTROL",
+      "group_id": "FIRE_LSZH_CONTROL",
       "label": "消防低烟无卤控制电缆",
       "match": [
-        "WDZN-KYJY",
-        "WDZ-KYJY"
+        "WDZN-KYJY"
       ]
     },
     {
       "rank": 33,
-      "group_id": "FIRE_WEAK_CURRENT",
-      "label": "消防弱电、软线及通信线",
+      "group_id": "FIRE_LSZH_WEAK",
+      "label": "消防低烟无卤弱电线",
       "match": [
         "WDZN-RYJS",
         "WDZN-RYS",
         "WDZN-RYJYP",
         "WDZN-RYY",
-        "WDZN-RYJY",
+        "WDZN-RYJY"
+      ]
+    },
+    {
+      "rank": 34,
+      "group_id": "FIRE_WEAK_RESISTANT",
+      "label": "耐火弱电/控制线",
+      "match": [
         "ZCN-RVSP",
         "N-KVV"
       ]
@@ -90,20 +91,18 @@
       "label": "普通低烟无卤电力电缆",
       "match": [
         "WDZ-YJY",
-        "WDZN-YJY",
-        "WDZC-YJY",
         "WDZCN-YJY",
+        "WDZC-YJY",
         "WDZB-YJY"
-      ],
-      "notes": "若已进入消防电力专组，不在本组重复出现；分类优先按用户指定的消防专组规则。"
+      ]
     },
     {
       "rank": 41,
       "group_id": "FLAME_POWER",
       "label": "普通阻燃电力电缆",
       "match": [
-        "ZC-YJV",
         "ZC-YJV22",
+        "ZC-YJV",
         "ZA-YJV",
         "ZB-YJV"
       ]
@@ -114,7 +113,6 @@
       "label": "普通低烟无卤单芯电线",
       "match": [
         "WDZ-BYJ",
-        "WDZN-BYJ",
         "WDZB-BYJ",
         "WDZBN-BYJ"
       ]
@@ -124,14 +122,13 @@
       "group_id": "LSZH_CONTROL",
       "label": "普通低烟无卤控制电缆",
       "match": [
-        "WDZ-KYJY",
-        "WDZN-KYJY"
+        "WDZ-KYJY"
       ]
     },
     {
       "rank": 44,
-      "group_id": "LSZH_WEAK_CURRENT",
-      "label": "普通低烟无卤弱电软线",
+      "group_id": "LSZH_WEAK",
+      "label": "普通低烟无卤弱电线",
       "match": [
         "WDZ-RYJS",
         "WDZ-RYS",
@@ -142,12 +139,11 @@
     },
     {
       "rank": 45,
-      "group_id": "FLAME_WEAK_CURRENT",
-      "label": "普通阻燃弱电软线",
+      "group_id": "FLAME_WEAK",
+      "label": "普通阻燃弱电线",
       "match": [
         "ZA-RVV",
-        "ZC-RVV",
-        "ZC-RVSP"
+        "ZC-RVV"
       ]
     },
     {
@@ -156,8 +152,7 @@
       "label": "普通控制电缆",
       "match": [
         "KVV",
-        "ZC-KVV",
-        "N-KVV"
+        "ZC-KVV"
       ]
     },
     {
@@ -172,15 +167,15 @@
     {
       "rank": 70,
       "group_id": "COMMUNICATION",
-      "label": "通信、网络及其他弱电线缆",
+      "label": "普通通信及其他弱电",
       "match": [
         "RVVP",
+        "ZC-RVSP",
         "RVSP",
+        "ZA-RVV",
         "RVV",
-        "CAT5E",
         "CAT6",
-        "UTP",
-        "FTP",
+        "CAT5E",
         "SYV",
         "同轴电缆",
         "光缆",
@@ -308,15 +303,16 @@
     ]
   },
   "tie_breakers": [
-    "先使用 primary_group_order 的 rank。",
-    "同组先使用 family_order_within_groups 的显式产品族顺序；未列出的型号不得猜测插入位置，应进入待配置排序项。",
-    "矿物绝缘电缆先按 structure_order.MINERAL 的结构类别，再按主芯截面降序，再按附加芯截面降序。",
-    "电力电缆先按结构类别，再按主芯截面降序，再按附加芯截面降序。",
-    "控制电缆先按芯数降序，同芯数按截面降序；若用户提供的 Golden 排序明确了不同产品族次序，以 Golden 顺序为准。",
-    "单芯线按截面降序。",
-    "弱电线缆先按产品族，再按芯数/对绞结构，再按截面。",
-    "型号完整指纹不同的物料不得合并；B1/B2、前缀、电压、铠装代号均属于指纹字段。"
+    "按 primary_group_order 的 rank 分组，组别判断使用完整产品前缀+核心型号，不得用宽泛子串匹配造成 WDZN-YJY 被误分到普通 WDZ-YJY 组。",
+    "同组先按 family_order_within_groups 中的显式型号族顺序；Golden 清单已明确顺序时，以 Golden 顺序优先。",
+    "矿物电缆结构顺序：4×A+1×B → 3×A+2×B → 4×A → 3×A → 5×A；每种结构内部主芯截面降序，附加芯截面降序。",
+    "电力电缆：先按用户Golden指定的结构族顺序，再按主芯截面降序、附加芯截面降序；不同前缀/电压/铠装结构不得混并。",
+    "控制电缆：按Golden型号族顺序；同型号族按芯数降序、截面降序。",
+    "单芯电线：按型号族优先级，再按截面降序。",
+    "弱电线缆：先按产品族优先级，再按对绞/芯数结构，最后按截面。",
+    "同一规格的数量聚合仅在用户要求聚合时执行；原始顺序模式必须完全绕过排序和聚合。",
+    "完整型号指纹不同的物料不得合并；B1/B2、阻燃/耐火前缀、电压、产品型号、铠装代号和截面结构均属于指纹字段。"
   ],
   "original_order_override": "若用户说保留原有顺序/按原顺序输出，跳过全部排序逻辑；只执行标准化与校验。",
-  "golden_example": "用户于本轮提供的完整排序型号序列，作为 V31 sorting Golden Case；后续测试须验证分组边界和组内顺序。"
+  "golden_example": "本策略的Golden排序基准为用户最近一次提供的完整型号序列（从WDZAN-YJY23-8.7/15kV 3×300开始，以RVV-300/500V 2×1.0结束）。"
 }

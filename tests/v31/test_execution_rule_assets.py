@@ -9,8 +9,9 @@ ROOT=Path(__file__).resolve().parents[2]
 class ExecutionRuleAssetTests(unittest.TestCase):
     def test_all_executable_rules_are_pinned_and_load(self):
         result=load_execution_rule_assets(ROOT)
-        self.assertEqual(len(result["modules"]),6)
+        self.assertEqual(len(result["modules"]),7)
         self.assertIn("V31-PROVENANCE",result["modules"])
+        self.assertIn("V31-COMPOSITE-TO-SINGLE-CORE",result["modules"])
 
     def test_modified_module_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

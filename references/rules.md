@@ -12,6 +12,7 @@ N/NS/NJ 单独作前缀时（如 `N-KVV`）不触发。
 | WDZN-VV | WDZN-YJY |
 | WDZN-KVV | WDZN-KYJY |
 | WDZN-RVV | WDZN-RYJY |
+| WDZ*-RVV（所有 WDZ 系列前缀） | 同前缀 WDZ*-RYJY | 用户明确授权的全局产品族映射；保留完整前缀、耐火/阻燃等级、电压、芯数、截面及备注；不扩展到 RVVP/RVSP 或无 WDZ 前缀的 RVV。 |
 | WDZCN-RVVP | WDZCN-RYJYP |
 | WDZCN-RVSP | WDZCN-RYJSP |
 | WDZ-RVS / WDZN-RVS | WDZ-RYJS / WDZN-RYJS |
@@ -156,3 +157,14 @@ NI/NII/NIII（桥架耐火等级，JB/T 10216）出现在电缆型号中时，�
 ## §8 型号指纹严格匹配
 
 合并前必须验证五项全部一致：前缀 + 核心型号 + B1后缀 + 电压等级 + 截面规格。任一不同即为独立物料。
+
+
+## §4.6 WDZ 系列 RVV 全局映射（用户正式授权）
+
+- 适用范围：完整前缀属于 WDZ 系列（包括 WDZ、WDZN、WDZB、WDZBN、WDZC、WDZCN、WDZA 等已登记组合）且核心产品型号为 RVV。
+- 标准化动作：`WDZ*-RVV → 同前缀 WDZ*-RYJY`。
+- 保留字段：原阻燃/耐火前缀、已明确电压等级、芯数、截面、数量、单位及备注；只替换核心产品型号 RVV 为 RYJY。
+- 不得把前缀改成其他等级，不得删除 N，不得改变芯数或截面。
+- 不扩展至无 WDZ 前缀的 RVV，也不扩展至 RVVP、RVSP、RVS。
+- 本规则优先于旧版“WDZ*-RVV 可在 RYJY/RYY 间条件选择”的表述；后续不得再自行选择 RYY。
+- 电压等级仍按对应产品/芯数/截面规则单独核验；型号映射本身不自动补电压。

@@ -29,12 +29,12 @@
 | BVR | BYJR | 软导体，无护套，禁止误映射为BYJ |
 | RV | RYJ | 软导体，无护套（连接软线级） |
 | BVV | BYJY | 硬导体，有护套 |
-| RVV | 无 WDZ 前缀时保留 RVV；WDZ*-RVV → 同前缀 WDZ*-RYJY | 用户已明确授权：凡完整前缀属于 WDZ 系列且产品型号为 RVV，统一转换为对应 RYJY；保留原阻燃/耐火等级前缀、电压、芯数、截面及其他字段。不得套用到 ZC-RVV、普通 RVV 或 WDZ*-RVVP / WDZ*-RVSP。不得再在 RYY 与 RYJY 之间自行选择。|
+| RVV | 普通 RVV 保留；精确 WDZ-RVV → WDZ-RYJY；精确 WDZN-RVV → WDZN-RYJY | 用户确认的两个前缀映射；保留电压、芯数、截面和数量。不得自动扩展到 WDZB/WDZC/WDZA 等其他前缀，也不得套用到 RVVP/RVSP。|
 | RVVP | RYJYP | 屏蔽软护套线 |
 | RVSP | 无 WDZ 前缀时保留 RVSP；WDZ*-RVSP 可进入 WDZ*-RYJSP 条件映射 | 只有原始型号带 WDZ 系列前缀，且低烟无卤材料、屏蔽/对绞结构及用途条件均匹配时，才允许按对应规则转换；不得对 ZC-RVSP 等无 WDZ 前缀型号套用 |
 | RVS | RYJS | 双绞线 |
 
-> ⚠ R（软导体）≠ 无R（硬导体），严禁互换。RYJ 无护套，RYJY 有护套，不同型号。企业已明确授权 WDZ 系列 RVV → 同前缀 RYJY 的专用映射；该授权不扩展到无 WDZ 前缀的 RVV，也不扩展到 RVVP/RVSP。没有 WDZ 前缀时，RVV 保留原型号。
+> ⚠ R（软导体）≠ 无R（硬导体），严禁互换。RYJ 无护套，RYJY 有护套，不同型号。企业仅明确授权 WDZ-RVV→WDZ-RYJY、WDZN-RVV→WDZN-RYJY；不得扩大到其他 WDZ 前缀或 RVVP/RVSP。没有上述精确前缀时，RVV 保留原型号。
 
 ## GB/T 19666-2019 燃烧特性前缀矩阵
 

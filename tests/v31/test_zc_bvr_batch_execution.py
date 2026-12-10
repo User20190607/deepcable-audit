@@ -51,9 +51,10 @@ class ZCBVRBatchExecutionTests(unittest.TestCase):
         self.assertEqual(result["provenance"]["source_row_count"], 20)
 
         tsv_lines = result["tsv"].splitlines()
-        self.assertEqual(tsv_lines[0], "型号\t单位\t数量\t\t备注")
-        self.assertEqual(len(tsv_lines), len(result["aggregate"]) + 1)
+        self.assertEqual(len(tsv_lines), len(result["aggregate"]))
+        self.assertNotEqual(tsv_lines[0].split("\t")[0], "型号")
         self.assertTrue(all(len(line.split("\t")) == 5 for line in tsv_lines))
+        self.assertTrue(all(line.split("\t")[3] == "" for line in tsv_lines))
 
 
 if __name__ == "__main__":

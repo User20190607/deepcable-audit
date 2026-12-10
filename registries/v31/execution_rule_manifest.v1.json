@@ -8,7 +8,7 @@
     {
       "module_id": "V31-PIPELINE",
       "path": "tools/v31/pipeline.py",
-      "expected_git_blob_sha": "e6132f86b29bc3f6e9b96120fc731e65c82178e6"
+      "expected_git_blob_sha": "16913a2b86567df8ef51115946fb2ca0f921038e"
     },
     {
       "module_id": "V31-TWISTED-PAIR",

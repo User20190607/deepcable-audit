@@ -243,6 +243,36 @@ def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any
             issues.append(f"INDEPENDENT_VOLTAGE_RULE_MISSING:{model}")
     return issues
 
+def _serialize_tsv5(aggregate: list[dict[str, Any]]) -> tuple[str | None, list[str]]:
+    """Serialize data rows only using the immutable five-column TSV contract.
+
+    Column 4 is intentionally blank. No header row is emitted.
+    """
+    lines: list[str] = []
+    for index, row in enumerate(aggregate, start=1):
+        fields = [
+            str(row.get("model", "")),
+            str(row.get("unit", "")),
+            format(_decimal(row.get("quantity")), "f"),
+            "",
+            str(row.get("remark", "")),
+        ]
+        if not fields[0] or not fields[1]:
+            return None, [f"TSV5_REQUIRED_FIELD_MISSING:{index}"]
+        if any(any(char in value for char in ("\t", "\r", "\n")) for value in fields):
+            return None, [f"TSV5_FIELD_CONTAINS_DELIMITER:{index}"]
+        line = "\t".join(fields)
+        columns = line.split("\t")
+        if len(columns) != 5 or columns[3] != "":
+            return None, [f"TSV5_COLUMN_CONTRACT_FAILED:{index}"]
+        if columns[0].strip() == "型号":
+            return None, [f"TSV5_HEADER_ROW_FORBIDDEN:{index}"]
+        lines.append(line)
+    if not lines:
+        return None, ["TSV5_EMPTY_OUTPUT"]
+    return "\n".join(lines), []
+
+
 def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, source_metadata: dict[str, Any] | None = None, authorized_patches: list[dict[str, Any]] | None = None, decision_log_path: str | Path | None = None, execution_id: str | None = None) -> dict[str, Any]:
     """Run the full deterministic V31 list pipeline; no TSV on any HOLD/BLOCK."""
     if not source_rows:
@@ -341,12 +371,18 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
         provenance.append(build_row_provenance(source, row, rule_asset_fingerprints, patch_events.get(source_id, [])))
     if audit:
         return {"status": "BLOCK", "tsv": None, "rows": parsed, "aggregate": aggregate, "findings": [{"severity": "BLOCK", "message": x} for x in audit]}
-    lines = ["型号\t单位\t数量\t\t备注"]
-    for row in aggregate:
-        qty = format(row["quantity"], "f")
-        lines.append(f"{row['model']}\t{row['unit']}\t{qty}\t\t{row['remark']}")
+    tsv, serialization_issues = _serialize_tsv5(aggregate)
+    if serialization_issues:
+        return {
+            "status": "BLOCK",
+            "tsv": None,
+            "rows": parsed,
+            "aggregate": aggregate,
+            "findings": [{"severity": "BLOCK", "message": issue} for issue in serialization_issues],
+            "warnings": warnings,
+        }
     return {
-        "status": "PASS", "tsv": "\n".join(lines), "rows": parsed,
+        "status": "PASS", "tsv": tsv, "rows": parsed,
         "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
         "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "composite YJV 3+1+1 to single-core expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], },
         "provenance": {"execution_id": execution_id, "execution_rule_manifest_version": execution_assets["manifest_version"], "execution_rule_modules": execution_assets["modules"], "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": source_sha256, "source_row_count": len(source_rows), "rows": provenance, "input_fingerprint": source_fingerprint, "authorized_patch_count": sum(len(x) for x in patch_events.values())},

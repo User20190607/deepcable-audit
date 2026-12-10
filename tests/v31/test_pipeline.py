@@ -19,6 +19,11 @@ class V31EndToEndPipelineTests(unittest.TestCase):
         self.assertIn("BVR-450/750V 1×2.5", result["tsv"])
         self.assertEqual(len(result["aggregate"]), 3)
         self.assertEqual(result["audit"]["status"], "PASS")
+        tsv_lines = result["tsv"].splitlines()
+        self.assertEqual(len(tsv_lines), len(result["aggregate"]))
+        self.assertNotEqual(tsv_lines[0].split("\t")[0], "型号")
+        self.assertTrue(all(len(line.split("\t")) == 5 for line in tsv_lines))
+        self.assertTrue(all(line.split("\t")[3] == "" for line in tsv_lines))
 
     def test_missing_family_rule_holds_and_emits_no_tsv(self):
         rows = [{"row_id": "R1", "raw_model": "UNKNOWN 3×2.5", "quantity": "1", "unit": "m"}]

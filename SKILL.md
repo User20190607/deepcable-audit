@@ -189,6 +189,38 @@ interpret_model('ZC-RVS-300/300V-2×1.5')
 
 该列自动出现在输出 Excel 的"标准化采购清单"Sheet 中（规格型号之后），控制台输出也同步显示。
 
+## Aggregation & sorting policy (mandatory)
+
+For aggregated procurement output, load `registries/v31/aggregation_sorting_policy.v1.json` and follow its exact group/family/structure priorities. Do not globally sort all cable models by cross-section.
+
+User-confirmed primary group order:
+1. 中高压电力电缆
+2. 矿物绝缘电缆
+3. 消防低烟无卤电力电缆
+4. 消防低烟无卤单芯电线
+5. 消防低烟无卤控制电缆
+6. 消防低烟无卤弱电线（RYJS、RYS、RYJYP、RYY、RYJY）
+7. 耐火弱电/控制线（如 ZCN-RVSP、N-KVV）
+8. 普通低烟无卤电力电缆
+9. 普通阻燃电力电缆
+10. 普通低烟无卤单芯电线
+11. 普通低烟无卤控制电缆
+12. 普通低烟无卤弱电线
+13. 普通阻燃弱电线
+14. 普通控制电缆
+15. 普通单芯电线
+16. 普通通信及其他弱电线缆
+
+Within groups, follow the registry's explicit product-family order before structure and cross-section. BTTRZ structure order: 4×A+1×B → 3×A+2×B → 4×A → 3×A → 5×A; within each structure, main conductor cross-section descends, then auxiliary core descends. Power cable structures follow the user Golden sequence; control cable uses family priority then core count and section; single-core wires use family priority then section; weak-current cables use family priority then pair/core structure then section.
+
+Hard constraints:
+- Keep WDZN and WDZ product families in their user-defined separate groups; never let broad substring matching misclassify them.
+- Keep B1/B2, prefix, voltage, product code, armor suffix, core structure and section in the item fingerprint.
+- Sort changes row order only; it must not change model, quantity, unit or remarks.
+- Aggregate only when the user asks for aggregation and only for identical complete fingerprints.
+- If the user says preserve original order, disable both sorting and aggregation.
+- Unknown product families must not be guessed into a nearby group; report for policy review.
+
 ## Phase 6: Output (6-Sheet)
 
 Use `build_output()` from `excel_output` (or the CLI `deepcable_run.py`):

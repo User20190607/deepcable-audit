@@ -1,0 +1,345 @@
+{
+  "registry_id": "V31-USER-CONFIRMED-CORRECTION-REGISTRY",
+  "registry_version": "1.0.0",
+  "status": "ACTIVE_USER_AUTHORIZED_RULESET",
+  "effective_branch": "v31/sof-1.0-design",
+  "authority": "Explicit user-confirmed corrections from the supplied 143-row cable list and subsequent clarifications.",
+  "policy": {
+    "exact_match_only": true,
+    "preserve_original_input": true,
+    "preserve_source_row_order": true,
+    "preserve_quantity_unless_explicit_multiplier": true,
+    "preserve_unit": true,
+    "no_unapproved_prefix_expansion": true,
+    "no_automatic_voltage_inference_unless_rule_states_voltage": true,
+    "adjusted_spec_must_record_original_spec_in_remark": true,
+    "quantity_multiplier_must_be_applied_with_core_count_conversion": true,
+    "corrections_are_enterprise_normalization_rules_not_automatic_proof_of_national_standard_compliance": true
+  },
+  "rules": [
+    {
+      "rule_id": "UCR-001",
+      "category": "CORE_COUNT_AND_QUANTITY",
+      "source_pattern": "WDZN-RYS 4×S",
+      "target_pattern": "WDZN-RYS 2×S",
+      "quantity_multiplier": "2",
+      "action": "Replace four-core RYS configuration with two-core configuration and multiply length by 2.",
+      "evidence_examples": [
+        {
+          "source": "WDZN-RYS 4×1.5",
+          "source_qty": "6.27",
+          "target": "WDZN-RYS-300/300V 2×1.5",
+          "target_qty": "12.54"
+        }
+      ],
+      "constraints": [
+        "Applies to the confirmed WDZN-RYS four-core input pattern only.",
+        "Preserve section S.",
+        "Do not apply to other core counts or prefixes without a matching rule."
+      ]
+    },
+    {
+      "rule_id": "UCR-002",
+      "category": "CORE_COUNT_AND_QUANTITY",
+      "source_pattern": "WDZN-RYJS 4×S",
+      "target_pattern": "WDZN-RYJS 2×S",
+      "quantity_multiplier": "2",
+      "action": "Replace four-core RYJS configuration with two-core configuration and multiply length by 2.",
+      "evidence_examples": [
+        {
+          "source": "WDZN-RYJS 4×1.5",
+          "source_qty": "534.73",
+          "target": "WDZN-RYJS-300/300V 2×1.5",
+          "target_qty": "1069.46"
+        }
+      ],
+      "constraints": [
+        "Applies to the confirmed WDZN-RYJS four-core input pattern only.",
+        "Preserve section S.",
+        "Do not apply to other core counts or prefixes without a matching rule."
+      ]
+    },
+    {
+      "rule_id": "UCR-003",
+      "category": "TYPO_CLEANUP_AND_CORE_COUNT",
+      "source": "WDZN-RYS-BVR 4×2.5",
+      "target": "WDZN-RYS-300/300V 2×2.5",
+      "quantity_multiplier": "2",
+      "action": "Remove the erroneous embedded BVR token; apply the WDZN-RYS four-to-two-core conversion; double length.",
+      "evidence_examples": [
+        {
+          "source_qty": "1622.86",
+          "target_qty": "3245.72"
+        }
+      ],
+      "constraints": [
+        "Exact confirmed typo case; do not generalize removal of BVR from other models."
+      ]
+    },
+    {
+      "rule_id": "UCR-004",
+      "category": "PRODUCT_FAMILY_MAPPING",
+      "source_pattern": "WDZ-RV 2×S",
+      "target_pattern": "WDZ-RYJS-300/300V 2×S",
+      "quantity_multiplier": "1",
+      "action": "For the confirmed two-core WDZ-RV cases, normalize product family to WDZ-RYJS and assign 300/300V.",
+      "evidence_examples": [
+        {
+          "source": "WDZ-RV 2×0.5",
+          "target": "WDZ-RYJS-300/300V 2×0.5"
+        },
+        {
+          "source": "WDZ-RV 2×2.5",
+          "target": "WDZ-RYJS-300/300V 2×2.5"
+        }
+      ],
+      "constraints": [
+        "Limited to the confirmed WDZ-RV two-core cases and sizes; do not generalize to plain RV or other prefixes."
+      ]
+    },
+    {
+      "rule_id": "UCR-005",
+      "category": "PRODUCT_FAMILY_MAPPING",
+      "source": "WDZ-RVV",
+      "target": "WDZ-RYJY",
+      "quantity_multiplier": "1",
+      "action": "Exact WDZ-RVV product-family conversion; preserve voltage, core count, section and quantity.",
+      "constraints": [
+        "Applies to exact WDZ prefix only."
+      ]
+    },
+    {
+      "rule_id": "UCR-006",
+      "category": "PRODUCT_FAMILY_MAPPING",
+      "source": "WDZN-RVV",
+      "target": "WDZN-RYJY",
+      "quantity_multiplier": "1",
+      "action": "Exact WDZN-RVV product-family conversion; preserve WDZN prefix, voltage, core count, section and quantity.",
+      "constraints": [
+        "Applies to exact WDZN prefix only; do not expand to WDZB/WDZC/WDZA or arbitrary WDZ-family prefixes."
+      ]
+    },
+    {
+      "rule_id": "UCR-007",
+      "category": "VOLTAGE_CONFIRMATION",
+      "source": "WDZ-RYJY 5×0.5",
+      "target": "WDZ-RYJY-300/300V 5×0.5",
+      "quantity_multiplier": "1",
+      "action": "Use the explicitly user-confirmed 300/300V rating for this exact product/size case.",
+      "constraints": [
+        "This is an exact confirmed case, not a universal voltage rule for all RYJY models."
+      ]
+    },
+    {
+      "rule_id": "UCR-008",
+      "category": "PRODUCT_FAMILY_MAPPING",
+      "source": "WDZN-VVP 2×1.5",
+      "target": "WDZN-RYJYP 2×1.5",
+      "quantity_multiplier": "1",
+      "action": "Exact material/product-family correction; preserve WDZN prefix and conductor structure.",
+      "constraints": [
+        "Do not infer or add a voltage rating unless separately supported."
+      ]
+    },
+    {
+      "rule_id": "UCR-009",
+      "category": "PREFIX_CORRECTION_AND_STRUCTURE_FORMAT",
+      "source": "ZN-RVSP 2×S",
+      "target": "ZCN-RVSP 1×2×S",
+      "quantity_multiplier": "1",
+      "action": "Correct the exact ZN-RVSP prefix to ZCN-RVSP and express the pair structure as 1×2×S.",
+      "constraints": [
+        "Exact confirmed product-family case; do not create a global ZN-to-ZCN prefix rule."
+      ]
+    },
+    {
+      "rule_id": "UCR-010",
+      "category": "STRUCTURE_FORMAT",
+      "source": "RVSP 2×S",
+      "target": "RVSP 1×2×S",
+      "quantity_multiplier": "1",
+      "action": "Express one pair as one group of two cores; preserve quantity.",
+      "constraints": [
+        "Applies to RVSP pair structure; do not multiply quantity or split the pair into two independent conductors."
+      ]
+    },
+    {
+      "rule_id": "UCR-011",
+      "category": "STRUCTURE_FORMAT",
+      "source": "ZC-RVSP 2×S",
+      "target": "ZC-RVSP 1×2×S",
+      "quantity_multiplier": "1",
+      "action": "Preserve ZC prefix and voltage; normalize pair structure to 1×2×S.",
+      "constraints": [
+        "Do not change ZC prefix."
+      ]
+    },
+    {
+      "rule_id": "UCR-012",
+      "category": "PRODUCT_FAMILY_MAPPING",
+      "source": "BVZR-RVV 2×6",
+      "target": "ZC-RVV 2×6",
+      "quantity_multiplier": "1",
+      "action": "Exact user-confirmed correction of this malformed prefix/product combination.",
+      "constraints": [
+        "Exact case only; do not infer a general BVZR prefix mapping."
+      ]
+    },
+    {
+      "rule_id": "UCR-013",
+      "category": "PRODUCT_FAMILY_MAPPING",
+      "source": "WDZAN-YJY22",
+      "target": "WDZAN-YJY23",
+      "quantity_multiplier": "1",
+      "action": "Correct armored cable suffix from 22 to 23; preserve voltage and conductor specification.",
+      "constraints": [
+        "Exact WDZAN-YJY product family correction."
+      ]
+    },
+    {
+      "rule_id": "UCR-014",
+      "category": "AUXILIARY_CORE_SIZE_CORRECTION",
+      "source": "4×150+1×95",
+      "target": "4×150+1×70",
+      "quantity_multiplier": "1",
+      "action": "Use user-authorized common pairing correction; preserve length and record original specification in remark.",
+      "remark_template": "原4×150+1×95"
+    },
+    {
+      "rule_id": "UCR-015",
+      "category": "AUXILIARY_CORE_SIZE_CORRECTION",
+      "source": "4×150+1×90",
+      "target": "4×150+1×70",
+      "quantity_multiplier": "1",
+      "action": "Use user-authorized common pairing correction; preserve length and record original specification in remark.",
+      "remark_template": "原4×150+1×90"
+    },
+    {
+      "rule_id": "UCR-016",
+      "category": "AUXILIARY_CORE_SIZE_CORRECTION",
+      "source": "3×150+2×95",
+      "target": "3×150+2×70",
+      "quantity_multiplier": "1",
+      "action": "Use user-authorized common pairing correction; preserve length and record original specification in remark.",
+      "remark_template": "原3×150+2×95"
+    },
+    {
+      "rule_id": "UCR-017",
+      "category": "VOLTAGE_NORMALIZATION",
+      "source": "BTTRZ-1.0",
+      "target": "BTTRZ-0.6/1kV",
+      "quantity_multiplier": "1",
+      "action": "Normalize the confirmed BTTRZ shorthand voltage to 0.6/1kV.",
+      "constraints": [
+        "Applies to the confirmed BTTRZ-1.0 shorthand; preserve explicit different voltage values."
+      ]
+    },
+    {
+      "rule_id": "UCR-018",
+      "category": "PRODUCT_NAME_NORMALIZATION",
+      "source": "Cat.6 UTP",
+      "target": "CAT6",
+      "quantity_multiplier": "1",
+      "action": "Normalize the confirmed CAT6 UTP product label to CAT6."
+    },
+    {
+      "rule_id": "UCR-019",
+      "category": "PRODUCT_FAMILY_MAPPING",
+      "source": "WDZ-RV 2×0.5 / WDZ-RV 2×2.5",
+      "target": "WDZ-RYJS-300/300V 2×0.5 / WDZ-RYJS-300/300V 2×2.5",
+      "quantity_multiplier": "1",
+      "action": "Explicit examples supporting UCR-004."
+    }
+  ],
+  "regression_cases": [
+    {
+      "input": "WDZN-RYS 4×1.5",
+      "qty": "6.27",
+      "expected_model": "WDZN-RYS-300/300V 2×1.5",
+      "expected_qty": "12.54"
+    },
+    {
+      "input": "WDZN-RYJS 4×1.5",
+      "qty": "534.73",
+      "expected_model": "WDZN-RYJS-300/300V 2×1.5",
+      "expected_qty": "1069.46"
+    },
+    {
+      "input": "WDZN-RYS-BVR 4×2.5",
+      "qty": "1622.86",
+      "expected_model": "WDZN-RYS-300/300V 2×2.5",
+      "expected_qty": "3245.72"
+    },
+    {
+      "input": "WDZ-RV 2×0.5",
+      "expected_model": "WDZ-RYJS-300/300V 2×0.5"
+    },
+    {
+      "input": "WDZ-RV 2×2.5",
+      "expected_model": "WDZ-RYJS-300/300V 2×2.5"
+    },
+    {
+      "input": "WDZ-RVV 2×0.5",
+      "expected_model": "WDZ-RYJY 2×0.5"
+    },
+    {
+      "input": "WDZN-RVV 2×0.5",
+      "expected_model": "WDZN-RYJY 2×0.5"
+    },
+    {
+      "input": "WDZ-RYJY 5×0.5",
+      "expected_model": "WDZ-RYJY-300/300V 5×0.5"
+    },
+    {
+      "input": "WDZN-VVP 2×1.5",
+      "expected_model": "WDZN-RYJYP 2×1.5"
+    },
+    {
+      "input": "ZN-RVSP 2×1.5",
+      "expected_model": "ZCN-RVSP 1×2×1.5"
+    },
+    {
+      "input": "RVSP 2×1.0",
+      "expected_model": "RVSP 1×2×1.0"
+    },
+    {
+      "input": "ZC-RVSP 2×1.5",
+      "expected_model": "ZC-RVSP 1×2×1.5"
+    },
+    {
+      "input": "BVZR-RVV 2×6",
+      "expected_model": "ZC-RVV 2×6"
+    },
+    {
+      "input": "WDZAN-YJY22-8.7/15kV 3×300",
+      "expected_model": "WDZAN-YJY23-8.7/15kV 3×300"
+    },
+    {
+      "input": "BTTRZ-1.0 3×35+2×16",
+      "expected_model": "BTTRZ-0.6/1kV 3×35+2×16"
+    },
+    {
+      "input": "Cat.6 UTP",
+      "expected_model": "CAT6"
+    },
+    {
+      "input": "WDZ-YJY 4×150+1×95",
+      "expected_model": "WDZ-YJY 4×150+1×70",
+      "expected_remark": "原4×150+1×95",
+      "quantity_unchanged": true
+    },
+    {
+      "input": "WDZ-YJY 4×150+1×90",
+      "expected_model": "WDZ-YJY 4×150+1×70",
+      "expected_remark": "原4×150+1×90",
+      "quantity_unchanged": true
+    },
+    {
+      "input": "BTTRZ 3×150+2×95",
+      "expected_model": "BTTRZ 3×150+2×70",
+      "expected_remark": "原3×150+2×95",
+      "quantity_unchanged": true
+    }
+  ],
+  "implementation_note": "This registry is an enterprise/user-authorized correction set. It must be loaded by the runtime before normalization to become operational. Until the runtime integration and regression tests pass, do not claim automatic enforcement."
+}

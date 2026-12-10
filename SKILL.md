@@ -93,6 +93,17 @@ if re.match(r'^[\d\*\×\+]+$', raw):
     # → ask user for cable type prefix
 ```
 
+## User-confirmed correction registry (mandatory, before normalization)
+
+Before normalizing any cable list, load and apply `registries/v31/user_confirmed_correction_registry.v1.json`.
+- Match exact source patterns and rule IDs; never broaden a case-specific correction to neighboring prefixes/product families.
+- Apply quantity multipliers only where the matched rule explicitly specifies them. For the confirmed WDZN-RYS / WDZN-RYJS four-core miswrite cases, convert 4 cores to 2 cores and multiply length by 2.
+- Normalize RVSP pair notation as `1×2×S`; this notation change does not multiply quantity.
+- Preserve source row order when the user requests original order. Do not aggregate, sort, or deduplicate unless requested.
+- For authorized auxiliary-core corrections, keep quantity unchanged and put the original specification in the remark.
+- Record original model, normalized model, matched rule_id, original quantity, multiplier, resulting quantity, and authorization source in audit evidence.
+- If no exact rule matches, do not infer a nearby mapping; use the normal registry/standard checks or HOLD.
+
 ## Phase 3: Normalize each record
 
 ```python

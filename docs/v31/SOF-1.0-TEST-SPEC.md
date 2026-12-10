@@ -199,3 +199,28 @@ Schema 文件：
 - 冻结后的 Decision Log 可追加新事件；旧 Freeze 仍须验证其原始事件前缀，不能把新决定静默并入旧冻结。
 
 当前代码状态：Rule Freeze/Decision Log 候选 API 已提交；尚未接入 Preflight CLI/API 或强制 Orchestrator Gate。测试规范已定义，不代表目标 Python 3.11 环境中的测试已经执行通过。
+
+
+## 8.10 User-confirmed correction registry regression
+
+Registry: `registries/v31/user_confirmed_correction_registry.v1.json`
+Tests: `tests/v31/test_user_confirmed_correction_registry.py`
+
+Required regression assertions:
+- WDZN-RYS 4×S → WDZN-RYS 2×S; quantity ×2.
+- WDZN-RYJS 4×S → WDZN-RYJS 2×S; quantity ×2.
+- WDZN-RYS-BVR 4×2.5 → WDZN-RYS 2×2.5; quantity ×2.
+- WDZ-RV 2×0.5 / 2×2.5 → WDZ-RYJS-300/300V with same core count/section; quantity unchanged.
+- WDZ-RVV → WDZ-RYJY and WDZN-RVV → WDZN-RYJY are separate exact mappings; do not generalize to other prefixes.
+- WDZ-RYJY 5×0.5 has explicitly confirmed 300/300V.
+- WDZN-VVP 2×1.5 → WDZN-RYJYP 2×1.5.
+- RVSP 2×S → RVSP 1×2×S; quantity unchanged.
+- ZN-RVSP 2×S → ZCN-RVSP 1×2×S; do not create global ZN prefix replacement.
+- BVZR-RVV 2×6 → ZC-RVV 2×6 only as exact case.
+- WDZAN-YJY22 → WDZAN-YJY23 exact product family correction.
+- BTTRZ-1.0 → BTTRZ-0.6/1kV for the confirmed shorthand case.
+- Cat.6 UTP → CAT6.
+- Authorized 150mm² auxiliary-core corrections must preserve quantity and retain the original specification in remarks.
+- Any unmatched nearby pattern must remain unchanged or HOLD; no generalized inference.
+
+Hard invariant: only the explicitly designated four-core RYS/RYJS correction cases multiply quantity by 2. Structure notation changes and auxiliary-core corrections do not change quantity.

@@ -189,6 +189,21 @@ interpret_model('ZC-RVS-300/300V-2×1.5')
 
 该列自动出现在输出 Excel 的"标准化采购清单"Sheet 中（规格型号之后），控制台输出也同步显示。
 
+## Computer & instrumentation shielded cable module (mandatory routing)
+
+When a model belongs to the computer/instrumentation shielded cable family (for example DJYVP, DJYPV, DJYPVP, DJYP2VP2, DJYP3VP3, DJYPVP22, DJYYP), load `registries/v31/computer_instrumentation_shielded_cable_registry.v1.json` before parsing, normalization, voltage completion, classification or procurement validation.
+
+Mandatory constraints:
+- Keep this family separate from GB/T 9330 control cables and ordinary RVVP flexible screened cords.
+- Parse pair/group count, cores per pair/group, conductor section, individual/overall shielding, shielding material, armor, insulation and sheath separately.
+- For DJYPVP, the first P means individual/pair shielding and terminal P means overall shielding; never collapse the two layers.
+- Do not infer shielding material from P alone; P/P2/P3/P4 are not global interchangeable codes.
+- DJYPVP 300/500V is a common manufacturer reference only. Do not apply 300/500V as a universal lock to all DJ-series models. Missing evidence means preserve the source rating or HOLD.
+- Do not convert DJYPVP to DJYVP, DJYPV, RVVP or another model; do not add Z/ZA/ZB/ZC/N/WD/WDZ/B1/B2 without separate evidence and authorization.
+- JB/T 13486-2018 and TICW/06 are separate technical bases. Record the manufacturer's declared standard; never assume one from the model name alone.
+- Manufacturer catalog ranges are not universal mandatory limits. Check the exact manufacturer's technical sheet and project documents.
+- Low-smoke/halogen-free conversion requires evidence for insulation, sheath, shielding, armor, flame performance and finished-cable testing; do not simply replace PVC with polyolefin in the name.
+
 ## Aggregation & sorting policy (mandatory)
 
 For aggregated procurement output, load `registries/v31/aggregation_sorting_policy.v1.json` and follow its exact group/family/structure priorities. Do not globally sort all cable models by cross-section.

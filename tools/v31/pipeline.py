@@ -27,6 +27,15 @@ from tools.v31.rule_freeze import read_decision_log
 from tools.v31.color_quantity_aggregator import aggregate_colour_quantities
 
 VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
+# A unitless U0/U field needs separators on both sides. The slash in KVVP2/22
+# belongs to the product token and must never match this expression.
+BARE_VOLTAGE_RE = re.compile(r"(?<=[\s-])(\d+(?:\.\d+)?/\d+(?:\.\d+)?)(?=[\s-]|$)")
+# Explicit XLPE power-cable ratings, U0/U only (GB/T 12706.2 and .3).
+MEDIUM_VOLTAGES = {
+    "3.6/6kV", "6/6kV", "6/10kV", "8.7/10kV", "8.7/15kV",
+    "12/20kV", "18/20kV", "18/30kV", "21/35kV", "26/35kV",
+}
+XLPE_POWER_PRODUCTS = ("YJV22", "YJLV", "YJLY", "YJV", "YJY")
 SIZE_RE = re.compile(r"(?P<count>\d+(?:\.\d+)?)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
 PAIR_RE = re.compile(r"(?P<count>\d+)\s*[×xX*]\s*2\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
 SUPPORTED_UNITS = {"m", "米", "M", "PCS", "pcs", "卷", "根", "套", "个"}
@@ -76,6 +85,9 @@ def _apply_prefix_mapping(model: str, rules: list[dict[str, Any]]) -> tuple[str,
 
 def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]]) -> tuple[str | None, str, str, str | None]:
     value = model.strip()
+    value = BARE_VOLTAGE_RE.sub(r"\1kV", value)
+    if len(VOLTAGE_RE.findall(value)) > 1:
+        raise PipelineError(f"multiple voltage fields: {model}")
     vm = VOLTAGE_RE.search(value)
     explicit_voltage = _normalise_voltage(vm.group(0)) if vm else None
     without_voltage = VOLTAGE_RE.sub("", value).strip(" -")
@@ -92,8 +104,8 @@ def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]
     rest = re.sub(r"^(?:B1|B2)-", "", rest)
     families = {x["condition"]["family"] for x in voltage_rules}
     tokens: dict[str, tuple[str, ...]] = {
-        "POWER": ("YJV22", "YJLV", "YJLY", "YJV", "YJY", "VV", "YY"),
-        "CONTROL": ("KVVRP", "KVVR", "KVVP", "KVV", "KYJYP", "KYJY", "KYYP", "KYY"),
+        "POWER": (*XLPE_POWER_PRODUCTS, "VV", "YY"),
+        "CONTROL": ("KVVP2/22", "KVVRP", "KVVR", "KVVP", "KVV", "KYJYP", "KYJY", "KYYP", "KYY"),
         "COMPUTER": ("DJYPVP", "DJYJPV", "DJYPV", "DJYYP", "DJYVP"),
         "MINERAL": ("BTTZ", "BTTRZ", "BBTRZ", "YTTWY", "YTTW", "NG-A"),
         "NO_POWER_VOLTAGE": ("CAT6", "CAT5E"),
@@ -162,9 +174,16 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
     grade_token = grade.group(1).upper() if grade else None
     spec = re.sub(r"^(?:B1|B2)-", "", spec, flags=re.I)
     spec = re.sub(r"(?:mm²|mm2|平方)$", "", spec, flags=re.I)
+    if family in {"POWER", "CONTROL"} and "/" in spec:
+        raise PipelineError(f"{row.get('row_id', '?')}: unresolved voltage or product suffix: {raw_model}")
     expected_voltage, voltage_hold = _expected_voltage(family, spec, rule)
     if voltage_hold:
         raise PipelineError(f"{row.get('row_id', '?')}: {voltage_hold}: {raw_model}")
+    voltage_rule_id = rule["rule_id"]
+    if (family == "POWER" and family_prefix.split("-")[-1] in XLPE_POWER_PRODUCTS
+            and explicit_voltage in MEDIUM_VOLTAGES):
+        expected_voltage = explicit_voltage
+        voltage_rule_id = "VOLT-XLPE-EXPLICIT-MV"
     if explicit_voltage and expected_voltage and explicit_voltage.upper() != expected_voltage.upper():
         raise PipelineError(f"{row.get('row_id', '?')}: voltage mismatch {explicit_voltage} != {expected_voltage}")
     if expected_voltage is None and explicit_voltage is not None:
@@ -216,11 +235,11 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
         "unit": "m" if unit in {"m", "米", "M"} else unit,
         "remark": remark,
         "prefix_rule_ids": prefix_trace,
-        "voltage_rule_id": rule["rule_id"],
+        "voltage_rule_id": voltage_rule_id,
         "section_values": [str(x) for x in sections],
         "conductor_colors": row.get("conductor_colors"),
         "color_segments": row.get("color_segments"),
-        "rule_trace": [{"rule_id": x, "applied": True} for x in prefix_trace] + [{"rule_id": rule["rule_id"], "applied": True}] + conversion_trace,
+        "rule_trace": [{"rule_id": x, "applied": True} for x in prefix_trace] + [{"rule_id": voltage_rule_id, "applied": True}] + conversion_trace,
     }
 
 def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any]]) -> list[str]:

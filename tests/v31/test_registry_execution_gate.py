@@ -125,5 +125,20 @@ class MandatoryRegistryExecutionGateTests(unittest.TestCase):
         )
 
 
+    def test_computer_instrumentation_registry_is_required(self):
+        features = {
+            "computer_instrumentation_shielded_cable": True,
+            "additional_required_registries": [
+                "Computer & Instrumentation Shielded Cable Registry"
+            ],
+        }
+        result = validate_registry_execution(features, [])
+        self.assertEqual(result.status, "BLOCK")
+        self.assertIn(
+            "Computer & Instrumentation Shielded Cable Registry",
+            {issue.registry_name for issue in result.issues},
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -105,7 +105,7 @@ def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]
     families = {x["condition"]["family"] for x in voltage_rules}
     tokens: dict[str, tuple[str, ...]] = {
         "POWER": (*XLPE_POWER_PRODUCTS, "VV", "YY"),
-        "CONTROL": ("KVVP2/22", "KVVRP", "KVVR", "KVVP", "KVV", "KYJYP", "KYJY", "KYYP", "KYY"),
+        "CONTROL": ("KVVP2-22", "KVVP2/22", "KVVRP", "KVVR", "KVVP", "KVV", "KYJYP", "KYJY", "KYYP", "KYY"),
         "COMPUTER": ("DJYPVP", "DJYJPV", "DJYPV", "DJYYP", "DJYVP"),
         "MINERAL": ("BTTZ", "BTTRZ", "BBTRZ", "YTTWY", "YTTW", "NG-A"),
         "NO_POWER_VOLTAGE": ("CAT6", "CAT5E"),
@@ -115,7 +115,9 @@ def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]
     for token in sorted(candidates, key=len, reverse=True):
         if rest.startswith(token) and (len(rest) == len(token) or rest[len(token)] in "-0123456789×"):
             family = token_to_family.get(token, token)
-            return family, prefix + token, rest[len(token):].lstrip("- "), explicit_voltage
+            # GB/T 9330-2020, Table 2. Preserve the source spelling in raw_model.
+            product = "KVVP2-22" if token == "KVVP2/22" else token
+            return family, prefix + product, rest[len(token):].lstrip("- "), explicit_voltage
     return None, prefix + rest, "", explicit_voltage
 
 def _sections(spec: str) -> list[Decimal]:

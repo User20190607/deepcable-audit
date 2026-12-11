@@ -23,12 +23,15 @@ class VoltageProductBoundaryTests(unittest.TestCase):
                 self.assertEqual(result["status"], "PASS", result["findings"])
                 self.assertEqual(result["tsv"].split("\t")[:3], [f"ZC-YJV22-{expected} {spec}", "m", "250"])
 
-    def test_control_product_slash_is_part_of_model(self):
+    def test_control_product_alias_uses_table_2_designation(self):
         for spec in ("4×4", "7×4", "4×2.5", "7×2.5", "10×2.5", "14×2.5", "7×1.5", "10×1.5", "14×1.5"):
-            with self.subTest(spec=spec):
-                result = run_model(f"ZC-KVVP2/22-450/750V-{spec}")
-                self.assertEqual(result["status"], "PASS", result["findings"])
-                self.assertEqual(result["tsv"].split("\t")[0], f"ZC-KVVP2/22-450/750V {spec}")
+            for product in ("KVVP2/22", "KVVP2-22"):
+                with self.subTest(spec=spec, product=product):
+                    raw = f"ZC-{product}-450/750V-{spec}"
+                    result = run_model(raw)
+                    self.assertEqual(result["status"], "PASS", result["findings"])
+                    self.assertEqual(result["rows"][0]["raw_model"], raw)
+                    self.assertEqual(result["tsv"].split("\t")[0], f"ZC-KVVP2-22-450/750V {spec}")
 
     def test_conflicting_or_unsupported_voltage_holds(self):
         for model in (

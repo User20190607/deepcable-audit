@@ -89,6 +89,7 @@ def load_inherited_registries(repo_root: str | Path) -> dict[str, dict[str, Any]
     required = {
         "Conductor Nominal Size Registry",
         "Auxiliary Core Sizing Registry",
+        "Computer & Instrumentation Shielded Cable Registry",
     }
     if not required.issubset(loaded):
         raise RegistryLoadError(f"Manifest does not include required registries: {required - set(loaded)}")

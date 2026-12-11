@@ -395,6 +395,16 @@ Schema：
 实施状态（2026-12-06）：`ENV-001` Preflight 已实现并通过独立回归测试，但仍未接入完整 V31 运行时；Rule Freeze、Decision Log、Canonical Checks、Orchestrator、Evidence DAG/Gate、Renderer 和 Sign-off 继续待实现。端到端验收前状态仍为 PARTIALLY IMPLEMENTED，Preflight 单项通过不得解释为生产就绪。
 
 
+## 18. Computer & Instrumentation Shielded Cable Module
+
+V31 migrates V28.5 §3.2.1 into the dedicated structured asset `registries/v31/computer_instrumentation_shielded_cable_registry.v1.json`. The V31 inherited registry manifest references it by version and Git blob hash.
+
+Required routing feature: `computer_instrumentation_shielded_cable=true`. The registry is mandatory for such records and must be loaded before normalization, voltage completion, classification or procurement validation.
+
+The module keeps JB/T 13486-2018 and TICW/06 distinct; identifies DJYVP, DJYPV, DJYPVP, DJYP2VP2, DJYP3VP3 and DJYPVP22 structures; distinguishes individual shielding from overall shielding and copper braid from copper tape/aluminum-plastic composite tape; and requires manufacturer/project evidence for voltage and size applicability.
+
+Important correction to the former V31 voltage table: DJYPVP 300/500V is a common manufacturer reference only, not a universal voltage lock for all DJ-series models. Other DJ models require manufacturer standard declaration, product technical sheet or contract evidence. No evidence → preserve missing value/HOLD, do not guess.
+
 ## 17. Aggregation & Sorting Policy（多级排序规则）
 
 V31 排序执行 `registries/v31/aggregation_sorting_policy.v1.json`，以用户最近确认的完整型号排序序列作为 Golden 基准。不得退化为全清单统一按截面大小排序。

@@ -226,6 +226,22 @@ Required regression assertions:
 Hard invariant: only the explicitly designated four-core RYS/RYJS correction cases multiply quantity by 2. Structure notation changes and auxiliary-core corrections do not change quantity.
 
 
+## 8.12 Computer & Instrumentation Shielded Cable Migration Regression
+
+Registry: `registries/v31/computer_instrumentation_shielded_cable_registry.v1.json`
+
+Required regression assertions:
+- DJYPVP is routed to the computer/instrumentation shielded cable module, not generic KVV or RVVP.
+- DJYPVP first P and terminal P remain distinct individual-shield and overall-shield attributes.
+- DJYVP = overall shield only; DJYPV = individual shield only; DJYPVP = both, according to the migrated V28.5 manufacturer-selection examples.
+- DJYP2VP2 records copper-tape individual and overall shielding; DJYP3VP3 records aluminum/plastic composite-tape individual and overall shielding.
+- DJYPVP22 retains armor as a separate attribute and does not lose the shielding layers.
+- P/P2/P3/P4 must not be globally interpreted or substituted across product families.
+- DJYPVP 300/500V is a manufacturer reference only; the former broad DJ-series 300/500V voltage lock must be rejected.
+- JB/T 13486-2018 and TICW/06 remain separate standards; model name alone cannot select one.
+- Low-smoke/halogen-free conversion cannot be made by renaming PVC sheath to polyolefin.
+- Missing manufacturer/project evidence for voltage, shielding details or size applicability yields HOLD, not inferred compliance.
+
 ## 8.11 Aggregation & Sorting Golden Regression
 
 Policy: `registries/v31/aggregation_sorting_policy.v1.json`

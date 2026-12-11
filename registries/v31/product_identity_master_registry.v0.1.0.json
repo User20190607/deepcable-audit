@@ -136,6 +136,7 @@
     ],
     "warning": "数字代号必须结合型号位置解析，不能脱离完整型号作全局字符替换。"
   },
+  "legacy_control_parser_codes": ["KYY", "KYYP"],
   "records": [
     {
       "family_id": "PF-KFF",
@@ -348,6 +349,7 @@
     {
       "family_id": "PF-KVVP2-22",
       "base_code": "KVVP2-22",
+      "input_aliases": ["KVVP2/22"],
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
       "construction": "PVC绝缘/PVC护套/铜带屏蔽/钢带铠装",

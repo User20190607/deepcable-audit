@@ -83,3 +83,90 @@ def audit_composite_cable_to_single_core(source_rows, normalized_rows):
         if malformed or actual!=expected:
             out.append({"code":"INDEPENDENT_COMPOSITE_TO_SINGLE_CORE_RECONCILIATION_FAILED","severity":"BLOCK","row_id":src.get("row_id"),"expected":{k:format(v,"f") for k,v in expected.items()},"actual":{k:format(v,"f") for k,v in actual.items()},"malformed":malformed})
     return out
+
+
+def audit_control_identities(rows, master):
+    """Check serialized product identity independently against the source spelling."""
+    lookup = {code: code for code in master["legacy_control_parser_codes"]}
+    for record in master["records"]:
+        if record["category"] == "control_cable":
+            for spelling in [record["base_code"], *record.get("input_aliases", [])]:
+                lookup[spelling] = record["base_code"]
+    alternatives = "|".join(re.escape(code) for code in sorted(lookup, key=len, reverse=True))
+    source_token = re.compile(r"(?:^|-)(" + alternatives + r")(?=$|[\s-]|\d+[×xX*＊])")
+    findings = []
+    for row in rows:
+        if row["family"] != "CONTROL":
+            continue
+        match = source_token.search(re.sub(r"\s*-\s*", "-", row["raw_model"]))
+        expected = lookup[match.group(1)] if match else None
+        product = row["model"].split(" ", 1)[0].removesuffix("-" + row["voltage"])
+        product = re.sub(r"-B[12]$", "", product)
+        if expected is None or not (product == expected or product.endswith("-" + expected)):
+            findings.append({"row_id": row["row_id"], "severity": "BLOCK",
+                             "code": "INDEPENDENT_CONTROL_IDENTITY_MISMATCH"})
+    return findings
+
+
+def audit_source_fields(source, result, prefix_rules, control_products):
+    """Compare the input fields with the serialized row before structural expansion."""
+    raw = str(source.get("raw_model", source.get("model", ""))).strip()
+    unit = str(source.get("unit", "")).strip()
+    quantity = Decimal(str(source["quantity"]))
+    errors = []
+    if unit in {"卷", "圈"}:
+        unit = "m"
+        quantity *= 100
+    if result["unit"] != ("m" if unit in {"米", "M"} else unit):
+        errors.append("unit")
+    if result["quantity"] != quantity:
+        errors.append("quantity")
+    note = str(source.get("remark", "")).strip()
+    if raw.endswith("黄绿双色接地软铜线"):
+        raw = raw.removesuffix("黄绿双色接地软铜线").rstrip("，, ")
+        if "黄绿双色接地软铜线" not in note:
+            note = (note + " 黄绿双色接地软铜线").strip()
+    if result["remark"] != note:
+        errors.append("remark")
+    raw = re.sub(r"(?:mm²|mm2|平方)$", "", raw, flags=re.I).strip()
+    head, _, spec = result["model"].partition(" ")
+    voltage = result["voltage"]
+    if voltage and not head.endswith("-" + voltage):
+        errors.append("voltage")
+    source_v = re.search(r"(?:^|[- ])(\d+(?:\.\d+)?/\d+(?:\.\d+)?)(kV|V)?(?=[- ]|$)", raw, re.I)
+    if source_v:
+        expected = source_v[1] + (source_v[2] or "kV")
+        if expected.upper() != str(voltage).upper():
+            errors.append("source_voltage")
+        raw = raw[:source_v.start()] + " " + raw[source_v.end():]
+    elif re.search(r"(?:^|-)BV-750-", raw):
+        if voltage != "450/750V":
+            errors.append("source_voltage")
+        raw = raw.replace("BV-750-", "BV-")
+    source_spec = re.search(r"(\d+(?:\.\d+)?(?:\s*[×xX*＊+]\s*\d+(?:\.\d+)?)*)$", raw)
+    if source_spec:
+        expected = re.sub(r"\s+", "", source_spec[1]).translate(str.maketrans("xX*＊", "××××"))
+        product = raw[:source_spec.start()].strip(" -")
+        if product.endswith("RVSP") and re.fullmatch(r"2×\d+(?:\.\d+)?", expected):
+            expected = "1×" + expected
+        elif "×" not in expected:
+            expected = "1×" + expected
+        if expected != spec.replace("*", "×"):
+            errors.append("structure_or_section")
+        # Ignore category aliases only when an active source mapping authorizes them.
+        for rule in sorted(prefix_rules, key=lambda r: len(r.get("source_model_prefix", r.get("source_prefix", ""))), reverse=True):
+            old = rule.get("source_model_prefix") or rule.get("source_prefix")
+            new = rule.get("canonical_model_prefix") or rule.get("canonical_prefix")
+            if old and new and (product == old or product.startswith(old + "-")):
+                product = new + product[len(old):]
+                break
+        for alias, canonical in control_products.items():
+            if alias != canonical:
+                product = re.sub(r"(?<![A-Z0-9])" + re.escape(alias) + r"(?=-|$)", canonical, product)
+        expected_head = head.removesuffix("-" + voltage) if voltage else head
+        if product != expected_head:
+            errors.append("product_or_grade")
+    else:
+        errors.append("source_spec_unresolved")
+    return [{"row_id": result["row_id"], "severity": "BLOCK",
+             "code": "SOURCE_FIELD_MISMATCH", "field": field} for field in errors]

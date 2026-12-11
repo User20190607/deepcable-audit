@@ -8,7 +8,7 @@
     {
       "module_id": "V31-PIPELINE",
       "path": "tools/v31/pipeline.py",
-      "expected_git_blob_sha": "ab7b33cf20b61e24371df2ebada0b7edbcfa923d"
+      "expected_git_blob_sha": "35f649d8b650ba7052cd7d7852256b5fd36243e9"
     },
     {
       "module_id": "V31-TWISTED-PAIR",
@@ -33,7 +33,7 @@
     {
       "module_id": "V31-INDEPENDENT-AUDIT",
       "path": "tools/v31/independent_quality_audit.py",
-      "expected_git_blob_sha": "552fdd922102cf4039c0187cc65a2914c5814a58"
+      "expected_git_blob_sha": "50ce280db6abceef3a38f11e67dcfdb41aa1343b"
     },
     {
       "module_id": "V31-COMPOSITE-TO-SINGLE-CORE",

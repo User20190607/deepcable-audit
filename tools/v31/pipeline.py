@@ -21,7 +21,7 @@ from tools.v31.byj_circuit_validator import expand_byj_circuit
 from tools.v31.composite_cable_to_single_core import expand_composite_cable_to_single_cores
 from tools.v31.color_phase_validator import validate_color_phase, validate_color_segments, allocate_phase_roles
 from tools.v31.provenance import validate_authorized_patch, build_row_provenance, canonical_fingerprint
-from tools.v31.independent_quality_audit import audit_twisted_pair, audit_byj_expansion, audit_composite_cable_to_single_core
+from tools.v31.independent_quality_audit import audit_source_fields, audit_control_identities, audit_twisted_pair, audit_byj_expansion, audit_composite_cable_to_single_core
 from tools.v31.execution_rule_assets import load_execution_rule_assets
 from tools.v31.rule_freeze import read_decision_log
 from tools.v31.color_quantity_aggregator import aggregate_colour_quantities
@@ -83,7 +83,20 @@ def _apply_prefix_mapping(model: str, rules: list[dict[str, Any]]) -> tuple[str,
             break
     return value, trace
 
-def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]]) -> tuple[str | None, str, str, str | None]:
+def _control_products(registry: dict[str, Any]) -> dict[str, str]:
+    products = {code: code for code in registry["legacy_control_parser_codes"]}
+    for record in registry["records"]:
+        if record["category"] != "control_cable":
+            continue
+        code = record["base_code"]
+        for spelling in (code, *record.get("input_aliases", [])):
+            if spelling in products:
+                raise PipelineError(f"ambiguous control cable designation: {spelling}")
+            products[spelling] = code
+    return dict(sorted(products.items(), key=lambda item: len(item[0]), reverse=True))
+
+
+def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]], control_products: dict[str, str]) -> tuple[str | None, str, str, str | None]:
     value = model.strip()
     value = BARE_VOLTAGE_RE.sub(r"\1kV", value)
     if len(VOLTAGE_RE.findall(value)) > 1:
@@ -91,7 +104,7 @@ def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]
     vm = VOLTAGE_RE.search(value)
     explicit_voltage = _normalise_voltage(vm.group(0)) if vm else None
     without_voltage = VOLTAGE_RE.sub("", value).strip(" -")
-    compact = re.sub(r"\s+", "", without_voltage).replace("＊", "*").replace("X", "×").replace("x", "×")
+    compact = re.sub(r"\s*-\s*", "-", without_voltage).replace("＊", "*").replace("X", "×").replace("x", "×")
     # Prefix and product code are separate. Do not delete B1/B2 or combustion grades.
     prefixes = ("WDZBN", "WDZCN", "WDZAN", "WDZN", "WDZB", "WDZC", "WDZA", "WDZ", "WDU", "ZAN", "ZB", "ZC", "ZA", "NH", "N")
     prefix = ""
@@ -102,22 +115,31 @@ def _extract_family_and_remainder(model: str, voltage_rules: list[dict[str, Any]
             rest = rest[len(candidate) + 1:]
             break
     rest = re.sub(r"^(?:B1|B2)-", "", rest)
+    for spelling in control_products:
+        if not rest.startswith(spelling):
+            continue
+        remainder = rest[len(spelling):]
+        if remainder and not (remainder[0] == "-" or remainder[0].isspace()
+                              or re.match(r"\d+[×*]", remainder)):
+            continue
+        spec = re.sub(r"\s+", "", remainder.lstrip("- "))
+        if not re.fullmatch(r"(?:B[12]-+)?\d+[×*]\d+(?:\.\d+)?(?:mm²|mm2|平方)?", spec, re.I):
+            raise PipelineError(f"unresolved control cable designation or specification: {model}")
+        return "CONTROL", prefix + control_products[spelling], spec, explicit_voltage
+    rest = re.sub(r"\s+", "", rest)
     families = {x["condition"]["family"] for x in voltage_rules}
     tokens: dict[str, tuple[str, ...]] = {
         "POWER": (*XLPE_POWER_PRODUCTS, "VV", "YY"),
-        "CONTROL": ("KVVP2-22", "KVVP2/22", "KVVRP", "KVVR", "KVVP", "KVV", "KYJYP", "KYJY", "KYYP", "KYY"),
         "COMPUTER": ("DJYPVP", "DJYJPV", "DJYPV", "DJYYP", "DJYVP"),
         "MINERAL": ("BTTZ", "BTTRZ", "BBTRZ", "YTTWY", "YTTW", "NG-A"),
         "NO_POWER_VOLTAGE": ("CAT6", "CAT5E"),
     }
     token_to_family = {token: family for family, group in tokens.items() for token in group}
-    candidates = (set(families) - set(tokens)) | set(token_to_family)
+    candidates = (set(families) - set(tokens) - {"CONTROL"}) | set(token_to_family)
     for token in sorted(candidates, key=len, reverse=True):
         if rest.startswith(token) and (len(rest) == len(token) or rest[len(token)] in "-0123456789×"):
             family = token_to_family.get(token, token)
-            # GB/T 9330-2020, Table 2. Preserve the source spelling in raw_model.
-            product = "KVVP2-22" if token == "KVVP2/22" else token
-            return family, prefix + product, rest[len(token):].lstrip("- "), explicit_voltage
+            return family, prefix + token, rest[len(token):].lstrip("- "), explicit_voltage
     return None, prefix + rest, "", explicit_voltage
 
 def _sections(spec: str) -> list[Decimal]:
@@ -161,12 +183,28 @@ def _expected_voltage(family: str, spec: str, rule: dict[str, Any]) -> tuple[str
         return None, "VOLTAGE_THRESHOLD_GAP"
     return None, "VOLTAGE_RULE_UNRESOLVED"
 
-def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_rules: list[dict[str, Any]], nominal: dict[str, Any]) -> dict[str, Any]:
+def _prepare_source(row):
+    raw = str(row.get("raw_model", row.get("model", ""))).strip()
+    model = re.sub(r"(?<=\d)\s*[*＊xX]\s*(?=\d)", "×", raw)
+    model = re.sub(r"(?<=[ -])(\d+(?:\.\d+)?/\d+)(?=[ -]+\d+×)", r"\1kV", model)
+    note = str(row.get("remark", "")).strip()
+    usage = "黄绿双色接地软铜线"
+    if model.endswith(usage):
+        model = model.removesuffix(usage).rstrip("，, ")
+        if usage not in note:
+            note = (note + " " + usage).strip()
+    model = re.sub(r"(?:mm²|mm2)$", "", model, flags=re.I).strip()
+    model = re.sub(r"(?<![A-Z])BV-750-(\d+(?:\.\d+)?)$", r"BV-450/750V-1×\1", model)
+    model = re.sub(r"(RVSP(?:-300/300V)?)[- ]+2×(\d+(?:\.\d+)?)$", r"\1-1×2×\2", model)
+    return dict(row, raw_model=model, remark=note)
+
+
+def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_rules: list[dict[str, Any]], nominal: dict[str, Any], control_products: dict[str, str]) -> dict[str, Any]:
     raw_model = str(row.get("raw_model", row.get("model", ""))).strip()
     if not raw_model:
         raise PipelineError(f"{row.get('row_id', '?')}: missing model")
     model_after_prefix, prefix_trace = _apply_prefix_mapping(raw_model, prefix_rules)
-    family, family_prefix, spec, explicit_voltage = _extract_family_and_remainder(model_after_prefix, voltage_rules)
+    family, family_prefix, spec, explicit_voltage = _extract_family_and_remainder(model_after_prefix, voltage_rules, control_products)
     if family is None:
         raise PipelineError(f"{row.get('row_id', '?')}: product family not recognized; HOLD: {raw_model}")
     rule = next((x for x in voltage_rules if x["condition"]["family"] == family), None)
@@ -174,7 +212,7 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
         raise PipelineError(f"{row.get('row_id', '?')}: no active voltage rule for {family}")
     grade = re.search(r"(?:^|-)(B1|B2)(?:-|$)", model_after_prefix, re.I)
     grade_token = grade.group(1).upper() if grade else None
-    spec = re.sub(r"^(?:B1|B2)-", "", spec, flags=re.I)
+    spec = re.sub(r"^(?:B1|B2)-+", "", spec, flags=re.I)
     spec = re.sub(r"(?:mm²|mm2|平方)$", "", spec, flags=re.I)
     if family in {"POWER", "CONTROL"} and "/" in spec:
         raise PipelineError(f"{row.get('row_id', '?')}: unresolved voltage or product suffix: {raw_model}")
@@ -302,6 +340,8 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     execution_assets = load_execution_rule_assets(repo_root)
     current = assets["registries"]
     inherited = load_inherited_registries(repo_root)
+    identity_master = current["Product Identity Master Registry"]["data"]
+    control_products = _control_products(identity_master)
     prefix_registry = current["Combustion Prefix Mapping Registry"]["data"]
     voltage_registry = current["Voltage Profile Registry"]["data"]
     voltage_rules = [x for x in voltage_registry["rules"] if x.get("status") == "active"]
@@ -336,7 +376,12 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
             continue
         patched_sources.append(row)
         try:
-            normalized = _parse_row(row, _active_prefix_rules(prefix_registry), voltage_rules, nominal)
+            prepared = _prepare_source(row)
+            normalized = _parse_row(prepared, _active_prefix_rules(prefix_registry), voltage_rules, nominal, control_products)
+            normalized["raw_model"] = str(row.get("raw_model", row.get("model", "")))
+            if prepared["raw_model"] != normalized["raw_model"]:
+                normalized["rule_trace"].append({"rule_id": "SOURCE-PREPARE", "prepared_model": prepared["raw_model"]})
+            findings.extend(audit_source_fields(row, normalized, _active_prefix_rules(prefix_registry), control_products))
             normalized["source_row_ids"] = [rid]
             normalized["source_rows"] = [{"row_id": rid, "raw_model": original.get("raw_model", original.get("model")), "quantity": str(original.get("quantity"))}]
             normalized["rule_trace"].append({"rule_id": "SRC-001", "applied": True, "source_row_id": rid, "source_fingerprint": canonical_fingerprint(original)})
@@ -357,7 +402,8 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
         except PipelineError as exc:
             findings.append({"row_id": rid, "severity": "HOLD", "message": str(exc)})
     independent_findings = (
-        audit_twisted_pair(patched_sources, parsed)
+        audit_control_identities(parsed, identity_master)
+        + audit_twisted_pair(patched_sources, parsed)
         + audit_byj_expansion(patched_sources, parsed)
         + audit_composite_cable_to_single_core(patched_sources, parsed)
     )

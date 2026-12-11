@@ -10,6 +10,7 @@ from typing import Any, Iterable
 
 AUXILIARY_CORE_SIZING = "Auxiliary Core Sizing Registry"
 CONDUCTOR_NOMINAL_SIZE = "Conductor Nominal Size Registry"
+COMPUTER_INSTRUMENTATION_SHIELDED_CABLE = "Computer & Instrumentation Shielded Cable Registry"
 
 VALID_RESULTS = {"MATCH", "NO_MATCH", "OVERSIZE", "UNDERSIZE", "CONFLICT", "ERROR"}
 
@@ -45,6 +46,9 @@ def required_registries(task_features: dict[str, Any]) -> tuple[str, ...]:
         required.extend((AUXILIARY_CORE_SIZING, CONDUCTOR_NOMINAL_SIZE))
     elif task_features.get("nominal_size_validation") is True:
         required.append(CONDUCTOR_NOMINAL_SIZE)
+    if task_features.get("computer_instrumentation_shielded_cable") is True:
+        if COMPUTER_INSTRUMENTATION_SHIELDED_CABLE not in required:
+            required.append(COMPUTER_INSTRUMENTATION_SHIELDED_CABLE)
     # Preserve caller-declared additional mandatory registries.
     for name in task_features.get("additional_required_registries", ()):
         if isinstance(name, str) and name and name not in required:

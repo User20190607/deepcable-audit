@@ -10,6 +10,7 @@ from tools.v31.inherited_registry_loader import (
     parse_auxiliary_cable_model,
     lookup_auxiliary_pairing,
     lookup_nominal_sections,
+    validate_computer_instrumentation_model,
 )
 
 
@@ -42,9 +43,20 @@ class InheritedRegistryTests(unittest.TestCase):
             "nominal": "V30.1/v30core/rules/conductor_nominal_size_registry.json"
         }
         entries = []
+        computer = {
+            "registry_id": "COMPUTER-INSTRUMENTATION-SHIELDED-CABLE-REGISTRY",
+            "version": "1.0.0",
+            "model_structures": [
+                {"model": "DJYPVP", "individual_shield": "编织分屏蔽", "overall_shield": "编织总屏蔽", "voltage_reference": "300/500V", "voltage_reference_status": "COMMON_MANUFACTURER_REFERENCE_NOT_UNIVERSAL_LOCK"},
+                {"model": "DJYVP", "individual_shield": None, "overall_shield": "铜丝编织总屏蔽"},
+                {"model": "DJYPV", "individual_shield": "铜丝编织分屏蔽", "overall_shield": None}
+            ]
+        }
+        paths["computer"] = "registries/v31/computer_instrumentation_shielded_cable_registry.v1.json"
         for key, data, name, rid in [
             ("aux", aux, "Auxiliary Core Sizing Registry", "AUXILIARY-CORE-SIZING-REGISTRY"),
             ("nominal", nominal, "Conductor Nominal Size Registry", "CONDUCTOR-NOMINAL-SIZE-REGISTRY"),
+            ("computer", computer, "Computer & Instrumentation Shielded Cable Registry", "COMPUTER-INSTRUMENTATION-SHIELDED-CABLE-REGISTRY"),
         ]:
             path = root / paths[key]
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -71,13 +83,13 @@ class InheritedRegistryTests(unittest.TestCase):
         temp, root = self.build_repo()
         with temp:
             loaded = load_inherited_registries(root)
-            self.assertEqual(len(loaded), 2)
+            self.assertEqual(len(loaded), 3)
 
     def test_crlf_worktree_matches_canonical_git_blob(self):
         temp, root = self.build_repo(crlf_worktree=True)
         with temp:
             loaded = load_inherited_registries(root)
-            self.assertEqual(len(loaded), 2)
+            self.assertEqual(len(loaded), 3)
 
     def test_hash_mismatch_fails_closed(self):
         temp, root = self.build_repo(tamper=True)
@@ -110,6 +122,25 @@ class InheritedRegistryTests(unittest.TestCase):
             ["150", "70", "70"]
         )
         self.assertEqual(result["match_result"], "MATCH")
+
+
+    def test_computer_instrumentation_exact_model_lookup(self):
+        temp, root = self.build_repo()
+        with temp:
+            loaded = load_inherited_registries(root)
+            result = validate_computer_instrumentation_model(loaded, "DJYPVP")
+            self.assertEqual(result["match_result"], "MATCH")
+            self.assertEqual(result["structure"]["individual_shield"], "编织分屏蔽")
+            self.assertEqual(result["structure"]["overall_shield"], "编织总屏蔽")
+            self.assertFalse(result["automatic_voltage_completion"])
+
+    def test_computer_instrumentation_unknown_model_holds(self):
+        temp, root = self.build_repo()
+        with temp:
+            loaded = load_inherited_registries(root)
+            result = validate_computer_instrumentation_model(loaded, "DJYVP-UNREGISTERED")
+            self.assertEqual(result["match_result"], "NO_MATCH")
+            self.assertEqual(result["action"], "HOLD")
 
 
 if __name__ == "__main__":

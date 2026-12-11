@@ -1,0 +1,199 @@
+{
+  "registry_id": "COMPUTER-INSTRUMENTATION-SHIELDED-CABLE-REGISTRY",
+  "version": "1.0.0",
+  "status": "ACTIVE",
+  "migration": {
+    "source_version": "V28.5",
+    "source_artifact": "电缆清单标准化_V28.5_知识库整合修订版_v3_计算机与仪表屏蔽电缆模块补充.md",
+    "source_section": "§3.2.1 计算机与仪表屏蔽电缆产品标准模块",
+    "source_lines": "247-346",
+    "migration_policy": "Preserve source-derived content and its evidence boundaries. Do not expand manufacturer examples into universal standard requirements."
+  },
+  "product_scope": {
+    "category": "计算机与仪表屏蔽电缆",
+    "examples": [
+      "DJYVP",
+      "DJYPV",
+      "DJYPVP",
+      "DJYP2VP2",
+      "DJYP3VP3",
+      "DJYPVP22",
+      "DJYYP"
+    ],
+    "separation_rules": [
+      "该产品族独立归类，不直接并入GB/T 9330控制电缆。",
+      "该产品族独立归类，不直接并入普通RVVP连接软线。",
+      "必须结合完整型号、用途、对绞方式、分屏/总屏结构、屏蔽材料及执行标准识别。"
+    ]
+  },
+  "standards": {
+    "primary_product_standard": {
+      "designation": "JB/T 13486-2018",
+      "title": "计算机与仪表屏蔽电缆",
+      "type": "机械行业推荐性标准",
+      "publication_date": "2018-04-30",
+      "implementation_date": "2018-12-01",
+      "source_status_in_v28_5": "现行（按V28.5所记录的国家标准信息公共服务平台检索结果）",
+      "use": "产品识别与技术核验的重要依据",
+      "limits": [
+        "具体产品是否按该标准制造，必须核对电缆标识、厂家产品技术资料、合同技术协议及检验文件。",
+        "V28.5未提供标准全文条款核对结果；不得虚构条款号或把厂家目录参数写成标准强制条文。"
+      ]
+    },
+    "separate_industry_document": {
+      "designation": "TICW/06",
+      "title": "计算机与仪表电缆",
+      "relationship": "与JB/T 13486-2018是不同标准/技术文件体系，不得合并为同一标准。",
+      "limits": [
+        "厂家选型资料可见产品按TICW/06执行，也可见产品参考JB/T 13486-2018。",
+        "不得仅凭型号名称推定某厂家必然执行其中某一标准。"
+      ]
+    }
+  },
+  "model_structures": [
+    {
+      "model": "DJYVP",
+      "insulation": "聚乙烯",
+      "lay": "需按完整产品资料核对",
+      "individual_shield": null,
+      "overall_shield": "铜丝编织总屏蔽",
+      "sheath": "PVC",
+      "armor": null,
+      "notes": "仅总屏蔽；型号结构示例来自厂家选型资料。"
+    },
+    {
+      "model": "DJYPV",
+      "insulation": "聚乙烯",
+      "lay": "需按完整产品资料核对",
+      "individual_shield": "铜丝编织分屏蔽",
+      "overall_shield": null,
+      "sheath": "PVC",
+      "armor": null,
+      "notes": "仅分屏蔽；型号结构示例来自厂家选型资料。"
+    },
+    {
+      "model": "DJYPVP",
+      "insulation": "聚乙烯",
+      "lay": "对绞",
+      "individual_shield": "铜丝/镀锡铜丝编织分屏蔽",
+      "overall_shield": "铜丝/镀锡铜丝编织总屏蔽",
+      "sheath": "PVC",
+      "armor": null,
+      "voltage_reference": "300/500V",
+      "voltage_reference_status": "COMMON_MANUFACTURER_REFERENCE_NOT_UNIVERSAL_LOCK",
+      "notes": "第一个P表示分屏蔽，末尾P表示总屏蔽；两层屏蔽不得合并解释。"
+    },
+    {
+      "model": "DJYP2VP2",
+      "insulation": "按具体厂家资料核对",
+      "lay": "按具体厂家资料核对",
+      "individual_shield": "铜带分屏蔽",
+      "overall_shield": "铜带总屏蔽",
+      "sheath": "按具体厂家资料核对",
+      "armor": null,
+      "notes": "屏蔽材料与P型不同。"
+    },
+    {
+      "model": "DJYP3VP3",
+      "insulation": "按具体厂家资料核对",
+      "lay": "按具体厂家资料核对",
+      "individual_shield": "铝/塑复合带分屏蔽",
+      "overall_shield": "铝/塑复合带总屏蔽",
+      "sheath": "按具体厂家资料核对",
+      "armor": null,
+      "notes": "屏蔽材料与P型不同。"
+    },
+    {
+      "model": "DJYPVP22",
+      "insulation": "聚乙烯（按具体厂家资料核对）",
+      "lay": "对绞（按具体厂家资料核对）",
+      "individual_shield": "分屏蔽",
+      "overall_shield": "总屏蔽",
+      "sheath": "PVC",
+      "armor": "钢带铠装",
+      "notes": "后缀结构须按厂家标准/产品标准核对。"
+    }
+  ],
+  "code_semantics": {
+    "DJ": "计算机及仪表用电缆系列标识",
+    "Y": "在DJYPVP示例中表示聚乙烯绝缘",
+    "first_P_in_DJYPVP": "分屏蔽",
+    "V_in_DJYPVP": "PVC护套",
+    "terminal_P_in_DJYPVP": "总屏蔽",
+    "constraints": [
+      "代码含义必须按产品体系和字符位置解释。",
+      "DJYPVP的两个P不能解释为同一层屏蔽。",
+      "不得将上述单字母解释推广到所有电缆产品族。",
+      "不得因型号含P就自动认定为铜丝编织屏蔽。",
+      "不得跨产品族机械套用P、P2、P3、P4等屏蔽代码。"
+    ]
+  },
+  "voltage_policy": {
+    "known_reference": {
+      "model": "DJYPVP",
+      "rating": "300/500V",
+      "status": "COMMON_MANUFACTURER_REFERENCE",
+      "action": "仅在具体制造商资料、产品标准声明或合同技术协议支持时使用。"
+    },
+    "default_action": "UNKNOWN_UNLESS_SUPPORTED",
+    "rules": [
+      "不能仅凭计算机电缆类别，将300/500V无条件补给所有DJ系列、所有绝缘/护套组合或所有厂家产品。",
+      "原清单未标电压时，优先核对制造商技术资料、产品标准声明或合同技术协议。",
+      "无依据时保留缺项并标记HOLD，不得套用通用电压锁定。"
+    ]
+  },
+  "specification_policy": {
+    "manufacturer_example_range_mm2": [
+      "0.5",
+      "2.5"
+    ],
+    "manufacturer_example_range_status": "ONE_MANUFACTURER_SELECTION_GUIDE_ONLY",
+    "rules": [
+      "V28.5引用的正泰选型手册某一产品系列给出0.5～2.5mm²示例范围，并列出对线组、三线组、四线组的对数范围。",
+      "该范围不代表JB/T 13486-2018对所有制造商的统一规格限制。",
+      "芯数、对数、每组芯数及截面必须结合对应厂家产品资料和执行标准核验。"
+    ]
+  },
+  "procurement_validation_checklist": [
+    "产品系列是否为计算机与仪表屏蔽电缆",
+    "绝缘材料及外护套材料",
+    "对数/线组数、每组芯数及导体截面",
+    "是否分屏蔽、是否总屏蔽",
+    "屏蔽材料及形式：铜丝编织、铜带、铝/塑复合带等",
+    "是否有铠装及铠装类型",
+    "额定电压",
+    "阻燃、耐火、低烟无卤等附加性能是否有独立型号标识和检测依据",
+    "制造商声明的执行标准及产品技术文件"
+  ],
+  "hard_rules": [
+    "DJYPVP不得自动改成DJYVP、DJYPV、RVVP、RVVPS或其他型号。",
+    "不得删除分屏蔽或总屏蔽；不得把双层屏蔽降为单层屏蔽。",
+    "不得仅凭P字符推断屏蔽材料；以完整型号、结构图及厂家技术资料为准。",
+    "不得从DJYPVP自动增加Z、ZA/ZB/ZC、N、WD/WDZ或B1/B2等性能标识。",
+    "需要低烟无卤化时，必须核对绝缘、护套、屏蔽、铠装、阻燃及成品检测证据；不得把PVC护套直接改写为聚烯烃护套后宣称转换完成。",
+    "DJYPVP常见300/500V只作为有来源支持的型号族参考；缺少制造商或项目依据时，不自动覆盖原始电压信息。",
+    "型号、屏蔽结构或电压信息影响采购和报价时，缺少依据的具体行进入HOLD，不阻断其他已确认行的内部整理。"
+  ],
+  "evidence_hierarchy": [
+    {
+      "source": "国家标准信息公共服务平台：JB/T 13486-2018",
+      "supports": "标准名称、编号、行业属性、发布日期、实施日期及检索状态",
+      "limit": "官方标准元数据，不替代标准全文条款。"
+    },
+    {
+      "source": "正泰电线电缆选型手册“计算机与仪表电缆”章节",
+      "supports": "TICW/06执行标准声明、产品类别、DJYPVP及相关型号结构、代码解释、型号/规格示例",
+      "limit": "厂家选型资料；规格范围和产品参数不可泛化为所有厂家。"
+    },
+    {
+      "source": "厂家DJYPVP产品资料",
+      "supports": "参考JB/T 13486-2018、DJYPVP结构描述及300/500V等产品参数",
+      "limit": "以具体厂家正式技术文件、合同及检验报告为准。"
+    }
+  ],
+  "conflict_resolution": {
+    "prior_v31_voltage_rule": "V31 references/voltage.md previously listed DJYPV / DJYYP / DJYVP etc. as 300/500V for all specifications.",
+    "migrated_v28_5_rule": "V28.5 says DJYPVP 300/500V is a common manufacturer reference only and must not be applied unconditionally to all DJ series.",
+    "resolution": "Narrow the broad V31 voltage lock. No universal 300/500V auto-fill for all DJ-series models; only use model/manufacturer-specific evidence, with DJYPVP 300/500V remaining a common reference rather than a universal lock."
+  }
+}

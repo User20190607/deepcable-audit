@@ -11,7 +11,10 @@
       "source_path": "V30.1/v30core/rules/conductor_nominal_size_registry.json",
       "registry_version": "1.0.0",
       "expected_git_blob_sha": "2b457c8b1a3e76645ed552eb52fc1fa18ae5859f",
-      "required_when": ["nominal_size_validation", "has_auxiliary_cores"]
+      "required_when": [
+        "nominal_size_validation",
+        "has_auxiliary_cores"
+      ]
     },
     {
       "registry_name": "Auxiliary Core Sizing Registry",
@@ -20,7 +23,20 @@
       "source_path": "V30.1/v30core/rules/auxiliary_core_sizing_registry.json",
       "registry_version": "1.0.0",
       "expected_git_blob_sha": "e7b17837a9910cedc0e2c0dce31fac0d5ebaa78f",
-      "required_when": ["has_auxiliary_cores"]
+      "required_when": [
+        "has_auxiliary_cores"
+      ]
+    },
+    {
+      "registry_name": "Computer & Instrumentation Shielded Cable Registry",
+      "registry_id": "COMPUTER-INSTRUMENTATION-SHIELDED-CABLE-REGISTRY",
+      "source_ref": "V31",
+      "source_path": "registries/v31/computer_instrumentation_shielded_cable_registry.v1.json",
+      "registry_version": "1.0.0",
+      "expected_git_blob_sha": "e8d09f330098ef37b99fb7293b8aecc65cb25ea2",
+      "required_when": [
+        "computer_instrumentation_shielded_cable"
+      ]
     }
   ],
   "change_control": {

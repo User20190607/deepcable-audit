@@ -195,3 +195,46 @@ def validate_auxiliary_cable(registries: dict[str, dict[str, Any]], model: str) 
             and nominal_result["match_result"] == "MATCH"
         ),
     }
+
+
+COMPUTER_INSTRUMENTATION_SHIELDED_CABLE = "Computer & Instrumentation Shielded Cable Registry"
+
+
+def validate_computer_instrumentation_model(
+    registries: dict[str, dict[str, Any]], model: str
+) -> dict[str, Any]:
+    """Resolve an exact computer/instrumentation cable model from its registry.
+
+    This is intentionally an exact-model lookup. It does not infer a model,
+    voltage, shielding material, or standard from partial substrings.
+    """
+    loaded = registries.get(COMPUTER_INSTRUMENTATION_SHIELDED_CABLE)
+    if loaded is None:
+        raise RegistryLoadError(
+            "Computer & Instrumentation Shielded Cable Registry was not loaded"
+        )
+    data = loaded["data"]
+    normalized = re.sub(r"\\s+", "", model).upper()
+    known_models = {item["model"].upper(): item for item in data["model_structures"]}
+    item = known_models.get(normalized)
+    if item is None:
+        return {
+            "model": model,
+            "match_result": "NO_MATCH",
+            "classification": "COMPUTER_INSTRUMENTATION_CANDIDATE",
+            "action": "HOLD",
+            "reason": "No exact model entry; do not infer structure or voltage.",
+            "registry_version": loaded["registry_version"],
+            "registry_hash": loaded["registry_hash"],
+        }
+    return {
+        "model": model,
+        "match_result": "MATCH",
+        "classification": "COMPUTER_INSTRUMENTATION_SHIELDED_CABLE",
+        "structure": item,
+        "voltage_reference": item.get("voltage_reference"),
+        "voltage_reference_status": item.get("voltage_reference_status"),
+        "automatic_voltage_completion": False,
+        "registry_version": loaded["registry_version"],
+        "registry_hash": loaded["registry_hash"],
+    }

@@ -33,6 +33,9 @@ def _fix_prefix(spec: CableSpec) -> None:
     if p == 'NH':
         spec.prefix = 'N'
         p = 'N'
+    elif p == 'WDNH':
+        spec.prefix = 'WDZN'
+        p = 'WDZN'
     elif p == 'ZR':
         spec.prefix = 'ZC'
         p = 'ZC'
@@ -119,10 +122,12 @@ def _canonical_voltage(voltage: str) -> str:
     v = re.sub(r'0\.6/1\.0[kK]V', '0.6/1kV', v)
     v = re.sub(r'0\.3/0\.5[kK]?V', '300/500V', v)
     v = re.sub(r'0\.45/0\.75[kK]?V', '450/750V', v)
-    if re.fullmatch(r'1[kK]V', v):
+    if re.fullmatch(r'1|0\.6/1|0\.6[kK]V|1[kK]V', v):
         return '0.6/1kV'
-    if re.fullmatch(r'0\.6[kK]V', v):
-        return '0.6/1kV'
+    if re.fullmatch(r'0\.45/0\.75', v):
+        return '450/750V'
+    if re.fullmatch(r'0\.3/0\.5', v):
+        return '300/500V'
     return re.sub(
         r'(\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?)[kK]V',
         r'\1kV',
@@ -134,7 +139,11 @@ def _normalize_voltage_ast(spec: CableSpec) -> None:
     """Normalize or infer voltage directly on the AST."""
     if spec.voltage:
         old = spec.voltage
-        spec.voltage = _canonical_voltage(spec.voltage)
+        if old == '0.5':
+            default_v = DEFAULT_VOLTAGE.get(spec.base, '')
+            spec.voltage = default_v if default_v in ('450/750V', '300/500V', '300/300V') else '300/500V'
+        else:
+            spec.voltage = _canonical_voltage(spec.voltage)
         if spec.voltage.lower() != old.lower():
             spec.patch_log.append(f'[P4] 电压格式 {old}→{spec.voltage}')
 

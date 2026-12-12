@@ -1,0 +1,112 @@
+{
+  "dataset_id": "V31-P0-PRODUCT-MATERIAL-IDENTITY-COLLISION",
+  "version": "1.0.0",
+  "status": "regression_fixture_added_runtime_enforcement_pending",
+  "purpose": "Ensure RVV/RVSP mappings are gated by the original WDZ-series prefix and all applicable material, construction and use constraints; preserve unprefixed source families.",
+  "invariants": [
+    "Unprefixed RVV (including ZC-RVV) must remain RVV; it must not be rewritten as RYJY or RYY.",
+    "Unprefixed RVSP (including ZC-RVSP) must remain RVSP; it must not be rewritten as RYJSP.",
+    "Only an original WDZ-series low-smoke/halogen-free prefix may enter the corresponding conditional material-mapping rules.",
+    "A WDZ prefix is a necessary trigger, not sufficient authorization: material, insulation/sheath, structure, fire-resistance and use constraints must also match.",
+    "If any required condition or evidence is missing, preserve the original source model and HOLD the conversion decision."
+  ],
+  "cases": [
+    {
+      "id": "RVV-UNPREFIXED-001",
+      "input": {
+        "model": "ZC-RVV 2×1.0",
+        "unit": "卷",
+        "quantity": 24
+      },
+      "expected": {
+        "model_family": "ZC-RVV",
+        "automatic_mapping": false,
+        "action": "PRESERVE_SOURCE_MODEL"
+      },
+      "forbidden_families": [
+        "ZC-RYJY",
+        "ZC-RYY"
+      ]
+    },
+    {
+      "id": "RVV-UNPREFIXED-002",
+      "input": {
+        "model": "ZC-RVV 3×2.5",
+        "unit": "卷",
+        "quantity": 1
+      },
+      "expected": {
+        "model_family": "ZC-RVV",
+        "automatic_mapping": false,
+        "action": "PRESERVE_SOURCE_MODEL"
+      },
+      "forbidden_families": [
+        "ZC-RYJY",
+        "ZC-RYY"
+      ]
+    },
+    {
+      "id": "RVSP-UNPREFIXED-001",
+      "input": {
+        "model": "ZC-RVSP 2×1.0",
+        "unit": "卷",
+        "quantity": 1
+      },
+      "expected": {
+        "model_family": "ZC-RVSP",
+        "automatic_mapping": false,
+        "action": "PRESERVE_SOURCE_MODEL"
+      },
+      "forbidden_families": [
+        "ZC-RYJSP"
+      ]
+    },
+    {
+      "id": "RVV-WDZ-PREFIX-001",
+      "input": {
+        "model": "WDZN-RVV 2×1.5",
+        "wdz_prefix_present": true,
+        "material_constraints": "must_be_checked",
+        "structure_constraints": "must_be_checked",
+        "use_constraints": "must_be_checked"
+      },
+      "expected": {
+        "action": "ENTER_CONDITIONAL_MAPPING_CHECK",
+        "automatic_mapping": false
+      },
+      "notes": "Do not convert solely because WDZ prefix exists; validate the exact approved conditions first."
+    },
+    {
+      "id": "RVSP-WDZ-PREFIX-001",
+      "input": {
+        "model": "WDZCN-RVSP 2×1.0",
+        "wdz_prefix_present": true,
+        "material_constraints": "must_be_checked",
+        "structure_constraints": "must_be_checked",
+        "use_constraints": "must_be_checked"
+      },
+      "expected": {
+        "action": "ENTER_CONDITIONAL_MAPPING_CHECK",
+        "automatic_mapping": false
+      },
+      "notes": "WDZ prefix opens the conditional rule path; it does not itself authorize conversion."
+    },
+    {
+      "id": "AUTH-001",
+      "input": {
+        "model": "RVV 2×1.0",
+        "authorization": null,
+        "wdz_prefix_present": false
+      },
+      "expected": {
+        "automatic_mapping": false,
+        "action": "PRESERVE_SOURCE_MODEL"
+      }
+    }
+  ],
+  "notes": [
+    "Fixture records the corrected scope: WDZ-series prefix is required before the low-smoke/halogen-free material mapping can be considered.",
+    "This fixture does not claim the runtime normalizer or CI tests already enforce the rule.",
+    "Package-length conversion is a separate quantity rule and must not be conflated with model-family mapping."
+  ]
+}

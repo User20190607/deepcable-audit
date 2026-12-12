@@ -93,6 +93,17 @@ if re.match(r'^[\d\*\×\+]+$', raw):
     # → ask user for cable type prefix
 ```
 
+## User-confirmed correction registry (mandatory, before normalization)
+
+Before normalizing any cable list, load and apply `registries/v31/user_confirmed_correction_registry.v1.json`.
+- Match exact source patterns and rule IDs; never broaden a case-specific correction to neighboring prefixes/product families.
+- Apply quantity multipliers only where the matched rule explicitly specifies them. For the confirmed WDZN-RYS / WDZN-RYJS four-core miswrite cases, convert 4 cores to 2 cores and multiply length by 2.
+- Normalize RVSP pair notation as `1×2×S`; this notation change does not multiply quantity.
+- Preserve source row order when the user requests original order. Do not aggregate, sort, or deduplicate unless requested.
+- For authorized auxiliary-core corrections, keep quantity unchanged and put the original specification in the remark.
+- Record original model, normalized model, matched rule_id, original quantity, multiplier, resulting quantity, and authorization source in audit evidence.
+- If no exact rule matches, do not infer a nearby mapping; use the normal registry/standard checks or HOLD.
+
 ## Phase 3: Normalize each record
 
 ```python
@@ -177,6 +188,70 @@ interpret_model('ZC-RVS-300/300V-2×1.5')
 解释以逗号分隔的属性链形式输出，格式统一为：`[特性] → [导体] → [耐火层] → [绝缘] → [屏蔽] → [护套] → [铠装] → [品类]`
 
 该列自动出现在输出 Excel 的"标准化采购清单"Sheet 中（规格型号之后），控制台输出也同步显示。
+
+## Computer & instrumentation shielded cable module (mandatory routing)
+
+When a model belongs to the computer/instrumentation shielded cable family (for example DJYVP, DJYPV, DJYPVP, DJYP2VP2, DJYP3VP3, DJYPVP22, DJYYP), load `registries/v31/computer_instrumentation_shielded_cable_registry.v1.json` before parsing, normalization, voltage completion, classification or procurement validation.
+
+Mandatory constraints:
+- Keep this family separate from GB/T 9330 control cables and ordinary RVVP flexible screened cords.
+- Parse pair/group count, cores per pair/group, conductor section, individual/overall shielding, shielding material, armor, insulation and sheath separately.
+- For DJYPVP, the first P means individual/pair shielding and terminal P means overall shielding; never collapse the two layers.
+- Do not infer shielding material from P alone; P/P2/P3/P4 are not global interchangeable codes.
+- DJYPVP 300/500V is a common manufacturer reference only. Do not apply 300/500V as a universal lock to all DJ-series models. Missing evidence means preserve the source rating or HOLD.
+- Do not convert DJYPVP to DJYVP, DJYPV, RVVP or another model; do not add Z/ZA/ZB/ZC/N/WD/WDZ/B1/B2 without separate evidence and authorization.
+- JB/T 13486-2018 and TICW/06 are separate technical bases. Record the manufacturer's declared standard; never assume one from the model name alone.
+- Manufacturer catalog ranges are not universal mandatory limits. Check the exact manufacturer's technical sheet and project documents.
+- Low-smoke/halogen-free conversion requires evidence for insulation, sheath, shielding, armor, flame performance and finished-cable testing; do not simply replace PVC with polyolefin in the name.
+
+## Output table naming and TSV payload contract (mandatory)
+
+For every user-facing TSV table, load `registries/v31/output_table_naming_policy.v1.json` and assign a stable table ID before presenting it.
+
+Required naming format:
+`YYYYMMDD-NN[_公司或项目名称]_业务类型`
+
+Rules:
+- Date and two-digit sequence number are required. Prefer an explicit business/source date; otherwise use the batch's first table-generation date.
+- Company or project name is optional; use only a name explicitly provided or present in the source.
+- Business type is required and must describe the actual purpose, such as 电缆报价单、 电缆采购清单、 电缆送货清单、 电缆收货清单、 电缆结算清单、 电缆库存清单 or 电缆标准化清单.
+- Each new table in the same date/task batch receives the next sequence number. Editing an existing table does not change its ID.
+- Put the table ID/name above and outside the TSV code block.
+- TSV code blocks contain data rows only: no column headers, table title/ID, explanatory prose, serial-number column, or totals unless explicitly requested.
+- Output only requested business columns. Do not add an empty remarks column unless the requested format requires it. If remarks are requested, include the remark values but never put the word “备注” as a TSV header.
+- When multiple tables are returned, give each its own stable ID.
+
+## Aggregation & sorting policy (mandatory)
+
+For aggregated procurement output, load `registries/v31/aggregation_sorting_policy.v1.json` and follow its exact group/family/structure priorities. Do not globally sort all cable models by cross-section.
+
+User-confirmed primary group order:
+1. 中高压电力电缆
+2. 矿物绝缘电缆
+3. 消防低烟无卤电力电缆
+4. 消防低烟无卤单芯电线
+5. 消防低烟无卤控制电缆
+6. 消防低烟无卤弱电线（RYJS、RYS、RYJYP、RYY、RYJY）
+7. 耐火弱电/控制线（如 ZCN-RVSP、N-KVV）
+8. 普通低烟无卤电力电缆
+9. 普通阻燃电力电缆
+10. 普通低烟无卤单芯电线
+11. 普通低烟无卤控制电缆
+12. 普通低烟无卤弱电线
+13. 普通阻燃弱电线
+14. 普通控制电缆
+15. 普通单芯电线
+16. 普通通信及其他弱电线缆
+
+Within groups, follow the registry's explicit product-family order before structure and cross-section. BTTRZ structure order: 4×A+1×B → 3×A+2×B → 4×A → 3×A → 5×A; within each structure, main conductor cross-section descends, then auxiliary core descends. Power cable structures follow the user Golden sequence; control cable uses family priority then core count and section; single-core wires use family priority then section; weak-current cables use family priority then pair/core structure then section.
+
+Hard constraints:
+- Keep WDZN and WDZ product families in their user-defined separate groups; never let broad substring matching misclassify them.
+- Keep B1/B2, prefix, voltage, product code, armor suffix, core structure and section in the item fingerprint.
+- Sort changes row order only; it must not change model, quantity, unit or remarks.
+- Aggregate only when the user asks for aggregation and only for identical complete fingerprints.
+- If the user says preserve original order, disable both sorting and aggregation.
+- Unknown product families must not be guessed into a nearby group; report for policy review.
 
 ## Phase 6: Output (6-Sheet)
 

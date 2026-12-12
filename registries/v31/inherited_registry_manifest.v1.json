@@ -1,0 +1,48 @@
+{
+  "manifest_id": "V31_INHERITED_REGISTRY_MANIFEST",
+  "manifest_version": "1.0.0",
+  "status": "ACTIVE",
+  "inheritance_policy": "V31 consumes the canonical V30.1 registry assets in-place; do not copy, fork, or silently recreate them.",
+  "registries": [
+    {
+      "registry_name": "Conductor Nominal Size Registry",
+      "registry_id": "CONDUCTOR-NOMINAL-SIZE-REGISTRY",
+      "source_ref": "V30.1",
+      "source_path": "V30.1/v30core/rules/conductor_nominal_size_registry.json",
+      "registry_version": "1.0.0",
+      "expected_git_blob_sha": "2b457c8b1a3e76645ed552eb52fc1fa18ae5859f",
+      "required_when": [
+        "nominal_size_validation",
+        "has_auxiliary_cores"
+      ]
+    },
+    {
+      "registry_name": "Auxiliary Core Sizing Registry",
+      "registry_id": "AUXILIARY-CORE-SIZING-REGISTRY",
+      "source_ref": "V30.1",
+      "source_path": "V30.1/v30core/rules/auxiliary_core_sizing_registry.json",
+      "registry_version": "1.0.0",
+      "expected_git_blob_sha": "e7b17837a9910cedc0e2c0dce31fac0d5ebaa78f",
+      "required_when": [
+        "has_auxiliary_cores"
+      ]
+    },
+    {
+      "registry_name": "Computer & Instrumentation Shielded Cable Registry",
+      "registry_id": "COMPUTER-INSTRUMENTATION-SHIELDED-CABLE-REGISTRY",
+      "source_ref": "V31",
+      "source_path": "registries/v31/computer_instrumentation_shielded_cable_registry.v1.json",
+      "registry_version": "1.0.0",
+      "expected_git_blob_sha": "e8d09f330098ef37b99fb7293b8aecc65cb25ea2",
+      "required_when": [
+        "computer_instrumentation_shielded_cable"
+      ]
+    }
+  ],
+  "change_control": {
+    "source_of_truth": "V30.1 registry files referenced above",
+    "v31_may_override_registry_data": false,
+    "registry_change_requires": "Versioned change to source registry plus manifest hash refresh and regression review",
+    "missing_or_hash_mismatch": "BLOCK"
+  }
+}

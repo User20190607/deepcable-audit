@@ -17,7 +17,7 @@
 | NH- | N- | 耐火前缀标准化 |
 | ZRNH- / ZNC- | ZCN- | 阻燃耐火复合前缀 |
 | WDZ*-BVR | WDZ*-BYJR | BVR软导体无卤对应，禁止误映射为BYJ |
-| WDZ*-RV | WDZ*-RYJ | RV连接软线无卤对应，禁止误映射为BYJ |
+| WDZ-RV 2×0.5 / 2×2.5 | WDZ-RYJS-300/300V 2×0.5 / 2×2.5 | 用户确认的精确两芯规格映射；仅限这两个已确认截面，不得泛化到其他 WDZ-RV 规格。|
 | 防水电缆（描述性） | JHS | 防水橡套软电缆标准型号 |
 | PV1-F | PV1-F-DC1500V-1×（截面） | 光伏直流电缆标准格式 |
 
@@ -29,12 +29,12 @@
 | BVR | BYJR | 软导体，无护套，禁止误映射为BYJ |
 | RV | RYJ | 软导体，无护套（连接软线级） |
 | BVV | BYJY | 硬导体，有护套 |
-| RVV | RYJY / RYY | 软导体，有护套 |
+| RVV | 普通 RVV 保留；精确 WDZ-RVV → WDZ-RYJY；精确 WDZN-RVV → WDZN-RYJY | 用户确认的两个前缀映射；保留电压、芯数、截面和数量。不得自动扩展到 WDZB/WDZC/WDZA 等其他前缀，也不得套用到 RVVP/RVSP。|
 | RVVP | RYJYP | 屏蔽软护套线 |
-| RVSP | RYJSP | 屏蔽双绞线 |
+| RVSP | 无 WDZ 前缀时保留 RVSP；WDZ*-RVSP 可进入 WDZ*-RYJSP 条件映射 | 只有原始型号带 WDZ 系列前缀，且低烟无卤材料、屏蔽/对绞结构及用途条件均匹配时，才允许按对应规则转换；不得对 ZC-RVSP 等无 WDZ 前缀型号套用 |
 | RVS | RYJS | 双绞线 |
 
-> ⚠ R（软导体）≠ 无R（硬导体），严禁互换。RYJ 无护套，RYJY 有护套，不同型号。
+> ⚠ R（软导体）≠ 无R（硬导体），严禁互换。RYJ 无护套，RYJY 有护套，不同型号。企业仅明确授权 WDZ-RVV→WDZ-RYJY、WDZN-RVV→WDZN-RYJY；不得扩大到其他 WDZ 前缀或 RVVP/RVSP。没有上述精确前缀时，RVV 保留原型号。
 
 ## GB/T 19666-2019 燃烧特性前缀矩阵
 

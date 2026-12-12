@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/User20190607/deepcable-audit/blob/v31/sof-1.0-design/schemas/v31/decision-log.schema.json",
+  "title": "V31 Append-only Decision Log",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "batch_id",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "timestamp",
+          "decision_status",
+          "topic",
+          "decision",
+          "scope",
+          "authorization_source",
+          "actor",
+          "effective_ruleset_version",
+          "supersedes_event_id",
+          "previous_event_hash",
+          "event_hash"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decision_status": {
+            "enum": [
+              "CONFIRMED",
+              "PENDING",
+              "HOLD",
+              "SUPERSEDED"
+            ]
+          },
+          "topic": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "authorization_source": {
+            "type": "string"
+          },
+          "effective_ruleset_version": {
+            "type": "string"
+          },
+          "supersedes_event_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "previous_event_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "event_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

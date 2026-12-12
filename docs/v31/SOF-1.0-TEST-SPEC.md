@@ -226,6 +226,21 @@ Required regression assertions:
 Hard invariant: only the explicitly designated four-core RYS/RYJS correction cases multiply quantity by 2. Structure notation changes and auxiliary-core corrections do not change quantity.
 
 
+## 8.13 Output Table Naming and TSV Contract Regression
+
+Policy: `registries/v31/output_table_naming_policy.v1.json`
+
+Required assertions:
+- Every generated TSV table has an ID matching `YYYYMMDD-NN[_公司或项目名称]_业务类型`.
+- Date, two-digit sequence and business type are mandatory; company/project name is optional.
+- An explicit source business date takes precedence over processing date.
+- New tables in the same date/task batch receive unique increasing sequence numbers.
+- Editing a table retains its original ID.
+- Table ID/name is outside and above the TSV code block.
+- TSV payload contains data rows only; no header, title, explanatory prose, serial-number column or total row unless requested.
+- No blank remarks column is appended unless the requested output schema requires it.
+- Multiple tables in one response have distinct stable IDs.
+
 ## 8.12 Computer & Instrumentation Shielded Cable Migration Regression
 
 Registry: `registries/v31/computer_instrumentation_shielded_cable_registry.v1.json`

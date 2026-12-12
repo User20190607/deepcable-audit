@@ -49,7 +49,7 @@
       "version_field": "registry_version",
       "registry_version": "0.1.0",
       "expected_status": "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
-      "expected_git_blob_sha": "09c61594da1f63ac9377ba910fb81afe19bededf"
+      "expected_git_blob_sha": "5e867176e0414726e8897c755208c8cef2a1de72"
     },
     {
       "registry_name": "Conductor Nominal Size Registry",

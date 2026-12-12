@@ -87,9 +87,9 @@ def audit_composite_cable_to_single_core(source_rows, normalized_rows):
 
 def audit_control_identities(rows, master):
     """Check serialized product identity independently against the source spelling."""
-    lookup = {code: code for code in master["legacy_control_parser_codes"]}
-    for record in master["records"]:
-        if record["category"] == "control_cable":
+    lookup = {}
+    for record in master["records"] + master["compatibility_records"]:
+        if record["runtime"]["spec_check"] == "CONTROL":
             for spelling in [record["base_code"], *record.get("input_aliases", [])]:
                 lookup[spelling] = record["base_code"]
     alternatives = "|".join(re.escape(code) for code in sorted(lookup, key=len, reverse=True))

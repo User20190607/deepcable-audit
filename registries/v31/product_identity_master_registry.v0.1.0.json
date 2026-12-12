@@ -136,7 +136,6 @@
     ],
     "warning": "数字代号必须结合型号位置解析，不能脱离完整型号作全局字符替换。"
   },
-  "legacy_control_parser_codes": ["KYY", "KYYP"],
   "records": [
     {
       "family_id": "PF-KFF",
@@ -161,7 +160,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "铜芯氟塑料绝缘氟塑料护套控制电缆",
-      "insulation_material_code": "F"
+      "insulation_material_code": "F",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "REVIEW",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KFFP",
@@ -186,7 +192,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "铜芯氟塑料绝缘氟塑料护套编织屏蔽控制电缆",
-      "insulation_material_code": "F"
+      "insulation_material_code": "F",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "REVIEW",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KVV",
@@ -213,7 +226,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KVV22",
@@ -240,7 +260,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套钢带铠装控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
     },
     {
       "family_id": "PF-KVV32",
@@ -267,7 +294,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套钢丝铠装控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KVVP",
@@ -294,7 +328,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KVVP-22",
@@ -317,7 +358,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽钢带铠装控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
     },
     {
       "family_id": "PF-KVVP2",
@@ -344,12 +392,21 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜带屏蔽控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KVVP2-22",
       "base_code": "KVVP2-22",
-      "input_aliases": ["KVVP2/22"],
+      "input_aliases": [
+        "KVVP2/22"
+      ],
       "category": "control_cable",
       "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
       "construction": "PVC绝缘/PVC护套/铜带屏蔽/钢带铠装",
@@ -372,7 +429,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜带屏蔽钢带铠装控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
     },
     {
       "family_id": "PF-KVVP3",
@@ -399,7 +463,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铝/塑复合带屏蔽控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KVVP4",
@@ -426,7 +497,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜/塑复合带屏蔽控制电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KVVR",
@@ -453,7 +531,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套控制软电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KVVRP",
@@ -480,7 +565,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽控制软电缆",
-      "insulation_material_code": "PVC"
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJV",
@@ -507,7 +599,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJV22",
@@ -534,7 +633,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套钢带铠装控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
     },
     {
       "family_id": "PF-KYJV32",
@@ -561,7 +667,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套钢丝铠装控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJVP",
@@ -588,7 +701,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套编织屏蔽控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJVP2",
@@ -615,7 +735,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜带屏蔽控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJVP2-22",
@@ -642,7 +769,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜带屏蔽钢带铠装控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
     },
     {
       "family_id": "PF-KYJVP3",
@@ -669,7 +803,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铝/塑复合带屏蔽控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJVP4",
@@ -696,7 +837,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜/塑复合带屏蔽控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJY",
@@ -724,7 +872,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚乙烯护套控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJY23",
@@ -752,7 +907,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚乙烯护套钢带铠装控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
     },
     {
       "family_id": "PF-KYJY33",
@@ -780,7 +942,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚乙烯护套钢丝铠装控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJYP",
@@ -808,7 +977,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚乙烯护套编织屏蔽控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJYP2",
@@ -836,7 +1012,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜带屏蔽控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJYP2-23",
@@ -863,7 +1046,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜带屏蔽钢带铠装控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
     },
     {
       "family_id": "PF-KYJYP3",
@@ -890,7 +1080,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚乙烯护套铝/塑复合带屏蔽控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-KYJYP4",
@@ -917,7 +1114,14 @@
         "pdf_pages": "35–36"
       },
       "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜/塑复合带屏蔽控制电缆",
-      "insulation_material_code": "XLPE"
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BY",
@@ -930,7 +1134,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "runtime": {
+        "voltage_family": null,
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RY",
@@ -943,7 +1154,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "runtime": {
+        "voltage_family": null,
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BLVV",
@@ -956,7 +1174,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BLVV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BV",
@@ -969,7 +1194,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BVR",
@@ -982,7 +1214,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BVR",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BVV",
@@ -995,7 +1234,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BVV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BYJ",
@@ -1009,7 +1255,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BYJ",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BYJR",
@@ -1023,7 +1276,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BYJR",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BYJS",
@@ -1036,7 +1296,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BYJS",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-BYR",
@@ -1050,7 +1317,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BYR",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-JHS",
@@ -1063,7 +1337,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "JHS",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-N-RVS",
@@ -1076,7 +1357,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "N-RVS",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-PV1-F",
@@ -1089,7 +1377,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "PV1-F",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RV",
@@ -1102,7 +1397,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RVS",
@@ -1115,7 +1417,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVS",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RVSP",
@@ -1128,7 +1437,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVSP",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RVV",
@@ -1141,7 +1457,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RVVP",
@@ -1154,7 +1477,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVVP",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RVVSP",
@@ -1167,7 +1497,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVVSP",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYJ",
@@ -1181,7 +1518,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJ",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYJS",
@@ -1195,7 +1539,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJS",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYJSP",
@@ -1209,7 +1560,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJSP",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYJY",
@@ -1223,7 +1581,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJY",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYJYP",
@@ -1237,7 +1602,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJYP",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYS",
@@ -1251,7 +1623,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYS",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYSP",
@@ -1265,7 +1644,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYSP",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYY",
@@ -1279,7 +1665,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYY",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYYP",
@@ -1293,7 +1686,14 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYYP",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-RYYSP",
@@ -1306,7 +1706,14 @@
         "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": true
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYYSP",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-YJV",
@@ -1321,7 +1728,14 @@
         "额定电压和具体结构须按适用分部分及产品规格核验"
       ],
       "low_smoke_candidate": false,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "PVC",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": false
+      }
     },
     {
       "family_id": "PF-YJY",
@@ -1337,7 +1751,14 @@
         "不得仅凭YJY型号推断已满足低烟无卤性能"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": false
+      "voltage_registry_entry": false,
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": false
+      }
     }
   ],
   "governance": {
@@ -1718,9 +2139,12 @@
       "10"
     ],
     "model_group_count": 8,
-    "model_code_count": 29,
+    "model_code_count": 28,
     "extraction_status": "TRANSCRIBED_AS_GROUP_PROFILES_PENDING_INDEPENDENT_CELL_AUDIT",
-    "important": "KVVRP芯数区间需按截面积分段：0.5～1.0为2～61芯，1.5～2.5为2～48芯。表A.2属于常用规格，不可外推为产品标准的完整允许范围。"
+    "important": "KVVRP芯数区间需按截面积分段：0.5～1.0为2～61芯，1.5～2.5为2～48芯。表A.2属于常用规格，不可外推为产品标准的完整允许范围。",
+    "unprofiled_control_codes": [
+      "KVVP-22"
+    ]
   },
   "related_registries": [
     {
@@ -1732,5 +2156,329 @@
       "status": "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED",
       "note": "Keep separate from generic product identity records until source standard/document identity is confirmed."
     }
-  ]
+  ],
+  "compatibility_records": [
+    {
+      "base_code": "YJV22",
+      "family_id": "PF-YJV22",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "PVC",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "base_code": "YJLV",
+      "family_id": "PF-YJLV",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "PVC",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "YJLY",
+      "family_id": "PF-YJLY",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "VV",
+      "family_id": "PF-VV",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "PVC",
+        "spec_check": "POWER",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "YY",
+      "family_id": "PF-YY",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "REVIEW",
+        "spec_check": "POWER",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "DJYPVP",
+      "family_id": "PF-DJYPVP",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "DJYJPV",
+      "family_id": "PF-DJYJPV",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "DJYPV",
+      "family_id": "PF-DJYPV",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "DJYYP",
+      "family_id": "PF-DJYYP",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "DJYVP",
+      "family_id": "PF-DJYVP",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "BTTZ",
+      "family_id": "PF-BTTZ",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "BTTRZ",
+      "family_id": "PF-BTTRZ",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "BBTRZ",
+      "family_id": "PF-BBTRZ",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "YTTWY",
+      "family_id": "PF-YTTWY",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "YTTW",
+      "family_id": "PF-YTTW",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "NG-A",
+      "family_id": "PF-NG-A",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "CAT6",
+      "family_id": "PF-CAT6",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "NO_POWER_VOLTAGE",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "CAT5E",
+      "family_id": "PF-CAT5E",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "NO_POWER_VOLTAGE",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "KYY",
+      "family_id": "PF-KYY",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "REVIEW",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "KYYP",
+      "family_id": "PF-KYYP",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "REVIEW",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    }
+  ],
+  "runtime_binding_version": "1.0.0",
+  "runtime_scope": "Identity matching and rule routing only. Common size profiles are advisory. Compatibility codes retain legacy parser scope."
 }

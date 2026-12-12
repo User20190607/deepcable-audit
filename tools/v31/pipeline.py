@@ -96,6 +96,21 @@ def _product_index(master, voltage_rules):
                 raise PipelineError(f"ambiguous specification profile: {code}")
             profiles[code] = profile
     unprofiled = set(master["specification_matrix_metadata"]["unprofiled_control_codes"])
+    exclusions = set(master["matrix_exclusions"])
+    matrices = defaultdict(dict)
+    for key, matrix in master["product_matrices"].items():
+        if matrix["core_policy"] != "HOLD" or not matrix["source"] or matrix["policy"] not in {"WARN", "HOLD"} or not matrix["voltages"]:
+            raise PipelineError(f"invalid product matrix: {key}")
+        for code in matrix["models"]:
+            for level, bands in matrix["voltages"].items():
+                if level in matrices[code] or not bands:
+                    raise PipelineError(f"invalid or duplicate matrix: {code} {level}")
+                for band in bands:
+                    low, high = band["cores"]
+                    sizes = band.get("sizes") or band.get("section_mm2")
+                    if not 1 <= low <= high or not sizes or min(sizes) <= 0 or sizes != sorted(sizes):
+                        raise PipelineError(f"invalid band: {key}")
+                matrices[code][level] = (key, matrix)
     products = {}
     ids = set()
     for record in master["records"] + master["compatibility_records"]:
@@ -116,10 +131,23 @@ def _product_index(master, voltage_rules):
         if binding["material_check"] not in {"PVC", "REVIEW", "LOW_SMOKE_CANDIDATE"}:
             raise PipelineError(f"unknown material check: {code}")
         product = {**record, "rule": voltage.get(family), "profile": profiles.pop(code, None)}
+        product["matrices"] = matrices.pop(code, {})
+        if code in exclusions:
+            if product["matrices"]:
+                raise PipelineError(f"unexpected matrix: {code}")
+            exclusions.remove(code)
+        else:
+            expected = {"0.6/1kV"} if family == "POWER" else {product["rule"]["constraint"]["expected"]}
+            if binding["allow_explicit_mv"]:
+                expected.update(MEDIUM_VOLTAGES)
+            if expected != product["matrices"].keys():
+                raise PipelineError(f"incomplete voltage matrix: {code}")
         for spelling in (code, *record.get("input_aliases", [])):
             if not spelling or spelling in products:
                 raise PipelineError(f"ambiguous product spelling: {spelling}")
             products[spelling] = product
+    if matrices or exclusions:
+        raise PipelineError(f"unbound matrix: {sorted(set(matrices) | exclusions)}")
     if profiles:
         raise PipelineError(f"unbound specification codes: {sorted(profiles)}")
     return dict(sorted(products.items(), key=lambda item: len(item[0]), reverse=True))
@@ -161,6 +189,43 @@ def _extract_family_and_remainder(model, products, prefixes):
         head = ("" if compound else prefix) + product["base_code"]
         return product, head, spec, explicit_voltage
     return None, prefix + rest, "", explicit_voltage
+
+
+def _check_matrix(product, voltage, spec, sections):
+    trace = {"rule_id": "PRODUCT-MATRIX", "voltage": voltage, "spec": spec,
+             "product_id": product["family_id"], "status": "NOT_COVERED"}
+    if not product["matrices"]:
+        return trace, _common_size_warning(product, spec)
+    if voltage not in product["matrices"]:
+        raise PipelineError(f"MATRIX_VOLTAGE_UNBOUND: {product['base_code']} {voltage}")
+    key, matrix = product["matrices"][voltage]
+    trace.update(matrix_id=key, source=matrix["source"], policy=matrix["policy"])
+    if any(term.count("×") > 1 for term in spec.split("+")) or (
+            product["runtime"]["spec_check"] != "POWER" and "+" in spec):
+        raise PipelineError(f"MATRIX_STRUCTURE_REVIEW: {key} {spec}")
+    cores = sum(int(term.split("×")[0]) if "×" in term else 1 for term in spec.split("+"))
+    trace["cores"] = cores
+    core_found = False
+    for band in matrix["voltages"][voltage]:
+        lower, upper = band["cores"]
+        if not lower <= cores <= upper:
+            continue
+        core_found = True
+        if "sizes" in band:
+            matched = set(sections) <= {_decimal(v) for v in band["sizes"]}
+        else:
+            lo, hi = map(_decimal, band["section_mm2"])
+            matched = all(lo <= v <= hi for v in sections)
+        if matched:
+            trace.update(status="MATCH", band=band)
+            return trace, None
+    message = f"PRODUCT_MATRIX_REVIEW: {product['base_code']} {voltage} {spec} [{key} {matrix['source']}]"
+    if not core_found:
+        trace["policy"] = matrix["core_policy"]
+    if trace["policy"] == "HOLD":
+        raise PipelineError(message)
+    trace["status"] = "REVIEW"
+    return trace, {**trace, "severity": "WARN", "code": "PRODUCT_MATRIX_REVIEW", "message": message}
 
 
 def _common_size_warning(product, spec):
@@ -296,6 +361,9 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
     if not sections:
         raise PipelineError(f"{row.get('row_id', '?')}: conductor section unresolved: {raw_model}")
     allowed = {_decimal(x) for x in nominal["values_mm2"]}
+    if canonical_voltage in product["matrices"]:
+        _, active_matrix = product["matrices"][canonical_voltage]
+        allowed.update(_decimal(x) for x in active_matrix.get("additional_nominal_mm2", []))
     invalid = [str(x) for x in sections if x not in allowed]
     if invalid:
         raise PipelineError(f"{row.get('row_id', '?')}: nominal section not registered: {invalid}")
@@ -308,6 +376,7 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
         raise PipelineError("INVALID_CORE_STRUCTURE")
     if binding["review_single_core_armour"] and spec.startswith("1×"):
         raise PipelineError("SINGLE_CORE_ARMOUR_REVIEW")
+    matrix_trace, warning = _check_matrix(product, canonical_voltage, spec, sections)
     # Preserve fire grade markers exactly; never downgrade B1/B2.
     voltage_part = f"-{canonical_voltage}" if canonical_voltage else ""
     canonical = f"{family_prefix}{voltage_part} {spec}".strip()
@@ -334,7 +403,7 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
         "base_code": product["base_code"],
         "identity_status": product["identity_status"],
         "spec_check": binding["spec_check"],
-        "size_warning": _common_size_warning(product, spec),
+        "size_warning": warning,
         "voltage": canonical_voltage,
         "quantity": quantity,
         "unit": "m" if unit in {"m", "米", "M"} else unit,
@@ -344,7 +413,7 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
         "section_values": [str(x) for x in sections],
         "conductor_colors": row.get("conductor_colors"),
         "color_segments": row.get("color_segments"),
-        "rule_trace": [{"rule_id": x, "applied": True} for x in prefix_trace] + [{"rule_id": voltage_rule_id, "applied": True}] + conversion_trace,
+        "rule_trace": [{"rule_id": x, "applied": True} for x in prefix_trace] + [{"rule_id": voltage_rule_id, "applied": True}] + conversion_trace + [matrix_trace],
     }
 
 def _independent_audit(rows: list[dict[str, Any]], aggregate: list[dict[str, Any]]) -> list[str]:
@@ -585,7 +654,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, ag
     return {
         "status": "PASS", "tsv": tsv, "rows": parsed,
         "aggregate": [{"model": x["model"], "unit": x["unit"], "quantity": format(x["quantity"], "f"), "remark": x["remark"], "source_row_ids": x["source_row_ids"]} for x in aggregate],
-        "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "voltage registry", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "composite YJV 3+1+1 to single-core expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], },
+        "findings": [], "warnings": warnings, "audit": {"status": "PASS", "checks": ["source-row parse coverage", "nominal-size registry", "product matrix routing", "voltage registry", "RYJS/RYJSP pair-count and quantity gate", "BYJ three-single-core circuit expansion", "composite YJV 3+1+1 to single-core expansion", "colour/phase allocation", "quantity conservation", "serialized voltage completeness", "source and authorization provenance"], },
         "provenance": {"execution_id": execution_id, "execution_rule_manifest_version": execution_assets["manifest_version"], "execution_rule_modules": execution_assets["modules"], "source_ref": (source_metadata or {}).get("source_ref", "canonical-source-rows"), "source_sha256": source_sha256, "source_row_count": len(source_rows), "rows": provenance, "input_fingerprint": source_fingerprint, "authorized_patch_count": sum(len(x) for x in patch_events.values())},
         "runtime": {"engine_version": assets["engine_version"], "runtime_manifest": assets["manifest_path"], "rule_assets": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in current.items()}, "inherited_registries": {k: {"version": v["registry_version"], "sha256": v["registry_hash"]} for k, v in inherited.items()}}
     }

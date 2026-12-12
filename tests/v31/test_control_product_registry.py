@@ -26,11 +26,11 @@ class ControlProductRegistryTests(unittest.TestCase):
         master = json.loads(MASTER.read_text(encoding="utf-8"))
         codes = [r["base_code"] for r in master["records"] if r["category"] == "control_cable"]
         self.assertCountEqual(codes, APPENDIX_A1)
-        rows = [row(i, f"{code}-450/750V-4×1.5") for i, code in enumerate(APPENDIX_A1)]
+        rows = [row(i, f"{code}-450/750V-7×1.5") for i, code in enumerate(APPENDIX_A1)]
         result = run_pipeline(ROOT, rows)
         self.assertEqual(result["status"], "PASS", result["findings"])
         self.assertCountEqual(result["tsv"].splitlines(),
-                              [f"{code}-450/750V 4×1.5\tm\t1\t\t" for code in APPENDIX_A1])
+                              [f"{code}-450/750V 7×1.5\tm\t1\t\t" for code in APPENDIX_A1])
 
     def test_alias_aggregates_only_with_same_screen_and_armour(self):
         codes = ["KVVP2/22", "KVVP2-22", "KVVP-22", "KVVP2"]

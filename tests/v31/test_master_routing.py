@@ -23,7 +23,7 @@ class MasterRoutingTests(unittest.TestCase):
         for record in records:
             code = record["base_code"]
             with self.subTest(code=code):
-                spec = "4×2.5" if record["category"] == "control_cable" else "1×2.5"
+                spec = "7×2.5" if record["category"] == "control_cable" else "1×2.5"
                 if code in {"RVS", "N-RVS", "RYJS", "RYS", "RVSP"}:
                     spec = "2×1.5"
                 if code == "RYJSP":
@@ -48,13 +48,12 @@ class MasterRoutingTests(unittest.TestCase):
         self.assertEqual(result["rows"][0]["product_id"], "PF-KVVP-22")
         self.assertEqual(run("KVVP2-22 7×1.5")["warnings"], [])
 
-    def test_advisory_profile_boundaries(self):
-        for spec, warn in [("48×1.5", False), ("49×1.5", True), ("61×1.0", False), ("4×6", True)]:
+    def test_control_table_boundaries(self):
+        for spec, hold in [("48×1.5", False), ("49×1.5", True), ("61×1.0", False), ("4×6", True)]:
             result = run(f"KVVRP {spec}")
-            self.assertEqual(result["status"], "PASS")
-            self.assertEqual(bool(result["warnings"]), warn)
-            if warn:
-                self.assertEqual(result["warnings"][0]["profile"], "CTBA-A2-G7")
+            self.assertEqual(result["status"], "HOLD" if hold else "PASS")
+            if hold:
+                self.assertIn("CTRL-7", result["findings"][0]["message"])
 
     def test_alias_and_voltage_share_the_matched_identity(self):
         result = run("ZC-KVVP2/22-450/750V-7×1.5")

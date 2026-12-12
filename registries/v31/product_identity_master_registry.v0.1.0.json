@@ -2597,5 +2597,899 @@
     }
   ],
   "runtime_binding_version": "1.0.0",
-  "runtime_scope": "Identity matching and rule routing only. Common size profiles are advisory. Compatibility codes retain legacy parser scope."
+  "runtime_scope": "Identity matching and rule routing only. Common size profiles are advisory. Compatibility codes retain legacy parser scope.",
+  "product_matrices": {
+    "CTRL-1": {
+      "models": [
+        "KVV",
+        "KVVP",
+        "KYJV",
+        "KYJVP",
+        "KYJY",
+        "KYJYP"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              2,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-2": {
+      "models": [
+        "KVVP2",
+        "KVVP3",
+        "KVVP4",
+        "KYJVP2",
+        "KYJVP3",
+        "KYJVP4",
+        "KYJYP2",
+        "KYJYP3",
+        "KYJYP4"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              4,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-3": {
+      "models": [
+        "KVV22",
+        "KYJV22",
+        "KYJY23"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              7,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              4,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-4": {
+      "models": [
+        "KVVP2-22",
+        "KYJVP2-22",
+        "KYJYP2-23"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              7,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              4,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-5": {
+      "models": [
+        "KVV32",
+        "KYJV32",
+        "KYJY33"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              19,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              7,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              4,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-6": {
+      "models": [
+        "KVVR"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "sizes": [
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-7": {
+      "models": [
+        "KVVRP"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "sizes": [
+              0.5,
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              2,
+              48
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "RVVP": {
+      "models": [
+        "RVVP"
+      ],
+      "source": "JB/T 8734.5-2016 表2、5、6",
+      "url": "https://www.cncsit.cn/uploads/soft/20251224/1766559683548126.pdf#page=5",
+      "policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "sizes": [
+              0.08,
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "sizes": [
+              0.08,
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5,
+              4
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5,
+              4
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              12,
+              12
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              14,
+              14
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              16,
+              16
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              19,
+              19
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              20,
+              20
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          },
+          {
+            "cores": [
+              24,
+              24
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              26,
+              26
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          }
+        ]
+      },
+      "additional_nominal_mm2": [
+        0.08,
+        0.12,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "core_policy": "HOLD"
+    },
+    "BVR": {
+      "models": [
+        "BVR"
+      ],
+      "source": "厂家规格参考，非标准上限",
+      "url": "https://www.scxddl.com/go-a338.htm",
+      "policy": "WARN",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              2.5,
+              70
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "XLPE-LV": {
+      "models": [
+        "YJV",
+        "YJY",
+        "YJV22",
+        "YJLV",
+        "YJLY"
+      ],
+      "source": "厂家规格参考，非标准限值",
+      "url": "https://www.xitecable.com/ShowNews.asp?ClsID=1015&ID=1522",
+      "policy": "WARN",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              630
+            ]
+          },
+          {
+            "cores": [
+              2,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              500
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "XLPE-MV-2": {
+      "models": [
+        "YJV",
+        "YJY",
+        "YJV22",
+        "YJLV",
+        "YJLY"
+      ],
+      "source": "GB/T 12706.2-2020 表7 截面参考，1/3芯按常用结构复核",
+      "url": "https://www.huayuangaoke.com/Uploads/file/20260202/3459f6640f5d9bac052f25fffd32bf6f.pdf",
+      "policy": "WARN",
+      "voltages": {
+        "3.6/6kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              10,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              10,
+              1600
+            ]
+          }
+        ],
+        "6/6kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              16,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              16,
+              1600
+            ]
+          }
+        ],
+        "6/10kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              16,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              16,
+              1600
+            ]
+          }
+        ],
+        "8.7/10kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              25,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              25,
+              1600
+            ]
+          }
+        ],
+        "8.7/15kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              25,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              25,
+              1600
+            ]
+          }
+        ],
+        "12/20kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              35,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              35,
+              1600
+            ]
+          }
+        ],
+        "18/20kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          }
+        ],
+        "18/30kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "XLPE-MV-3": {
+      "models": [
+        "YJV",
+        "YJY",
+        "YJV22",
+        "YJLV",
+        "YJLY"
+      ],
+      "source": "GB/T 12706.3-2020 表6 截面参考，1/3芯按常用结构复核",
+      "url": "https://www.huayuangaoke.com/Uploads/file/20260202/2d3aeecd519b6501a2bdc8911c7eb31e.pdf",
+      "policy": "WARN",
+      "voltages": {
+        "21/35kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          }
+        ],
+        "26/35kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    }
+  },
+  "matrix_exclusions": [
+    "BBTRZ",
+    "BLVV",
+    "BTTRZ",
+    "BTTZ",
+    "BV",
+    "BVV",
+    "BY",
+    "BYJ",
+    "BYJR",
+    "BYJS",
+    "BYR",
+    "CAT5E",
+    "CAT6",
+    "DJYJPV",
+    "DJYP2VP2",
+    "DJYP3VP3",
+    "DJYPV",
+    "DJYPVP",
+    "DJYPVP22",
+    "DJYVP",
+    "DJYYP",
+    "JHS",
+    "KFF",
+    "KFFP",
+    "KVVP-22",
+    "KYY",
+    "KYYP",
+    "N-RVS",
+    "NG-A",
+    "PV1-F",
+    "RTTZ",
+    "RV",
+    "RVS",
+    "RVSP",
+    "RVV",
+    "RVVSP",
+    "RY",
+    "RYJ",
+    "RYJS",
+    "RYJSP",
+    "RYJY",
+    "RYJYP",
+    "RYS",
+    "RYSP",
+    "RYY",
+    "RYYP",
+    "RYYSP",
+    "VV",
+    "YJLW03",
+    "YJLW03-Z",
+    "YTTW",
+    "YTTWY",
+    "YY"
+  ]
 }

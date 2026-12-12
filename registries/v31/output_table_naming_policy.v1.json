@@ -1,0 +1,97 @@
+{
+  "policy_id": "V31-OUTPUT-TABLE-NAMING-POLICY",
+  "version": "1.0.0",
+  "status": "ACTIVE_USER_CONFIRMED",
+  "purpose": "Stable human-readable identifiers for every user-facing TSV table and related tabular deliverable.",
+  "naming_template": "YYYYMMDD-NN[_公司或项目名称]_业务类型",
+  "fields": {
+    "date": {
+      "required": true,
+      "format": "YYYYMMDD",
+      "resolution_order": [
+        "优先采用来源文件/报价单/订单/项目资料中明确标注的业务日期。",
+        "来源没有明确日期时，采用本批次首次生成表格的日期。"
+      ],
+      "immutable_after_assignment": true
+    },
+    "sequence": {
+      "required": true,
+      "format": "两位数字，从01开始",
+      "scope": "同一日期、同一任务批次内按新建表格顺序递增；修改已有表格不分配新编号。",
+      "immutable_after_assignment": true
+    },
+    "company_or_project": {
+      "required": false,
+      "placement": "日期和流水号之后、业务类型之前",
+      "rules": [
+        "有明确公司名称或项目名称时使用用户提供的名称。",
+        "没有明确名称时省略，不猜测或编造。",
+        "不将公司名称和项目名称强制同时写入。"
+      ]
+    },
+    "business_type": {
+      "required": true,
+      "examples": [
+        "电缆报价单",
+        "电缆采购清单",
+        "电缆送货清单",
+        "电缆收货清单",
+        "电缆结算清单",
+        "电缆库存清单",
+        "电缆标准化清单",
+        "电缆对账清单"
+      ],
+      "rules": [
+        "按用户当前任务的实际业务目的命名。",
+        "无法从上下文判断业务类型且会影响命名时，询问用户一个简短问题。",
+        "不得仅以产品型号或截面代替业务类型。"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "20261210-01_深圳罗山二期_电缆报价单",
+      "meaning": "有项目名的报价表"
+    },
+    {
+      "id": "20261210-02_南京华创环境_电缆报价单",
+      "meaning": "有客户名的报价表"
+    },
+    {
+      "id": "20261210-03_电缆采购清单",
+      "meaning": "无公司/项目名的采购表"
+    },
+    {
+      "id": "20261210-04_电缆标准化清单",
+      "meaning": "普通标准化输出"
+    }
+  ],
+  "reference_policy": {
+    "table_name_location": "TSV代码块上方，作为独立标题/普通文本。",
+    "stable_reference": "后续增删改查、合并、核对时使用完整表ID；局部修改不得改变既有表ID。",
+    "multiple_tables": "同一任务中每张表均分配独立流水号；同一日期下不得重复。",
+    "revision": "修订现有表格保留原ID；另建新表才分配新ID。"
+  },
+  "tsv_payload_contract": {
+    "no_header_row": true,
+    "data_rows_only": true,
+    "prohibited_inside_tsv": [
+      "表格名称或表ID",
+      "型号/规格/单位/数量等列标题",
+      "序号列（除非用户明确要求）",
+      "说明性文字",
+      "合计行（除非用户明确要求）",
+      "备注栏标题或说明文字"
+    ],
+    "columns": "只输出当前任务要求的业务字段；空备注列不因展示习惯而强行增加。",
+    "remarks": "确有备注内容时按约定列位输出备注值，不输出列名。"
+  },
+  "invariants": [
+    "表ID必须包含日期、流水号和业务类型。",
+    "公司/项目名称是可选字段。",
+    "TSV表名必须位于代码块外。",
+    "TSV代码块只包含数据行，不包含表头或解释文字。",
+    "修改表格内容不改变表ID。",
+    "不因型号类别或排序方式改变业务类型名称。"
+  ]
+}

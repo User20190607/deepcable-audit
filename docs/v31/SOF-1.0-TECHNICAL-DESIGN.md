@@ -395,6 +395,15 @@ Schema：
 实施状态（2026-12-06）：`ENV-001` Preflight 已实现并通过独立回归测试，但仍未接入完整 V31 运行时；Rule Freeze、Decision Log、Canonical Checks、Orchestrator、Evidence DAG/Gate、Renderer 和 Sign-off 继续待实现。端到端验收前状态仍为 PARTIALLY IMPLEMENTED，Preflight 单项通过不得解释为生产就绪。
 
 
+## 19. Output Table Naming and TSV Payload Contract
+
+Every user-facing TSV table uses `registries/v31/output_table_naming_policy.v1.json`.
+
+Canonical identifier: `YYYYMMDD-NN[_公司或项目名称]_业务类型`.
+Date, sequence and business type are mandatory; company/project name is optional. Source business date takes precedence over processing date. Sequence is stable within the date/task batch and does not change when the table is edited.
+
+The identifier is displayed outside and above the TSV code block. The TSV code block contains data rows only—no column headings, ID/title, explanatory text, serial-number column or totals unless requested. Emit only requested fields; do not append a blank remarks column by default. A revision retains its table ID.
+
 ## 18. Computer & Instrumentation Shielded Cable Module
 
 V31 migrates V28.5 §3.2.1 into the dedicated structured asset `registries/v31/computer_instrumentation_shielded_cable_registry.v1.json`. The V31 inherited registry manifest references it by version and Git blob hash.

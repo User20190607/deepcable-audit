@@ -167,6 +167,18 @@ final artifact + signoff
 
 禁止“局部变化触发全角色、全工作簿、全哈希链无差别重做”；也禁止在依赖确实受影响时只改最终文字而不重跑上游检查。
 
+## 9A. Output Table Naming & TSV Contract
+
+The mandatory naming policy is `registries/v31/output_table_naming_policy.v1.json`.
+
+- Every user-facing TSV table has a stable ID: `YYYYMMDD-NN[_公司或项目名称]_业务类型`.
+- Date, same-day sequence number, and business type are required; company/project name is optional.
+- Prefer the explicit date printed on the source business document; if absent, use the batch's first table-generation date.
+- A new table gets the next sequence number within the same date/task batch. Revisions retain the existing ID.
+- Table name/ID appears above and outside the TSV code block.
+- TSV payload is data rows only. No header row, table title, explanatory prose, serial number or total row unless explicitly requested.
+- Only requested columns are emitted; do not add a blank remarks column by default.
+
 ## 10. 验收指标
 
 - 规则冻结后不再发生静默规则变更。

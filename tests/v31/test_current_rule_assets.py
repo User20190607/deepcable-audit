@@ -19,10 +19,10 @@ class CurrentRuleAssetsTests(unittest.TestCase):
             ("Combustion Prefix Mapping Registry", "COMBUSTION_PREFIX_MAPPING_REGISTRY", "registries/v31/combustion_prefix_mapping_registry.v1.json", "registry_version", "1.1.1", "ACTIVE_USER_AUTHORIZED_RULESET", "V31"),
             ("Flexible Cable Type Designation Registry", "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY", "registries/v31/flexible_cable_type_designation_registry.v0.1.0.json", "registry_version", "0.1.0", "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED", "V31"),
             ("Low Smoke Product Family Registry", "LOW_SMOKE_PRODUCT_FAMILY_REGISTRY", "registries/v31/low_smoke_product_family_registry.v1.json", "registry_version", "1.0.0", "CANDIDATE_REGISTRY_NOT_PRODUCTION_ENABLED", "V31"),
-            ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "registries/v31/product_identity_master_registry.v0.1.0.json", "registry_version", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED", "V31"),
+            ("Product Identity Master Registry", "PRODUCT_IDENTITY_MASTER_REGISTRY", "registries/v31/product_identity_master_registry.v0.1.1.json", "registry_version", "0.1.1", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED", "V31"),
             ("Conductor Nominal Size Registry", "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "V30.1/v30core/rules/conductor_nominal_size_registry.json", "version", "1.0.0", "provisional", "V30.1"),
             ("Auxiliary Core Sizing Registry", "AUXILIARY-CORE-SIZING-REGISTRY", "V30.1/v30core/rules/auxiliary_core_sizing_registry.json", "version", "1.0.0", "user_reference", "V30.1"),
-            ("Voltage Profile Registry", "V31_VOLTAGE_PROFILE_REGISTRY", "registries/v31/voltage_profile_registry.v1.json", "registry_version", "1.0.0", "ACTIVE_INHERITED_RULES_PINNED", "V31"),
+            ("Voltage Profile Registry", "V31_VOLTAGE_PROFILE_REGISTRY", "registries/v31/voltage_profile_registry.v1.json", "registry_version", "1.1.0", "ACTIVE_INHERITED_RULES_PINNED", "V31"),
         ]
         for name, rid, rel, vf, ver, status, source in specs:
             if name == omit:

@@ -45,11 +45,11 @@
       "registry_name": "Product Identity Master Registry",
       "registry_id": "PRODUCT_IDENTITY_MASTER_REGISTRY",
       "source_version": "V31",
-      "source_path": "registries/v31/product_identity_master_registry.v0.1.0.json",
+      "source_path": "registries/v31/product_identity_master_registry.v0.1.1.json",
       "version_field": "registry_version",
-      "registry_version": "0.1.0",
+      "registry_version": "0.1.1",
       "expected_status": "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
-      "expected_git_blob_sha": "6e811725f194b8248f838bede4fc6c521c84f8ac"
+      "expected_git_blob_sha": "9baca383daac8a334a045f6613787cd80601da65"
     },
     {
       "registry_name": "Conductor Nominal Size Registry",
@@ -77,9 +77,9 @@
       "source_version": "V31",
       "source_path": "registries/v31/voltage_profile_registry.v1.json",
       "version_field": "registry_version",
-      "registry_version": "1.0.0",
+      "registry_version": "1.1.0",
       "expected_status": "ACTIVE_INHERITED_RULES_PINNED",
-      "expected_git_blob_sha": "e1efd3bc150889928a562c7e30e2d109439ab770"
+      "expected_git_blob_sha": "f4bf40f2b2ae8bb60cd7a3d1ab9f3f376b681575"
     }
   ]
 }

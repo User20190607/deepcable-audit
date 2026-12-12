@@ -54,13 +54,18 @@ class ProductMatrixTests(unittest.TestCase):
         self.check("YJV 6×25", "HOLD")
 
     def test_bvr_supplier_range_is_advisory(self):
-        self.check("BVR 1×1.5", "REVIEW")
+        self.check("BVR 1×0.75", "MATCH")
+        self.check("BVR 1×1.0", "MATCH")
+        self.check("BVR 1×1.5", "MATCH")
+        self.check("BVR 1×2.5", "MATCH")
         self.check("BVR 1×70", "MATCH")
-        self.check("BVR 1×120", "REVIEW")
+        self.check("BVR 1×120", "MATCH")
+        self.check("BVR 1×185", "MATCH")
+        self.check("BVR 1×200", "REVIEW")
         self.check("BVR 2×4", "HOLD")
 
     def test_missing_or_duplicate_binding(self):
-        master = json.loads((REG / "product_identity_master_registry.v0.1.0.json").read_text(encoding="utf-8"))
+        master = json.loads((REG / "product_identity_master_registry.v0.1.1.json").read_text(encoding="utf-8"))
         rules = json.loads((REG / "voltage_profile_registry.v1.json").read_text(encoding="utf-8"))["rules"]
         master["product_matrices"]["CTRL-1"]["models"].append("KVVP2")
         with self.assertRaisesRegex(PipelineError, "duplicate matrix"):

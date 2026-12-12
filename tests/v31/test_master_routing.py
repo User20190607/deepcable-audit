@@ -14,7 +14,7 @@ def run(model):
 
 class MasterRoutingTests(unittest.TestCase):
     def setUp(self):
-        self.master = json.loads((REGISTRY / "product_identity_master_registry.v0.1.0.json").read_text(encoding="utf-8"))
+        self.master = json.loads((REGISTRY / "product_identity_master_registry.v0.1.1.json").read_text(encoding="utf-8"))
         self.voltage = json.loads((REGISTRY / "voltage_profile_registry.v1.json").read_text(encoding="utf-8"))["rules"]
 
     def test_every_identity_is_reachable(self):

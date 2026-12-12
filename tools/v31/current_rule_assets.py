@@ -29,8 +29,8 @@ EXPECTED_ASSETS = {
     ),
     "Product Identity Master Registry": (
         "PRODUCT_IDENTITY_MASTER_REGISTRY", "V31",
-        "registries/v31/product_identity_master_registry.v0.1.0.json",
-        "registry_version", "0.1.0", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
+        "registries/v31/product_identity_master_registry.v0.1.1.json",
+        "registry_version", "0.1.1", "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
     ),
     "Conductor Nominal Size Registry": (
         "CONDUCTOR-NOMINAL-SIZE-REGISTRY", "V30.1",
@@ -40,7 +40,7 @@ EXPECTED_ASSETS = {
     "Voltage Profile Registry": (
         "V31_VOLTAGE_PROFILE_REGISTRY", "V31",
         "registries/v31/voltage_profile_registry.v1.json",
-        "registry_version", "1.0.0", "ACTIVE_INHERITED_RULES_PINNED",
+        "registry_version", "1.1.0", "ACTIVE_INHERITED_RULES_PINNED",
     ),
     "Auxiliary Core Sizing Registry": (
         "AUXILIARY-CORE-SIZING-REGISTRY", "V30.1",

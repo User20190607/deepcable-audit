@@ -30,6 +30,25 @@ class MatrixPhase2Tests(unittest.TestCase):
                 self.assertEqual(str(row["quantity"]), "9.5")
         return result["rows"][0]
 
+    def test_bvr_legacy_trade_alias_mapping(self):
+        for spec, voltage, expected_supply in [
+            ("0.75", "300/500V", "BV 300/500V 1×{section}(B)"),
+            ("1.0", "300/500V", "BV 300/500V 1×{section}(B)"),
+            ("1.5", "450/750V", "60227 IEC 01（BV）450/750V 1×1.5(B)"),
+            ("2.5", "450/750V", "BVR铜芯聚氯乙烯绝缘软电缆"),
+        ]:
+            result = run("BVR " + "1×" + spec)
+            self.assertEqual(result["status"], "PASS", result["findings"])
+            row = result["rows"][0]
+            self.assertEqual(row["model"], f"BVR-{voltage} 1×{spec}")
+            trace = next(t for t in row["rule_trace"] if t["rule_id"] == "PRODUCT-MATRIX")
+            self.assertEqual(trace["status"], "MATCH")
+            self.assertIn(expected_supply, trace["band"]["supply_identity"])
+        for wrong in ["BVR-450/750V 1×0.75", "BVR-300/500V 1×2.5"]:
+            result = run(wrong)
+            self.assertEqual(result["status"], "HOLD", (wrong, result["findings"]))
+            self.assertIsNone(result["tsv"])
+
     def test_wires(self):
         for code in ("BV", "RV", "BYJ", "BYR", "RYJ"):
             self.assertEqual(self.check(code + " 1×1")["voltage"], "300/500V")
@@ -95,7 +114,7 @@ class MatrixPhase2Tests(unittest.TestCase):
         self.check("YJLW03-64/110kV 1×25", "REVIEW")
 
     def test_matrix_coverage_and_invalid_units(self):
-        master = json.loads((REG / "product_identity_master_registry.v0.1.0.json").read_text(encoding="utf8"))
+        master = json.loads((REG / "product_identity_master_registry.v0.1.1.json").read_text(encoding="utf8"))
         rules = json.loads((REG / "voltage_profile_registry.v1.json").read_text(encoding="utf8"))["rules"]
         matrices = master["product_matrices"]
         self.assertEqual(len({code for m in matrices.values() for code in m["models"]}), 86)

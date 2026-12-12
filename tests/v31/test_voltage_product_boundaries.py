@@ -33,6 +33,22 @@ class VoltageProductBoundaryTests(unittest.TestCase):
                     self.assertEqual(result["rows"][0]["raw_model"], raw)
                     self.assertEqual(result["tsv"].split("\t")[0], f"ZC-KVVP2-22-450/750V {spec}")
 
+    def test_bvr_voltage_bands_and_trade_aliases(self):
+        for section, expected in [
+            ("0.75", "300/500V"),
+            ("1.0", "300/500V"),
+            ("1.5", "450/750V"),
+            ("2.5", "450/750V"),
+            ("185", "450/750V"),
+        ]:
+            result = run_model(f"BVR 1×{section}")
+            self.assertEqual(result["status"], "PASS", result["findings"])
+            self.assertEqual(result["rows"][0]["model"], f"BVR-{expected} 1×{section}")
+        for model in ("BVR-450/750V 1×0.75", "BVR-300/500V 1×2.5"):
+            result = run_model(model)
+            self.assertEqual(result["status"], "HOLD", result["findings"])
+            self.assertIsNone(result["tsv"])
+
     def test_conflicting_or_unsupported_voltage_holds(self):
         for model in (
             "ZC-YJV22-8.7/99-3×120",

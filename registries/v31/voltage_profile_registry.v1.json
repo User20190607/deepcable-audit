@@ -1,6 +1,6 @@
 {
   "registry_id": "V31_VOLTAGE_PROFILE_REGISTRY",
-  "registry_version": "1.0.0",
+  "registry_version": "1.1.0",
   "status": "ACTIVE_INHERITED_RULES_PINNED",
   "source": {
     "source_version": "V30.1",
@@ -607,25 +607,26 @@
     },
     {
       "rule_id": "VOLT-BVR-450-750",
-      "name": "Voltage profile: BVR",
+      "name": "Voltage profile: BVR legacy trade alias and current standard range",
       "domain": "voltage",
       "status": "active",
-      "provenance": "USER_CONFIRMED",
+      "provenance": "USER_CONFIRMED_WITH_STANDARD_AND_MANUFACTURER_EVIDENCE",
       "scope": "global",
       "severity": "BLOCK",
       "condition": {
         "family": "BVR",
-        "kind": "FIXED"
+        "kind": "SECTION"
       },
       "constraint": {
-        "expected": "450/750V"
+        "expected": "0.75/1.0 mm² -> 300/500V; >=1.5 mm² -> 450/750V; 1.1-1.49 mm² -> HOLD"
       },
       "source": {
-        "type": "repository_rule_source",
-        "reference": "V30.1/docs/VOLTAGE_COMPLETENESS_MATRIX.md; references/voltage.md; V29.1 M4"
+        "type": "standard_plus_user_confirmed_trade_alias",
+        "reference": "JB/T 8734.2—2016 表2/表3/表5；GB/T 5023.3—2008 60227 IEC 01（BV）；天诚智能集团 B系列布线用电缆产品参数；用户确认BVR历史行业叫法映射"
       },
       "tests": [
-        "test_voltage_matrix.py::test_bvr_and_byjr_are_always_450_750"
+        "test_voltage_product_boundaries.py::test_bvr_voltage_bands_and_trade_aliases",
+        "test_product_matrix.py::test_bvr_standard_range_and_legacy_trade_aliases"
       ],
       "version": 1,
       "runtime": {

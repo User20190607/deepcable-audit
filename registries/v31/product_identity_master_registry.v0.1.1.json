@@ -1,0 +1,4877 @@
+{
+  "registry_id": "PRODUCT_IDENTITY_MASTER_REGISTRY",
+  "registry_version": "0.1.1",
+  "status": "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
+  "effective_branch": "v31/sof-1.0-design",
+  "purpose": "Unified product-identity inventory for CPCE. Separates base product identity and construction from combustion prefixes, voltage profiles, specification ranges, and manufacturer-specific claims.",
+  "design_invariants": [
+    "A product-family code is not a complete purchasable model; voltage, conductor/core structure and cross-section are separate fields.",
+    "Do not infer low-smoke/halogen-free, flame-retardant, fire-resistance or B1/B2 performance from a base product code.",
+    "Do not infer voltage from a neighboring family or from a broad category.",
+    "Do not map RVV/RVVP/RVSP to RYJY/RYJYP/RYJSP.",
+    "Preserve raw procurement model and source lineage; product identity recognition does not authorize substitution or prefix insertion.",
+    "Construction fields are populated only where supported by the cited product-standard table; otherwise remain null and HOLD.",
+    "Standard model-code existence does not by itself approve every size, voltage, construction variant or combustion-prefix combination.",
+    "Legacy BVR procurement aliases for 0.75/1.0/1.5 mm² must preserve the user-facing BVR model while separately recording the actual BV supply identity and conductor construction; never infer IEC 05 for stranded conductors."
+  ],
+  "source_inventory": {
+    "v30_1_voltage_registry": {
+      "path": "V30.1/v30core/rules/registry.json",
+      "rule_domain": "voltage",
+      "family_keys": [
+        "BLVV",
+        "BV",
+        "BVR",
+        "BVV",
+        "BYJ",
+        "BYJR",
+        "BYJS",
+        "BYR",
+        "JHS",
+        "N-RVS",
+        "PV1-F",
+        "RV",
+        "RVS",
+        "RVSP",
+        "RVV",
+        "RVVP",
+        "RVVSP",
+        "RYJ",
+        "RYJS",
+        "RYJSP",
+        "RYJY",
+        "RYJYP",
+        "RYS",
+        "RYSP",
+        "RYY",
+        "RYYP",
+        "RYYSP"
+      ],
+      "count": 27,
+      "other_non_product_keys": [
+        "POWER",
+        "CONTROL",
+        "COMPUTER",
+        "MINERAL",
+        "NO_POWER_VOLTAGE"
+      ]
+    },
+    "v31_low_smoke_candidate_registry": {
+      "path": "registries/v31/low_smoke_product_family_registry.v1.json",
+      "base_codes": [
+        "BY",
+        "BYJ",
+        "BYR",
+        "BYJR",
+        "RY",
+        "RYJ",
+        "YJY",
+        "RYY",
+        "RYJY",
+        "RYYP",
+        "RYJYP",
+        "RYS",
+        "RYJS",
+        "RYSP",
+        "RYJSP",
+        "KYJY",
+        "KYJYP",
+        "KYJYP2",
+        "KYJY23",
+        "KYJY33"
+      ],
+      "count": 20
+    },
+    "v31_prefix_mapping_registry": {
+      "path": "registries/v31/combustion_prefix_mapping_registry.v1.json",
+      "note": "Prefix transformations are separately governed; this master registry does not duplicate or expand their authorizations."
+    }
+  },
+  "product_code_composition_legend": {
+    "standard": "GB/T 9330-2020 Table 1",
+    "items": [
+      {
+        "code": "K",
+        "meaning": "控制电缆系列"
+      },
+      {
+        "code": "V",
+        "meaning": "聚氯乙烯绝缘或护套（位置决定含义）"
+      },
+      {
+        "code": "YJ",
+        "meaning": "交联聚乙烯绝缘"
+      },
+      {
+        "code": "Y",
+        "meaning": "聚乙烯或无卤聚烯烃护套"
+      },
+      {
+        "code": "P",
+        "meaning": "编织屏蔽"
+      },
+      {
+        "code": "P2",
+        "meaning": "铜带屏蔽"
+      },
+      {
+        "code": "P3",
+        "meaning": "铝/塑复合带屏蔽"
+      },
+      {
+        "code": "P4",
+        "meaning": "铜/塑复合带屏蔽"
+      },
+      {
+        "code": "R",
+        "meaning": "软结构"
+      },
+      {
+        "code": "2",
+        "meaning": "双钢带铠装（按型号位置解释）"
+      },
+      {
+        "code": "3",
+        "meaning": "钢丝铠装或相应外护套代号（按型号位置解释）"
+      }
+    ],
+    "warning": "数字代号必须结合型号位置解析，不能脱离完整型号作全局字符替换。"
+  },
+  "records": [
+    {
+      "family_id": "PF-KFF",
+      "base_code": "KFF",
+      "category": "control_cable",
+      "identity_status": "SOURCE_DOCUMENT_LISTED_DRAFT",
+      "construction": "氟塑料绝缘/氟塑料护套",
+      "sources": [
+        "TICW/03—2009（文件规范性引用）"
+      ],
+      "notes": [
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "铜芯氟塑料绝缘氟塑料护套控制电缆",
+      "insulation_material_code": "F",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "REVIEW",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KFFP",
+      "base_code": "KFFP",
+      "category": "control_cable",
+      "identity_status": "SOURCE_DOCUMENT_LISTED_DRAFT",
+      "construction": "氟塑料绝缘/氟塑料护套/编织屏蔽",
+      "sources": [
+        "TICW/03—2009（文件规范性引用）"
+      ],
+      "notes": [
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "铜芯氟塑料绝缘氟塑料护套编织屏蔽控制电缆",
+      "insulation_material_code": "F",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "REVIEW",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KVV",
+      "base_code": "KVV",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KVV22",
+      "base_code": "KVV22",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套钢带铠装控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "family_id": "PF-KVV32",
+      "base_code": "KVV32",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/钢丝铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯钢丝铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套钢丝铠装控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KVVP",
+      "base_code": "KVVP",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/编织屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯编织屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KVVP-22",
+      "base_code": "KVVP-22",
+      "category": "control_cable",
+      "identity_status": "SOURCE_DOCUMENT_LISTED_DRAFT",
+      "construction": "PVC绝缘/PVC护套/编织屏蔽/钢带铠装",
+      "sources": [],
+      "notes": [
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽钢带铠装控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "family_id": "PF-KVVP2",
+      "base_code": "KVVP2",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/铜带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜带屏蔽控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KVVP2-22",
+      "base_code": "KVVP2-22",
+      "input_aliases": [
+        "KVVP2/22"
+      ],
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/铜带屏蔽/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜带屏蔽钢带铠装控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "family_id": "PF-KVVP3",
+      "base_code": "KVVP3",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/铝/塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铝塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铝/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KVVP4",
+      "base_code": "KVVP4",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/铜/塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套铜/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KVVR",
+      "base_code": "KVVR",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/软结构",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯控制软电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套控制软电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KVVRP",
+      "base_code": "KVVRP",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "PVC绝缘/PVC护套/编织屏蔽/软结构",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯编织屏蔽控制软电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "聚氯乙烯绝缘聚氯乙烯护套编织屏蔽控制软电缆",
+      "insulation_material_code": "PVC",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJV",
+      "base_code": "KYJV",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯交联聚乙烯绝缘控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJV22",
+      "base_code": "KYJV22",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套钢带铠装控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "family_id": "PF-KYJV32",
+      "base_code": "KYJV32",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/钢丝铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯钢丝铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套钢丝铠装控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJVP",
+      "base_code": "KYJVP",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/编织屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯编织屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套编织屏蔽控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJVP2",
+      "base_code": "KYJVP2",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/铜带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜带屏蔽控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJVP2-22",
+      "base_code": "KYJVP2-22",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/铜带屏蔽/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜带屏蔽钢带铠装控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "family_id": "PF-KYJVP3",
+      "base_code": "KYJVP3",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/铝/塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铝塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铝/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJVP4",
+      "base_code": "KYJVP4",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PVC护套/铜/塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚氯乙烯护套铜/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "PVC",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJY",
+      "base_code": "KYJY",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯交联聚乙烯绝缘聚乙烯护套控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJY23",
+      "base_code": "KYJY23",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套钢带铠装控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "family_id": "PF-KYJY33",
+      "base_code": "KYJY33",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/钢丝铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯钢丝铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套钢丝铠装控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJYP",
+      "base_code": "KYJYP",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/编织屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯编织屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套编织屏蔽控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJYP2",
+      "base_code": "KYJYP2",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/铜带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "铜芯铜带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜带屏蔽控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJYP2-23",
+      "base_code": "KYJYP2-23",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/铜带屏蔽/钢带铠装",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜带屏蔽钢带铠装控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜带屏蔽钢带铠装控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "family_id": "PF-KYJYP3",
+      "base_code": "KYJYP3",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/铝/塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铝塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套铝/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-KYJYP4",
+      "base_code": "KYJYP4",
+      "category": "control_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "XLPE绝缘/PE护套/铜/塑复合带屏蔽",
+      "sources": [
+        "GB/T 9330-2020"
+      ],
+      "notes": [
+        "铜芯铜塑复合带屏蔽控制电缆",
+        "产品代号及结构来源为GB/T 9330-2020表1、表2；额定电压/规格范围须按标准相应条款核验",
+        "来源为团体标准征求意见稿的资料性附录A.1；不得表述为国家标准强制型号目录。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "source_listing_status": "LISTED_IN_T_CTBA_006_2_2025_DRAFT_INFORMATIVE_ANNEX_A1",
+      "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+      "source_location": {
+        "appendix": "附录A（资料性）",
+        "table": "表A.1 电缆常用型号",
+        "printed_pages": "27–28",
+        "pdf_pages": "35–36"
+      },
+      "source_product_name": "交联聚乙烯绝缘聚乙烯护套铜/塑复合带屏蔽控制电缆",
+      "insulation_material_code": "XLPE",
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-BY",
+      "base_code": "BY",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "LOW_SMOKE_CANDIDATE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "WDZ_SINGLE",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "required_prefix": "WDZ"
+      }
+    },
+    {
+      "family_id": "PF-RY",
+      "base_code": "RY",
+      "category": "existing_low_smoke_candidate_family",
+      "identity_status": "LOW_SMOKE_CANDIDATE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "WDZ_SINGLE",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "required_prefix": "WDZ"
+      }
+    },
+    {
+      "family_id": "PF-BLVV",
+      "base_code": "BLVV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BLVV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-BV",
+      "base_code": "BV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-BVR",
+      "base_code": "BVR",
+      "category": "fixed_wiring_wire",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "铜芯/PVC/C聚氯乙烯绝缘/软导体（现行JB/T 8734.2—2016 BVR规格范围2.5～185mm²）",
+      "sources": [
+        "JB/T 8734.2—2016 表1、表2、表5"
+      ],
+      "notes": [
+        "JB/T 8734.2—2016规定BVR为450/750V、1芯、2.5～185mm²；2016版删除0.75、1.0、1.5mm² BVR规格。",
+        "历史行业采购叫法BVR 0.75/1.0/1.5按trade_alias_mappings记录实际供货身份；标准化输出保留BVR，不得把行业别名误当成现行BVR标准规格。",
+        "0.75/1.0实际供货为JB/T 8734.2—2016 BV 300/500V、7股绞合导体；不得误映射为实心导体60227 IEC 05（BV）。",
+        "1.5实际供货为60227 IEC 01（BV）450/750V、第2种绞合导体；标准化输出仍按用户确认保留BVR行业叫法。"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BVR",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-BVV",
+      "base_code": "BVV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BVV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-BYJ",
+      "base_code": "BYJ",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BYJ",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-BYJR",
+      "base_code": "BYJR",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BYJR",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-BYJS",
+      "base_code": "BYJS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BYJS",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-BYR",
+      "base_code": "BYR",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "BYR",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-JHS",
+      "base_code": "JHS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "JHS",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-N-RVS",
+      "base_code": "N-RVS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "N-RVS",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-PV1-F",
+      "base_code": "PV1-F",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "PV1-F",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true
+      }
+    },
+    {
+      "family_id": "PF-RV",
+      "base_code": "RV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RVS",
+      "base_code": "RVS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVS",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RVSP",
+      "base_code": "RVSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVSP",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RVV",
+      "base_code": "RVV",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVV",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RVVP",
+      "base_code": "RVVP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVVP",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RVVSP",
+      "base_code": "RVVSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RVVSP",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYJ",
+      "base_code": "RYJ",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJ",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYJS",
+      "base_code": "RYJS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJS",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYJSP",
+      "base_code": "RYJSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJSP",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYJY",
+      "base_code": "RYJY",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJY",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYJYP",
+      "base_code": "RYJYP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYJYP",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYS",
+      "base_code": "RYS",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYS",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYSP",
+      "base_code": "RYSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYSP",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYY",
+      "base_code": "RYY",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYY",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYYP",
+      "base_code": "RYYP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准",
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYYP",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-RYYSP",
+      "base_code": "RYYSP",
+      "category": "existing_v31_registered_family",
+      "identity_status": "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "construction": null,
+      "sources": [],
+      "notes": [
+        "已有V30.1电压规则登记；本注册表不据此推断材料结构或产品标准"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": true,
+      "runtime": {
+        "voltage_family": "RYYSP",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-YJV",
+      "base_code": "YJV",
+      "category": "power_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "铜导体（型号中省略）/交联聚乙烯绝缘/PVC护套",
+      "sources": [
+        "GB/T 12706.1-2020"
+      ],
+      "notes": [
+        "额定电压和具体结构须按适用分部分及产品规格核验"
+      ],
+      "low_smoke_candidate": false,
+      "voltage_registry_entry": false,
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "PVC",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "family_id": "PF-YJY",
+      "base_code": "YJY",
+      "category": "power_cable",
+      "identity_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "construction": "铜导体（型号中省略）/交联聚乙烯绝缘/聚乙烯或聚烯烃护套",
+      "sources": [
+        "GB/T 12706.1-2020"
+      ],
+      "notes": [
+        "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证",
+        "不得仅凭YJY型号推断已满足低烟无卤性能"
+      ],
+      "low_smoke_candidate": true,
+      "voltage_registry_entry": false,
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "RTTZ",
+      "family_id": "PF-RTTZ",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "User-confirmed RTTZ 5×6 0.6/1kV"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "structure": "MULTICORE_OR_SINGLE"
+      }
+    },
+    {
+      "base_code": "YJLW03",
+      "family_id": "PF-YJLW03",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "Source row 1: ZC-YJLW03-64/110-1×630"
+      ],
+      "runtime": {
+        "voltage_family": "HV110",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "SINGLE"
+      }
+    },
+    {
+      "base_code": "YJLW03-Z",
+      "family_id": "PF-YJLW03-Z",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "https://www.qf.gov.cn/zfxxgk/xzxk/2049379271947849728/JHrhj0wy.pdf#page=26"
+      ],
+      "runtime": {
+        "voltage_family": "HV110",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "SINGLE"
+      }
+    },
+    {
+      "base_code": "DJYP2VP2",
+      "family_id": "PF-DJYP2VP2",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "V28.5 computer and instrumentation cable section"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "DJYP3VP3",
+      "family_id": "PF-DJYP3VP3",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "V28.5 computer and instrumentation cable section"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "DJYPVP22",
+      "family_id": "PF-DJYPVP22",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "V28.5 computer and instrumentation cable section"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    }
+  ],
+  "governance": {
+    "statuses": [
+      "STANDARD_MODEL_CODE_CONFIRMED",
+      "EXISTING_REGISTRY_REFERENCE_ONLY",
+      "LOW_SMOKE_CANDIDATE_ONLY",
+      "HOLD_FOR_EVIDENCE",
+      "DEPRECATED"
+    ],
+    "approval_policy": "This registry is an inventory and identity layer, not a production approval list. Only standard-backed identity fields may be used as confirmed construction facts; every family still requires applicable voltage/specification and evidence checks.",
+    "evidence_required_for_full_activation": [
+      "manufacturer_or_standard_owner",
+      "product_standard_id_and_edition",
+      "rated_voltage",
+      "conductor_class",
+      "insulation_material",
+      "sheath_material",
+      "screen_construction_if_any",
+      "armour_construction_if_any",
+      "size_and_core_range",
+      "datasheet_or_standard_clause_reference"
+    ],
+    "prohibited_automatic_actions": [
+      "insert WDZ/WDZA/WDZB/WDZC/WDZD",
+      "insert N/NJ/NS",
+      "add B1/B2",
+      "complete rated voltage",
+      "replace one product family with another",
+      "infer manufacturer-specific code equivalence"
+    ],
+    "release_gate": "Do not connect this registry to automatic production composition until independent validator and golden regression tests are added.",
+    "standard_watch": [
+      "GB/T 9330-2020已有修订计划20257007-T-604；新版本正式发布前继续按现行版标识，发布后必须更新型号表和材料语义。",
+      "GB/T 12706.1-2020官方复审结论为修订；持续跟踪新版本。",
+      "产品型号代码确认不等于额定电压、芯数/截面范围、燃烧性能或认证已通过。"
+    ],
+    "source_evidence_rules": [
+      "A model listed in an informative annex of a draft group standard must be tagged as draft-source-listed; do not promote it to mandatory national-standard status.",
+      "T/CTBA 006.2—2025 Appendix A.1 contains 29 model codes, including KVVP-22, KFF and KFFP. Preserve the exact spelling and punctuation.",
+      "Do not normalize KVVP-22 to KVVP2-22; they denote different screen constructions in the source.",
+      "Appendix A.2 size ranges are family-specific and must be represented as a separate model × conductor-area × core-count matrix, not copied across all control cable families.",
+      "Appendix A footnote a requires combustion-performance model composition to follow GB/T 19666; footnote b states sheath code Y or 3 denotes halogen-free polyolefin sheath for the specified low-smoke flame-retardant and fire-resistant combinations.",
+      "Appendix A.2 must be stored as model-group × exact conductor cross-section × inclusive core-count range; grouped headings such as 0.75–2.5 are display conveniences only, never a substitute for individual column values.",
+      "Do not infer a dash as zero cores or as a prohibition under all product standards; preserve it as not listed in this informative common-specification table.",
+      "KVVRP uses separate core-count ranges: 2–61 cores for 0.5–1.0 mm² and 2–48 cores for 1.5–2.5 mm².",
+      "All A.2 profiles remain source-derived draft/informative common-specification data and require independent cell-level visual audit before production validation."
+    ]
+  },
+  "standard_reference_catalog": [
+    {
+      "standard_id": "GB/T 9330-2020",
+      "title": "塑料绝缘控制电缆",
+      "status": "CURRENT_STANDARD_REVISION_PLAN_EXISTS",
+      "official_status_source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=Ufm9RF%2BBvc8%3D&mode=p",
+      "published": "2020-03-31",
+      "implemented": "2020-10-01",
+      "note": "现行标准；国家标准计划20257007-T-604正在修订GB/T 9330-2020。型号与代号依据表1、表2；正式发布新版本后须复核。"
+    },
+    {
+      "standard_id": "GB/T 12706.1-2020",
+      "title": "额定电压1kV(Um=1.2kV)和3kV(Um=3.6kV)电缆",
+      "status": "CURRENT_STANDARD_REVIEW_CONCLUSION_REVISION",
+      "official_status_source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=A24AF19F413B5C2EE05397BE0A0A5E0D",
+      "published": "2020-03-31",
+      "implemented": "2020-10-01",
+      "note": "现行产品标准；官方平台记录2026-05-22复审结论为修订。YJV产品结构与额定电压仍须按对应产品分部分、条款和规格核验。"
+    },
+    {
+      "standard_id": "GB/T 12706.3-2020",
+      "title": "额定电压35kV(Um=40.5kV)电缆",
+      "status": "CURRENT_STANDARD_REVISION_PLAN_EXISTS",
+      "official_status_source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=A24AF19F413B5C2EE05397BE0A0A5E0D",
+      "note": "型号附录中的YJV/YJY及铠装变体信息可供结构参考；不能将35kV部分的条款直接套用于低压产品。"
+    }
+  ],
+  "source_evidence_documents": [
+    {
+      "document_id": "SRC-TCTBA-006.2-2025-DRAFT",
+      "title": "发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆",
+      "document_type": "团体标准征求意见稿",
+      "identifier": "T/CTBA 006.2—2025",
+      "evidence_scope": "仅用于收录附录A（资料性）表A.1的型号清单及表A.2的规格范围；不作为国家标准强制要求或产品认证证明。",
+      "exact_source_location": {
+        "table_a1": "PDF第35–36页，印刷页码27–28",
+        "table_a2": "PDF第36页，印刷页码28",
+        "footnotes": "PDF第36页，印刷页码28"
+      },
+      "model_count": 29,
+      "model_codes": [
+        "KVV",
+        "KVVP",
+        "KVVP2",
+        "KVVP3",
+        "KVVP4",
+        "KVV22",
+        "KVVP-22",
+        "KVVP2-22",
+        "KVV32",
+        "KVVR",
+        "KVVRP",
+        "KYJV",
+        "KYJVP",
+        "KYJVP2",
+        "KYJVP3",
+        "KYJVP4",
+        "KYJV22",
+        "KYJVP2-22",
+        "KYJV32",
+        "KYJY",
+        "KYJYP",
+        "KYJYP2",
+        "KYJYP3",
+        "KYJYP4",
+        "KYJY23",
+        "KYJYP2-23",
+        "KYJY33",
+        "KFF",
+        "KFFP"
+      ],
+      "key_footnotes": [
+        "脚注a：阻燃电缆、无卤低烟阻燃电缆、耐火电缆及其组合型电缆的名称和型号，应按GB/T 19666的规定在上述型号基础上编制。",
+        "脚注b：无卤低烟阻燃电缆和无卤低烟阻燃耐火电缆，护套代号Y或3表示无卤聚烯烃护套。"
+      ],
+      "specification_table": "A.2",
+      "specification_table_status": "SOURCE_EXTRACTED_NOT_YET_NORMALIZED"
+    }
+  ],
+  "inventory_counts": {
+    "unique_product_family_records": 66,
+    "ctba_appendix_a1_models": 29,
+    "ctba_appendix_a1_new_records": [
+      "KVVP-22",
+      "KFF",
+      "KFFP"
+    ],
+    "ctba_appendix_a2": "pending_normalization",
+    "ctba_appendix_a2_model_groups": 8,
+    "ctba_appendix_a2_cross_section_columns": 8,
+    "ctba_appendix_a2_profiles_status": "TRANSCRIBED_PENDING_CELL_AUDIT"
+  },
+  "specification_profiles": [
+    {
+      "profile_id": "CTBA-A2-G1",
+      "model_codes": [
+        "KVV",
+        "KVVP",
+        "KYJV",
+        "KYJVP",
+        "KYJY",
+        "KYJYP"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "2-19",
+        "6": "2-19",
+        "10": "2-10",
+        "0.5": null,
+        "0.75": "2-61",
+        "1.0": "2-61",
+        "1.5": "2-61",
+        "2.5": "2-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G2",
+      "model_codes": [
+        "KVVP2",
+        "KVVP3",
+        "KVVP4",
+        "KYJVP2",
+        "KYJVP3",
+        "KYJVP4",
+        "KYJYP2",
+        "KYJYP3",
+        "KYJYP4"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "4-19",
+        "6": "4-19",
+        "10": "4-10",
+        "0.5": null,
+        "0.75": "4-61",
+        "1.0": "4-61",
+        "1.5": "4-61",
+        "2.5": "4-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G3",
+      "model_codes": [
+        "KVV22",
+        "KYJV22",
+        "KYJY23"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "4-19",
+        "6": "4-19",
+        "10": "4-10",
+        "0.5": null,
+        "0.75": "7-61",
+        "1.0": "7-61",
+        "1.5": "7-61",
+        "2.5": "4-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G4",
+      "model_codes": [
+        "KVVP2-22",
+        "KYJVP2-22",
+        "KYJYP2-23"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "4-19",
+        "6": "4-19",
+        "10": "4-10",
+        "0.5": null,
+        "0.75": "7-61",
+        "1.0": "7-61",
+        "1.5": "7-61",
+        "2.5": "4-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G5",
+      "model_codes": [
+        "KVV32",
+        "KYJV32",
+        "KYJY33"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "4-19",
+        "6": "4-19",
+        "10": "4-10",
+        "0.5": null,
+        "0.75": "19-61",
+        "1.0": "19-61",
+        "1.5": "19-61",
+        "2.5": "4-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G6",
+      "model_codes": [
+        "KVVR"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": null,
+        "6": null,
+        "10": null,
+        "0.5": "2-61",
+        "0.75": "2-61",
+        "1.0": "2-61",
+        "1.5": "2-61",
+        "2.5": "2-61"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G7",
+      "model_codes": [
+        "KVVRP"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": null,
+        "6": null,
+        "10": null,
+        "0.5": "2-61",
+        "0.75": "2-61",
+        "1.0": "2-61",
+        "1.5": "2-48",
+        "2.5": "2-48"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    },
+    {
+      "profile_id": "CTBA-A2-G8",
+      "model_codes": [
+        "KFF",
+        "KFFP"
+      ],
+      "source": "T/CTBA 006.2—2025（征求意见稿）附录A表A.2",
+      "source_location": {
+        "pdf_page": 36,
+        "printed_page": 28,
+        "table": "A.2"
+      },
+      "core_count_by_cross_section": {
+        "4": "2-12",
+        "6": "2-12",
+        "10": null,
+        "0.5": null,
+        "0.75": "2-19",
+        "1.0": "2-19",
+        "1.5": "2-19",
+        "2.5": "2-19"
+      },
+      "unit": "cores",
+      "range_semantics": "inclusive",
+      "scope_note": "仅记录表A.2列出的常用规格范围，不代表所有制造商产品均可供货或超出范围必然不符合其他产品标准。"
+    }
+  ],
+  "specification_matrix_metadata": {
+    "title": "Control Cable Common Specification Matrix",
+    "source_document": "T/CTBA 006.2—2025《发电企业电线电缆采购技术规范 第2部分：塑料绝缘控制电缆》（征求意见稿）",
+    "source_table": "附录A（资料性）表A.2",
+    "pdf_page": 36,
+    "printed_page": 28,
+    "cross_section_columns_mm2": [
+      "0.5",
+      "0.75",
+      "1.0",
+      "1.5",
+      "2.5",
+      "4",
+      "6",
+      "10"
+    ],
+    "model_group_count": 8,
+    "model_code_count": 28,
+    "extraction_status": "TRANSCRIBED_AS_GROUP_PROFILES_PENDING_INDEPENDENT_CELL_AUDIT",
+    "important": "KVVRP芯数区间需按截面积分段：0.5～1.0为2～61芯，1.5～2.5为2～48芯。表A.2属于常用规格，不可外推为产品标准的完整允许范围。",
+    "unprofiled_control_codes": [
+      "KVVP-22"
+    ]
+  },
+  "related_registries": [
+    {
+      "registry_id": "FLEXIBLE_CABLE_TYPE_DESIGNATION_REGISTRY",
+      "version": "0.1.0",
+      "path": "registries/v31/flexible_cable_type_designation_registry.v0.1.0.json",
+      "relationship": "separate_source_transcription_registry",
+      "model_count": 34,
+      "status": "SOURCE_TRANSCRIPTION_DRAFT_NOT_STANDARD_VERIFIED",
+      "note": "Keep separate from generic product identity records until source standard/document identity is confirmed."
+    }
+  ],
+  "compatibility_records": [
+    {
+      "base_code": "YJV22",
+      "family_id": "PF-YJV22",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "PVC",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": true
+      }
+    },
+    {
+      "base_code": "YJLV",
+      "family_id": "PF-YJLV",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "PVC",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "YJLY",
+      "family_id": "PF-YJLY",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "LOW_SMOKE_CANDIDATE",
+        "spec_check": "POWER",
+        "allow_explicit_mv": true,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "VV",
+      "family_id": "PF-VV",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "PVC",
+        "spec_check": "POWER",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "YY",
+      "family_id": "PF-YY",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "POWER",
+        "material_check": "REVIEW",
+        "spec_check": "POWER",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "DJYPVP",
+      "family_id": "PF-DJYPVP",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "DJYJPV",
+      "family_id": "PF-DJYJPV",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "DJYPV",
+      "family_id": "PF-DJYPV",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "DJYYP",
+      "family_id": "PF-DJYYP",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "DJYVP",
+      "family_id": "PF-DJYVP",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "BTTZ",
+      "family_id": "PF-BTTZ",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "BTTZ",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      },
+      "voltage_registry_entry": true
+    },
+    {
+      "base_code": "BTTRZ",
+      "family_id": "PF-BTTRZ",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "BBTRZ",
+      "family_id": "PF-BBTRZ",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "YTTWY",
+      "family_id": "PF-YTTWY",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "YTTW",
+      "family_id": "PF-YTTW",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "NG-A",
+      "family_id": "PF-NG-A",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "CAT6",
+      "family_id": "PF-CAT6",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "NO_POWER_VOLTAGE",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "CAT5E",
+      "family_id": "PF-CAT5E",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "NO_POWER_VOLTAGE",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "KYY",
+      "family_id": "PF-KYY",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "REVIEW",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    },
+    {
+      "base_code": "KYYP",
+      "family_id": "PF-KYYP",
+      "category": "legacy_parser",
+      "identity_status": "PARSER_COMPATIBILITY_ONLY",
+      "sources": [
+        "V31 5db9e86 pipeline"
+      ],
+      "runtime": {
+        "voltage_family": "CONTROL",
+        "material_check": "REVIEW",
+        "spec_check": "CONTROL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false
+      }
+    }
+  ],
+  "runtime_binding_version": "1.0.0",
+  "runtime_scope": "Identity matching and rule routing only. Common size profiles are advisory. Compatibility codes retain legacy parser scope.",
+  "product_matrices": {
+    "CTRL-1": {
+      "models": [
+        "KVV",
+        "KVVP",
+        "KYJV",
+        "KYJVP",
+        "KYJY",
+        "KYJYP"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              2,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-2": {
+      "models": [
+        "KVVP2",
+        "KVVP3",
+        "KVVP4",
+        "KYJVP2",
+        "KYJVP3",
+        "KYJVP4",
+        "KYJYP2",
+        "KYJYP3",
+        "KYJYP4"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              4,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-3": {
+      "models": [
+        "KVV22",
+        "KYJV22",
+        "KYJY23"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              7,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              4,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-4": {
+      "models": [
+        "KVVP2-22",
+        "KYJVP2-22",
+        "KYJYP2-23"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              7,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              4,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-5": {
+      "models": [
+        "KVV32",
+        "KYJV32",
+        "KYJY33"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              19,
+              61
+            ],
+            "sizes": [
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              7,
+              61
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              4,
+              19
+            ],
+            "sizes": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              10
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-6": {
+      "models": [
+        "KVVR"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "sizes": [
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "CTRL-7": {
+      "models": [
+        "KVVRP"
+      ],
+      "source": "GB/T 9330-2020 §5.2 表3",
+      "url": "https://chinacable.obs.cn-north-4.myhuaweicloud.com/uploads/image/20251024/16d7157074a3711a284f3551a36ed8a5.pdf#page=8",
+      "policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "sizes": [
+              0.5,
+              0.75,
+              1
+            ]
+          },
+          {
+            "cores": [
+              2,
+              48
+            ],
+            "sizes": [
+              1.5,
+              2.5
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "RVVP": {
+      "models": [
+        "RVVP"
+      ],
+      "source": "JB/T 8734.5-2016 表2、5、6",
+      "url": "https://www.cncsit.cn/uploads/soft/20251224/1766559683548126.pdf#page=5",
+      "policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "sizes": [
+              0.08,
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "sizes": [
+              0.08,
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5,
+              4
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5,
+              4
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              12,
+              12
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              14,
+              14
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              16,
+              16
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              19,
+              19
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              20,
+              20
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          },
+          {
+            "cores": [
+              24,
+              24
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              26,
+              26
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          }
+        ]
+      },
+      "additional_nominal_mm2": [
+        0.08,
+        0.12,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "core_policy": "HOLD"
+    },
+    "BVR": {
+      "models": [
+        "BVR"
+      ],
+      "source": "JB/T 8734.2—2016 表2/表3/表5；GB/T 5023.3—2008 60227 IEC 01（BV）；天诚智能集团产品技术资料；用户确认的BVR历史行业叫法映射",
+      "url": "https://www.guifanku.com/839529.html",
+      "supporting_sources": [
+        {
+          "title": "天诚智能集团 B系列布线用电缆产品参数",
+          "url": "https://www.tcgroup.com.cn/product/rdxl-detail-13.htm"
+        }
+      ],
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "sizes": [
+              0.75,
+              1
+            ],
+            "identity_mapping_id": "BVR-LEGACY-075-100",
+            "supply_identity": "BV 300/500V 1×{section}(B)，PVC/C绝缘，7股绞合铜导体；JB/T 8734.2—2016 表2/表3"
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "sizes": [
+              1.5
+            ],
+            "identity_mapping_id": "BVR-LEGACY-15",
+            "supply_identity": "60227 IEC 01（BV）450/750V 1×1.5(B)，第2种绞合导体；GB/T 5023.3—2008"
+          },
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              2.5,
+              185
+            ],
+            "identity_mapping_id": "BVR-STANDARD-25-185",
+            "supply_identity": "BVR铜芯聚氯乙烯绝缘软电缆；JB/T 8734.2—2016 表2/表5"
+          }
+        ]
+      }
+    },
+    "XLPE-LV": {
+      "models": [
+        "YJV",
+        "YJY",
+        "YJV22",
+        "YJLV",
+        "YJLY"
+      ],
+      "source": "厂家规格参考，非标准限值",
+      "url": "https://www.xitecable.com/ShowNews.asp?ClsID=1015&ID=1522",
+      "policy": "WARN",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              630
+            ]
+          },
+          {
+            "cores": [
+              2,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              500
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "XLPE-MV-2": {
+      "models": [
+        "YJV",
+        "YJY",
+        "YJV22",
+        "YJLV",
+        "YJLY"
+      ],
+      "source": "GB/T 12706.2-2020 表7 截面参考，1/3芯按常用结构复核",
+      "url": "https://www.huayuangaoke.com/Uploads/file/20260202/3459f6640f5d9bac052f25fffd32bf6f.pdf",
+      "policy": "WARN",
+      "voltages": {
+        "3.6/6kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              10,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              10,
+              1600
+            ]
+          }
+        ],
+        "6/6kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              16,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              16,
+              1600
+            ]
+          }
+        ],
+        "6/10kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              16,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              16,
+              1600
+            ]
+          }
+        ],
+        "8.7/10kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              25,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              25,
+              1600
+            ]
+          }
+        ],
+        "8.7/15kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              25,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              25,
+              1600
+            ]
+          }
+        ],
+        "12/20kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              35,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              35,
+              1600
+            ]
+          }
+        ],
+        "18/20kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          }
+        ],
+        "18/30kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "XLPE-MV-3": {
+      "models": [
+        "YJV",
+        "YJY",
+        "YJV22",
+        "YJLV",
+        "YJLY"
+      ],
+      "source": "GB/T 12706.3-2020 表6 截面参考，1/3芯按常用结构复核",
+      "url": "https://www.huayuangaoke.com/Uploads/file/20260202/2d3aeecd519b6501a2bdc8911c7eb31e.pdf",
+      "policy": "WARN",
+      "voltages": {
+        "21/35kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          }
+        ],
+        "26/35kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              50,
+              1600
+            ]
+          }
+        ]
+      },
+      "core_policy": "HOLD"
+    },
+    "BV": {
+      "models": [
+        "BV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      }
+    },
+    "RV": {
+      "models": [
+        "RV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              240
+            ]
+          }
+        ]
+      }
+    },
+    "BLVV": {
+      "models": [
+        "BLVV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              2.5,
+              185
+            ]
+          }
+        ]
+      }
+    },
+    "BVV": {
+      "models": [
+        "BVV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.75,
+              185
+            ]
+          },
+          {
+            "cores": [
+              2,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              35
+            ]
+          }
+        ]
+      }
+    },
+    "RVV": {
+      "models": [
+        "RVV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              3
+            ],
+            "section_mm2": [
+              0.5,
+              0.75
+            ]
+          }
+        ],
+        "300/500V": [
+          {
+            "cores": [
+              2,
+              5
+            ],
+            "section_mm2": [
+              0.75,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              4,
+              10
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              4,
+              10
+            ]
+          }
+        ]
+      },
+      "explicit_alternatives": [
+        "300/300V"
+      ],
+      "minimum_count": 2,
+      "allow_composite": true
+    },
+    "N-RVS": {
+      "models": [
+        "N-RVS",
+        "RVS"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.5,
+              6
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "4": 2
+      }
+    },
+    "BY": {
+      "models": [
+        "BY",
+        "RY"
+      ],
+      "source": "低烟无卤企标参考，仅显式WDZ系列",
+      "url": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.5,
+              240
+            ]
+          }
+        ]
+      },
+      "review_reason": "CANDIDATE_IDENTITY"
+    },
+    "BYJ": {
+      "models": [
+        "BYJ"
+      ],
+      "source": "低烟无卤企标表2参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/24ab581b-90df-474e-a6dd-d281f2857f3f.pdf#page=9",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.75,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "3": 1
+      }
+    },
+    "BYR": {
+      "models": [
+        "BYR"
+      ],
+      "source": "低烟无卤企标表2参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/24ab581b-90df-474e-a6dd-d281f2857f3f.pdf#page=9",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.75,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      }
+    },
+    "RYJ": {
+      "models": [
+        "RYJ"
+      ],
+      "source": "低烟无卤企标表2参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/24ab581b-90df-474e-a6dd-d281f2857f3f.pdf#page=9",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.75,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      }
+    },
+    "BYJR": {
+      "models": [
+        "BYJR"
+      ],
+      "source": "低烟无卤企标表2参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/24ab581b-90df-474e-a6dd-d281f2857f3f.pdf#page=9",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "3": 1
+      }
+    },
+    "BYJS": {
+      "models": [
+        "BYJS"
+      ],
+      "source": "V31 截面阈值，300/300V 仅显式企标参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/e052ffe5-cf17-46be-acf5-81fb84460a10.pdf#page=5",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              7
+            ],
+            "section_mm2": [
+              0.3,
+              6
+            ]
+          }
+        ],
+        "300/500V": [
+          {
+            "cores": [
+              2,
+              7
+            ],
+            "section_mm2": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              7
+            ],
+            "section_mm2": [
+              1.5,
+              6
+            ]
+          }
+        ]
+      },
+      "additional_nominal_mm2": [
+        0.3,
+        0.4
+      ],
+      "explicit_alternatives": [
+        "300/300V"
+      ],
+      "review_reason": "BYJS_DOCUMENT_REQUIRED"
+    },
+    "RYS": {
+      "models": [
+        "RYS"
+      ],
+      "source": "WDZ-RYS 企标参考",
+      "url": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.5,
+              6
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "4": 2
+      }
+    },
+    "RYJS": {
+      "models": [
+        "RYJS"
+      ],
+      "source": "WDZ-RYJS 企标参考",
+      "url": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.5,
+              6
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "4": 2,
+        "7": 2
+      }
+    },
+    "RYJY": {
+      "models": [
+        "RYJY",
+        "RYY"
+      ],
+      "source": "低烟无卤护套软线企标参考",
+      "url": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              24
+            ],
+            "section_mm2": [
+              0.5,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    "RYJYP": {
+      "models": [
+        "RYJYP",
+        "RYYP"
+      ],
+      "source": "Q/QF-009.5—2019 表2、5、6 参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/0e424c20-2324-443f-b0a4-8d2c0cf29b98.pdf#page=12",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "sizes": [
+              0.08,
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "sizes": [
+              0.08,
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5,
+              4
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5,
+              4
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              12,
+              12
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              14,
+              14
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              16,
+              16
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              19,
+              19
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              20,
+              20
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          },
+          {
+            "cores": [
+              24,
+              24
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              26,
+              26
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          }
+        ]
+      },
+      "additional_nominal_mm2": [
+        0.08,
+        0.12,
+        0.2,
+        0.3,
+        0.4
+      ]
+    },
+    "RVSP": {
+      "models": [
+        "RVSP",
+        "RYJSP",
+        "RYSP"
+      ],
+      "source": "RVSP 企标 20-2023 单对参考",
+      "url": "https://qxb-img-osscache.qixin.com/standards/c2d81fbf0cf548746b81107a90e0b8f7.pdf#page=5",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.5,
+              6
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "accept_two_core": true
+    },
+    "RVVSP": {
+      "models": [
+        "RVVSP"
+      ],
+      "source": "Q/321002 KTD 01.2—2019 表22",
+      "url": "",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.12,
+              2.5
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "additional_nominal_mm2": [
+        0.12,
+        0.2,
+        0.3,
+        0.4
+      ]
+    },
+    "RYYSP": {
+      "models": [
+        "RYYSP"
+      ],
+      "source": "Q/QF-009.5—2019 表7",
+      "url": "https://static1.tianyancha.com/czd_file/fs/0e424c20-2324-443f-b0a4-8d2c0cf29b98.pdf#page=12",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.12,
+              2.5
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "additional_nominal_mm2": [
+        0.12,
+        0.2,
+        0.3,
+        0.4
+      ]
+    },
+    "JHS": {
+      "models": [
+        "JHS"
+      ],
+      "source": "潜水电机用防水电缆厂家参考",
+      "url": "https://www.te-lan.com/index.php?act=show&aid=14042&case=archive&t=wap",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              4,
+              95
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              4,
+              95
+            ]
+          },
+          {
+            "cores": [
+              4,
+              4
+            ],
+            "section_mm2": [
+              4,
+              95
+            ]
+          }
+        ]
+      }
+    },
+    "PV1-F": {
+      "models": [
+        "PV1-F"
+      ],
+      "source": "厂家截面参考，电压仅沿用V31显式规则",
+      "url": "https://www.taikaidianlan.com/index.php?c=show&id=614",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "DC1500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              50
+            ]
+          }
+        ]
+      },
+      "review_reason": "PV_RATING_DOCUMENT_REQUIRED"
+    },
+    "DJYP2VP2": {
+      "models": [
+        "DJYP2VP2",
+        "DJYP3VP3",
+        "DJYPVP22",
+        "DJYPVP",
+        "DJYJPV",
+        "DJYPV",
+        "DJYYP",
+        "DJYVP"
+      ],
+      "source": "计算机电缆组数及截面系列参考，非逐型号认证",
+      "url": "https://www.gdsycable.com/Chanp/details/17.html",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              50
+            ],
+            "section_mm2": [
+              0.5,
+              2.5
+            ],
+            "width": 2
+          },
+          {
+            "cores": [
+              1,
+              24
+            ],
+            "section_mm2": [
+              0.5,
+              2.5
+            ],
+            "width": 3
+          }
+        ]
+      },
+      "group_widths": [
+        2,
+        3
+      ]
+    },
+    "YJLW03": {
+      "models": [
+        "YJLW03",
+        "YJLW03-Z"
+      ],
+      "source": "110kV 表B.1及工程样本，非全系列边界",
+      "url": "https://www.ttbz.org.cn/upload/file/20240611/6385371665869110532686101.pdf#page=16",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "64/110kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "sizes": [
+              240,
+              400,
+              500,
+              630,
+              800,
+              1000,
+              1200,
+              1400,
+              1600
+            ]
+          }
+        ]
+      },
+      "sample_source": "https://www.cqyz.gov.cn/bm_229/qsthjj/zwgk_97157/jczwgk_99652/jczwgk_61977/zdxmhjyxpj/hpsp/202309/W020230927634136386251.pdf#page=24"
+    },
+    "BTTZ": {
+      "models": [
+        "BTTZ"
+      ],
+      "source": "起帆 BTTZ-750V 产品规格",
+      "url": "https://www.sh-qfdl.com/index.php?c=show&id=131",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1,
+              400
+            ]
+          },
+          {
+            "cores": [
+              2,
+              4
+            ],
+            "section_mm2": [
+              1,
+              25
+            ]
+          },
+          {
+            "cores": [
+              7,
+              7
+            ],
+            "section_mm2": [
+              1,
+              4
+            ]
+          },
+          {
+            "cores": [
+              12,
+              12
+            ],
+            "section_mm2": [
+              1,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              19,
+              19
+            ],
+            "section_mm2": [
+              1,
+              1.5
+            ]
+          }
+        ]
+      }
+    },
+    "RTTZ": {
+      "models": [
+        "RTTZ"
+      ],
+      "source": "RTTZ 厂家参考",
+      "url": "https://www.tapaicable.com/page133?product_id=158",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              5
+            ],
+            "section_mm2": [
+              1,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    "BTTRZ": {
+      "models": [
+        "BTTRZ"
+      ],
+      "source": "工程样本参考",
+      "url": "https://24959527.s21i.faiusr.com/61/ABUIABA9GAAgg5rZxQYo0O6_DA.pdf#page=93",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              300
+            ]
+          }
+        ]
+      },
+      "allow_composite": true
+    },
+    "BBTRZ": {
+      "models": [
+        "BBTRZ",
+        "YTTWY",
+        "YTTW",
+        "NG-A"
+      ],
+      "source": "柔性防火系列厂家参考",
+      "url": "https://www.jlxcable.com/cn/mineral_insulated_cables/59.html",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              630
+            ]
+          },
+          {
+            "cores": [
+              2,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      },
+      "allow_composite": true
+    },
+    "VV": {
+      "models": [
+        "VV"
+      ],
+      "source": "VV 厂家保守参考，非供货上限",
+      "url": "https://www.pephz.com/pdf/sh/dxdl/0.6-1kV%20julvyi.pdf#page=2",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    "YY": {
+      "models": [
+        "YY"
+      ],
+      "source": "WDZ-YY 厂家参考",
+      "url": "https://www.anhdl.com/news.asp?id=487",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              240
+            ]
+          }
+        ]
+      }
+    },
+    "KFF": {
+      "models": [
+        "KFF",
+        "KFFP"
+      ],
+      "source": "T/CTBA 006.2—2025 征求意见稿表A.2 G8",
+      "url": "",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              19
+            ],
+            "section_mm2": [
+              0.75,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              12
+            ],
+            "section_mm2": [
+              4,
+              6
+            ]
+          }
+        ]
+      },
+      "minimum_count": 2
+    },
+    "KYY": {
+      "models": [
+        "KYY",
+        "KYYP"
+      ],
+      "source": "WDZ-KYY/KYYP 厂家参考",
+      "url": "https://thtl.crsc.cn/tabid/4082/productid/219/language/zh-CN/Default.aspx",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "section_mm2": [
+              0.75,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              14
+            ],
+            "section_mm2": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              2,
+              10
+            ],
+            "section_mm2": [
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      "minimum_count": 2
+    },
+    "KVVP-22": {
+      "models": [
+        "KVVP-22"
+      ],
+      "source": "DDZ-KVVP22 同类产品参考，需独立确认",
+      "url": "https://www.tiankangcable.com/Uploads/china%20AnHui%20TianKang%20control%20cable.pdf#page=24",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "section_mm2": [
+              0.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              37
+            ],
+            "section_mm2": [
+              4,
+              4
+            ]
+          },
+          {
+            "cores": [
+              2,
+              14
+            ],
+            "section_mm2": [
+              6,
+              10
+            ]
+          }
+        ]
+      },
+      "review_reason": "CONTROL_PROFILE_MISSING",
+      "minimum_count": 2
+    },
+    "CAT6": {
+      "models": [
+        "CAT6"
+      ],
+      "source": "四对网线厂家线规参考",
+      "url": "https://www.sk-link.cn/sys-pd/65.html",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "N/A": [
+          {
+            "cores": [
+              4,
+              4
+            ],
+            "sizes": [
+              23
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "unit": "AWG"
+    },
+    "CAT5E": {
+      "models": [
+        "CAT5E"
+      ],
+      "source": "四对网线厂家线规参考",
+      "url": "https://www.sk-link.cn/sys-pd/63.html",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "N/A": [
+          {
+            "cores": [
+              4,
+              4
+            ],
+            "sizes": [
+              24
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "unit": "AWG"
+    }
+  },
+  "trade_alias_mappings": [
+    {
+      "mapping_id": "BVR-LEGACY-075-100",
+      "input_model_family": "BVR",
+      "input_section_mm2": [
+        0.75,
+        1
+      ],
+      "normalized_output_pattern": "BVR-300/500V 1×{section_mm2}",
+      "mapping_status": "USER_CONFIRMED_INDUSTRY_TRADE_ALIAS",
+      "actual_supply_product": "BV",
+      "actual_supply_designation": "BV-300/500V 1×{section_mm2}(B)",
+      "actual_supply_standard": "JB/T 8734.2—2016",
+      "actual_conductor": "铜导体；7股绞合导体（厂家资料列示绞合导体最少根数为7）",
+      "actual_insulation": "PVC/C 聚氯乙烯绝缘",
+      "b_marker_semantics": "(B)按用户确认的实际供货标识记录；不将其误解为阻燃等级或IEC 05型号组成。",
+      "not_iec_designation": "60227 IEC 05（BV）",
+      "not_iec_reason": "60227 IEC 05（BV）对应实心导体；本映射实际供货为7股绞合导体，不得映射为IEC 05。",
+      "output_policy": "PRESERVE_BVR_TRADE_ALIAS",
+      "evidence": [
+        {
+          "type": "standard",
+          "reference": "JB/T 8734.2—2016 表2、表3",
+          "url": "https://www.guifanku.com/839529.html"
+        },
+        {
+          "type": "manufacturer_product_data",
+          "reference": "天诚智能集团 B系列布线用电缆产品参数；BV 300/500V 0.75/1.0 mm²绞合导体最少根数7",
+          "url": "https://www.tcgroup.com.cn/product/rdxl-detail-13.htm"
+        },
+        {
+          "type": "user_authorization",
+          "reference": "用户确认历史行业叫法BVR 0.75/1.0，实际供货为BV 0.75(B)/1(B)，7股绞合导体"
+        }
+      ]
+    },
+    {
+      "mapping_id": "BVR-LEGACY-15",
+      "input_model_family": "BVR",
+      "input_section_mm2": [
+        1.5
+      ],
+      "normalized_output_pattern": "BVR-450/750V 1×1.5",
+      "mapping_status": "USER_CONFIRMED_INDUSTRY_TRADE_ALIAS",
+      "actual_supply_product": "60227 IEC 01（BV）",
+      "actual_supply_designation": "60227 IEC 01（BV）450/750V 1×1.5(B)",
+      "actual_supply_standard": "GB/T 5023.3—2008",
+      "actual_conductor": "第2种绞合导体（按厂家规格资料的导体种类2记录）",
+      "actual_insulation": "PVC 聚氯乙烯绝缘",
+      "b_marker_semantics": "(B)按用户确认的实际供货标识记录；不将其误解为阻燃等级。",
+      "output_policy": "PRESERVE_BVR_TRADE_ALIAS",
+      "evidence": [
+        {
+          "type": "standard",
+          "reference": "GB/T 5023.3—2008，60227 IEC 01（BV）产品类别",
+          "url": "https://www.tcgroup.com.cn/product/rdxl-detail-13.htm"
+        },
+        {
+          "type": "manufacturer_product_data",
+          "reference": "天诚智能集团 B系列布线用电缆产品参数；60227 IEC 01（BV）1.5 mm²列示导体种类1/2",
+          "url": "https://www.tcgroup.com.cn/product/rdxl-detail-13.htm"
+        },
+        {
+          "type": "user_authorization",
+          "reference": "用户确认历史行业叫法BVR 1.5，实际供货为60227 IEC 01（BV）1.5(B)"
+        }
+      ]
+    },
+    {
+      "mapping_id": "BVR-STANDARD-25-185",
+      "input_model_family": "BVR",
+      "input_section_mm2": [
+        2.5,
+        185
+      ],
+      "normalized_output_pattern": "BVR-450/750V 1×{section_mm2}",
+      "mapping_status": "STANDARD_MODEL_CODE_CONFIRMED",
+      "actual_supply_product": "BVR",
+      "actual_supply_designation": "BVR-450/750V 1×{section_mm2}",
+      "actual_supply_standard": "JB/T 8734.2—2016",
+      "actual_conductor": "铜芯聚氯乙烯绝缘软电缆",
+      "output_policy": "PRESERVE_BVR_STANDARD_IDENTITY",
+      "evidence": [
+        {
+          "type": "standard",
+          "reference": "JB/T 8734.2—2016 表2、表5；BVR 450/750V，1芯，2.5～185mm²",
+          "url": "https://www.guifanku.com/839529.html"
+        }
+      ]
+    }
+  ]
+}

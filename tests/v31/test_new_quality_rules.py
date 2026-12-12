@@ -53,7 +53,7 @@ class V31NewRuleIntegrationTests(unittest.TestCase):
         rows=[
           {"row_id":"T1","raw_model":"RYJS 4×1.5","quantity":"10","unit":"m"},
           {"row_id":"B1","raw_model":"WDZC-BYJ 3×2.5","quantity":"20","unit":"m"},
-          {"row_id":"C1","raw_model":"BV 3×2.5","quantity":"100","unit":"m","conductor_colors":["棕","黑","灰","蓝","黄绿双色"]},
+          {"row_id":"C1","raw_model":"YJV 5×2.5","quantity":"100","unit":"m","conductor_colors":["棕","黑","灰","蓝","黄绿双色"]},
         ]
         result=run_pipeline(ROOT,rows,expand_row_ids=("T1","B1"),execution_id="V31-TEST-001")
         self.assertEqual(result["status"],"PASS",result.get("findings"))

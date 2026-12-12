@@ -9,7 +9,7 @@
     "source_rulebook_version": "1.0.0",
     "inheritance": "Explicitly pinned projection of active voltage-domain rules only; V31 owns runtime execution."
   },
-  "rule_count": 33,
+  "rule_count": 35,
   "rules": [
     {
       "rule_id": "VOLT-RVV-300-500",
@@ -1082,6 +1082,64 @@
       "source": {
         "type": "project_example",
         "reference": "YJLW03 64/110, explicit source only"
+      }
+    },
+    {
+      "rule_id": "VOLT-PRODUCT-BTTZ",
+      "name": "Voltage profile: BTTZ",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "PRODUCT_REFERENCE",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "BTTZ",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "750V"
+      },
+      "source": {
+        "type": "product_reference",
+        "reference": "https://www.sh-qfdl.com/index.php?c=show&id=131"
+      },
+      "tests": [
+        "test_matrix_phase2.py"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "tools.v31.pipeline",
+        "symbol": "_expected_voltage",
+        "key": "BTTZ"
+      }
+    },
+    {
+      "rule_id": "VOLT-PRODUCT-WDZ_SINGLE",
+      "name": "Voltage profile: WDZ_SINGLE",
+      "domain": "voltage",
+      "status": "active",
+      "provenance": "PRODUCT_REFERENCE",
+      "scope": "global",
+      "severity": "BLOCK",
+      "condition": {
+        "family": "WDZ_SINGLE",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "450/750V"
+      },
+      "source": {
+        "type": "product_reference",
+        "reference": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6"
+      },
+      "tests": [
+        "test_matrix_phase2.py"
+      ],
+      "version": 1,
+      "runtime": {
+        "module": "tools.v31.pipeline",
+        "symbol": "_expected_voltage",
+        "key": "WDZ_SINGLE"
       }
     }
   ]

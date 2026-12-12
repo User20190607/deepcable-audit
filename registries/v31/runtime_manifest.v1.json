@@ -49,7 +49,7 @@
       "version_field": "registry_version",
       "registry_version": "0.1.0",
       "expected_status": "DRAFT_CANDIDATE_NOT_PRODUCTION_ENABLED",
-      "expected_git_blob_sha": "9433f09ddc171dde723f58bbc6a51e397fe1dd0c"
+      "expected_git_blob_sha": "6e811725f194b8248f838bede4fc6c521c84f8ac"
     },
     {
       "registry_name": "Conductor Nominal Size Registry",
@@ -79,7 +79,7 @@
       "version_field": "registry_version",
       "registry_version": "1.0.0",
       "expected_status": "ACTIVE_INHERITED_RULES_PINNED",
-      "expected_git_blob_sha": "c9d00a564415e369e8f46161bff2b60f849beee6"
+      "expected_git_blob_sha": "e1efd3bc150889928a562c7e30e2d109439ab770"
     }
   ]
 }

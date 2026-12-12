@@ -139,10 +139,18 @@ def audit_source_fields(source, result, prefix_rules, control_products):
         if expected.upper() != str(voltage).upper():
             errors.append("source_voltage")
         raw = raw[:source_v.start()] + " " + raw[source_v.end():]
+    elif standalone := re.search(r"(?:^|[- ])(750V|DC[0-9]+V)(?=[- ]|$)", raw, re.I):
+        if standalone[1].upper() != str(voltage).upper():
+            errors.append("source_voltage")
+        raw = raw[:standalone.start()] + " " + raw[standalone.end():]
     elif re.search(r"(?:^|-)BV-750-", raw):
         if voltage != "450/750V":
             errors.append("source_voltage")
         raw = raw.replace("BV-750-", "BV-")
+    if raw.endswith("AWG"):
+        if not spec.endswith("AWG") or voltage is not None:
+            errors.append("wire_gauge")
+        raw, spec = raw[:-3], spec.removesuffix("AWG")
     source_spec = re.search(r"(\d+(?:\.\d+)?(?:\s*[×xX*＊+]\s*\d+(?:\.\d+)?)*)$", raw)
     if source_spec:
         expected = re.sub(r"\s+", "", source_spec[1]).translate(str.maketrans("xX*＊", "××××"))

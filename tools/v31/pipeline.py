@@ -26,7 +26,7 @@ from tools.v31.execution_rule_assets import load_execution_rule_assets
 from tools.v31.rule_freeze import read_decision_log
 from tools.v31.color_quantity_aggregator import aggregate_colour_quantities
 
-VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
+VOLTAGE_RE = re.compile(r"(?<![A-Z0-9])(?:750V|DC\d+(?:/\d+)?V|\d+(?:\.\d+)?/\d+(?:\.\d+)?k?V|\d+/\d+V)", re.I)
 # A unitless U0/U field needs separators on both sides. The slash in KVVP2/22
 # belongs to the product token and must never match this expression.
 BARE_VOLTAGE_RE = re.compile(r"(?<=[\s-])(\d+(?:\.\d+)?/\d+(?:\.\d+)?)(?=[\s-]|$)")
@@ -96,16 +96,26 @@ def _product_index(master, voltage_rules):
                 raise PipelineError(f"ambiguous specification profile: {code}")
             profiles[code] = profile
     unprofiled = set(master["specification_matrix_metadata"]["unprofiled_control_codes"])
-    exclusions = set(master["matrix_exclusions"])
     matrices = defaultdict(dict)
     for key, matrix in master["product_matrices"].items():
-        if matrix["core_policy"] != "HOLD" or not matrix["source"] or matrix["policy"] not in {"WARN", "HOLD"} or not matrix["voltages"]:
+        if (matrix["core_policy"] not in {"WARN", "HOLD"} or not matrix["source"]
+                or matrix["policy"] not in {"WARN", "HOLD"} or not matrix["voltages"]
+                or not matrix["models"]):
             raise PipelineError(f"invalid product matrix: {key}")
+        if not set(matrix.get("explicit_alternatives", [])) <= matrix["voltages"].keys():
+            raise PipelineError(f"unbound voltage alternative: {key}")
+        if not set(matrix.get("group_widths", [])) <= {2, 3}:
+            raise PipelineError(f"invalid group width: {key}")
         for code in matrix["models"]:
             for level, bands in matrix["voltages"].items():
                 if level in matrices[code] or not bands:
                     raise PipelineError(f"invalid or duplicate matrix: {code} {level}")
                 for band in bands:
+                    if ("sizes" in band) == ("section_mm2" in band) or (
+                            "section_mm2" in band and len(band["section_mm2"]) != 2):
+                        raise PipelineError(f"invalid size domain: {key}")
+                    if "width" in band and band["width"] not in matrix.get("group_widths", []):
+                        raise PipelineError(f"invalid band width: {key}")
                     low, high = band["cores"]
                     sizes = band.get("sizes") or band.get("section_mm2")
                     if not 1 <= low <= high or not sizes or min(sizes) <= 0 or sizes != sorted(sizes):
@@ -132,22 +142,35 @@ def _product_index(master, voltage_rules):
             raise PipelineError(f"unknown material check: {code}")
         product = {**record, "rule": voltage.get(family), "profile": profiles.pop(code, None)}
         product["matrices"] = matrices.pop(code, {})
-        if code in exclusions:
-            if product["matrices"]:
-                raise PipelineError(f"unexpected matrix: {code}")
-            exclusions.remove(code)
+        kind = product["rule"]["condition"]["kind"] if product["rule"] else None
+        if kind in {"SECTION", "RV_SECTION"}:
+            expected = {"300/500V", "450/750V"}
+        elif kind == "FIXED":
+            expected = {product["rule"]["constraint"]["expected"]}
+        elif kind == "POWER":
+            expected = {"0.6/1kV"}
+        elif kind == "NONE":
+            expected = {"N/A"}
         else:
-            expected = {"0.6/1kV"} if family == "POWER" else {product["rule"]["constraint"]["expected"]}
-            if binding["allow_explicit_mv"]:
-                expected.update(MEDIUM_VOLTAGES)
-            if expected != product["matrices"].keys():
-                raise PipelineError(f"incomplete voltage matrix: {code}")
+            raise PipelineError(f"no matrix voltage rule: {code}")
+        if binding["allow_explicit_mv"]:
+            expected.update(MEDIUM_VOLTAGES)
+        for _, matrix in product["matrices"].values():
+            expected.update(matrix.get("explicit_alternatives", []))
+        for level, (_, matrix) in product["matrices"].items():
+            if (level == "N/A") != (matrix.get("unit") == "AWG"):
+                raise PipelineError(f"matrix unit mismatch: {code}")
+            for width in matrix.get("group_widths", []):
+                if not any(b.get("width", width) == width for b in matrix["voltages"][level]):
+                    raise PipelineError(f"missing group band: {code}")
+        if expected != product["matrices"].keys():
+            raise PipelineError(f"incomplete voltage matrix: {code}")
         for spelling in (code, *record.get("input_aliases", [])):
             if not spelling or spelling in products:
                 raise PipelineError(f"ambiguous product spelling: {spelling}")
             products[spelling] = product
-    if matrices or exclusions:
-        raise PipelineError(f"unbound matrix: {sorted(set(matrices) | exclusions)}")
+    if matrices:
+        raise PipelineError(f"unbound matrix: {sorted(matrices)}")
     if profiles:
         raise PipelineError(f"unbound specification codes: {sorted(profiles)}")
     return dict(sorted(products.items(), key=lambda item: len(item[0]), reverse=True))
@@ -192,23 +215,33 @@ def _extract_family_and_remainder(model, products, prefixes):
 
 
 def _check_matrix(product, voltage, spec, sections):
-    trace = {"rule_id": "PRODUCT-MATRIX", "voltage": voltage, "spec": spec,
-             "product_id": product["family_id"], "status": "NOT_COVERED"}
-    if not product["matrices"]:
-        return trace, _common_size_warning(product, spec)
-    if voltage not in product["matrices"]:
-        raise PipelineError(f"MATRIX_VOLTAGE_UNBOUND: {product['base_code']} {voltage}")
-    key, matrix = product["matrices"][voltage]
-    trace.update(matrix_id=key, source=matrix["source"], policy=matrix["policy"])
-    if any(term.count("×") > 1 for term in spec.split("+")) or (
-            product["runtime"]["spec_check"] != "POWER" and "+" in spec):
-        raise PipelineError(f"MATRIX_STRUCTURE_REVIEW: {key} {spec}")
-    cores = sum(int(term.split("×")[0]) if "×" in term else 1 for term in spec.split("+"))
-    trace["cores"] = cores
+    level = voltage or "N/A"
+    key, matrix = product["matrices"][level]
+    trace = dict(rule_id="PRODUCT-MATRIX", voltage=voltage, spec=spec, product_id=product["family_id"],
+                 matrix_id=key, source=matrix["source"], policy=matrix["policy"],
+                 unit=matrix.get("unit", "mm²"), source_url=matrix.get("url"))
+    widths = matrix.get("group_widths")
+    if widths:
+        parts = spec.removesuffix("AWG").split("×")
+        if len(parts) == 2 and parts[0] == "2" and matrix.get("accept_two_core"):
+            parts.insert(0, "1")
+        if len(parts) != 3 or "+" in spec or int(parts[1]) not in widths:
+            raise PipelineError(f"MATRIX_GROUP_STRUCTURE: {key} {spec}")
+        count, width = map(int, parts[:2])
+        trace.update(groups=count, width=width, cores=count * width)
+    else:
+        composite = product["runtime"]["spec_check"] == "POWER" or matrix.get("allow_composite")
+        if any(term.count("×") > 1 for term in spec.split("+")) or ("+" in spec and not composite):
+            raise PipelineError(f"MATRIX_STRUCTURE_REVIEW: {key} {spec}")
+        cores = sum(int(term.split("×")[0]) if "×" in term else 1 for term in spec.split("+"))
+        count = matrix.get("count_map", {}).get(str(cores), cores)
+        trace.update(cores=cores, checked_cores=count)
+    if count < matrix.get("minimum_count", 1):
+        raise PipelineError(f"MATRIX_CORE_MINIMUM: {key} {spec}")
     core_found = False
-    for band in matrix["voltages"][voltage]:
+    for band in matrix["voltages"][level]:
         lower, upper = band["cores"]
-        if not lower <= cores <= upper:
+        if not lower <= count <= upper or ("width" in band and trace.get("width") != band["width"]):
             continue
         core_found = True
         if "sizes" in band:
@@ -218,31 +251,21 @@ def _check_matrix(product, voltage, spec, sections):
             matched = all(lo <= v <= hi for v in sections)
         if matched:
             trace.update(status="MATCH", band=band)
-            return trace, None
+            if not matrix.get("review_reason"):
+                return trace, None
+            trace["reason"] = matrix["review_reason"]
+            break
     message = f"PRODUCT_MATRIX_REVIEW: {product['base_code']} {voltage} {spec} [{key} {matrix['source']}]"
     if not core_found:
         trace["policy"] = matrix["core_policy"]
+        trace["reason"] = "CORE_OR_GROUP_RANGE"
+    elif "reason" not in trace:
+        trace["reason"] = "SECTION_RANGE"
     if trace["policy"] == "HOLD":
         raise PipelineError(message)
     trace["status"] = "REVIEW"
-    return trace, {**trace, "severity": "WARN", "code": "PRODUCT_MATRIX_REVIEW", "message": message}
-
-
-def _common_size_warning(product, spec):
-    profile = product["profile"]
-    if not profile:
-        if product["runtime"]["spec_check"] == "CONTROL":
-            return {"severity": "WARN", "code": "CONTROL_PROFILE_MISSING", "product_id": product["family_id"]}
-        return None
-    count, size = spec.split("×")
-    limits = next((span for key, span in profile["core_count_by_cross_section"].items()
-                   if Decimal(key) == Decimal(size)), None)
-    if limits:
-        lower, upper = map(int, limits.split("-"))
-        if lower <= int(count) <= upper:
-            return None
-    return {"severity": "WARN", "code": "COMMON_SIZE_REVIEW", "profile": profile["profile_id"],
-            "source": profile["source"], "listed_range": limits, "spec": spec}
+    return trace, {**trace, "severity": "WARN",
+                   "code": matrix.get("review_reason", "PRODUCT_MATRIX_REVIEW"), "message": message}
 
 
 def _sections(spec: str) -> list[Decimal]:
@@ -324,6 +347,8 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
     spec = re.sub(r"(?:mm²|mm2|平方)$", "", spec, flags=re.I)
     if binding["spec_check"] in {"POWER", "CONTROL"} and "/" in spec:
         raise PipelineError(f"{row.get('row_id', '?')}: unresolved voltage or product suffix: {raw_model}")
+    if binding.get("required_prefix") and not family_prefix.startswith(binding["required_prefix"]):
+        raise PipelineError(f"PRODUCT_PREFIX_REQUIRED: {product['base_code']}")
     if binding.get("require_voltage") and not explicit_voltage:
         raise PipelineError(f"EXPLICIT_VOLTAGE_REQUIRED: {product['base_code']}")
     structure = binding.get("structure")
@@ -336,9 +361,13 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
     if family in {"BYJ", "BYJR", "BV", "BVR", "BYR"} and re.fullmatch(r"\d+(?:\.\d+)?", spec):
         spec = "1×" + spec
     expected_voltage, voltage_hold = _expected_voltage(family, spec, rule)
+    voltage_rule_id = rule["rule_id"]
+    alternative = product["matrices"].get(explicit_voltage)
+    if alternative and explicit_voltage in alternative[1].get("explicit_alternatives", []):
+        expected_voltage, voltage_hold = explicit_voltage, None
+        voltage_rule_id = "MATRIX-EXPLICIT-" + alternative[0]
     if voltage_hold:
         raise PipelineError(f"{row.get('row_id', '?')}: {voltage_hold}: {raw_model}")
-    voltage_rule_id = rule["rule_id"]
     if (binding["allow_explicit_mv"]
             and explicit_voltage in MEDIUM_VOLTAGES):
         expected_voltage = explicit_voltage
@@ -350,7 +379,15 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
     else:
         canonical_voltage = expected_voltage
     if rule["condition"]["kind"] == "NONE":
+        if explicit_voltage:
+            raise PipelineError("DATA_CABLE_POWER_VOLTAGE")
         canonical_voltage = None
+    _, active_matrix = product["matrices"][canonical_voltage or "N/A"]
+    awg = active_matrix.get("unit") == "AWG"
+    if awg and spec:
+        if not re.fullmatch(r"[1-9]\d*×2×[1-9]\d*AWG", spec):
+            raise PipelineError("DATA_CABLE_AWG_REQUIRED")
+        spec = spec.removesuffix("AWG")
     sections = _sections(spec)
     if not sections:
         # A single-core notation such as BVR-2.5 is allowed only when the size is explicit.
@@ -361,8 +398,9 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
     if not sections:
         raise PipelineError(f"{row.get('row_id', '?')}: conductor section unresolved: {raw_model}")
     allowed = {_decimal(x) for x in nominal["values_mm2"]}
-    if canonical_voltage in product["matrices"]:
-        _, active_matrix = product["matrices"][canonical_voltage]
+    if awg:
+        allowed = {_decimal(x) for x in range(1, 41)}
+    else:
         allowed.update(_decimal(x) for x in active_matrix.get("additional_nominal_mm2", []))
     invalid = [str(x) for x in sections if x not in allowed]
     if invalid:
@@ -376,6 +414,8 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
         raise PipelineError("INVALID_CORE_STRUCTURE")
     if binding["review_single_core_armour"] and spec.startswith("1×"):
         raise PipelineError("SINGLE_CORE_ARMOUR_REVIEW")
+    if awg:
+        spec += "AWG"
     matrix_trace, warning = _check_matrix(product, canonical_voltage, spec, sections)
     # Preserve fire grade markers exactly; never downgrade B1/B2.
     voltage_part = f"-{canonical_voltage}" if canonical_voltage else ""
@@ -403,6 +443,7 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
         "base_code": product["base_code"],
         "identity_status": product["identity_status"],
         "spec_check": binding["spec_check"],
+        "composite_check": active_matrix.get("allow_composite", False),
         "size_warning": warning,
         "voltage": canonical_voltage,
         "quantity": quantity,
@@ -410,6 +451,7 @@ def _parse_row(row, prefix_rules, products, nominal, prefixes):
         "remark": remark,
         "prefix_rule_ids": prefix_trace,
         "voltage_rule_id": voltage_rule_id,
+        "section_unit": "AWG" if awg else "mm²",
         "section_values": [str(x) for x in sections],
         "conductor_colors": row.get("conductor_colors"),
         "color_segments": row.get("color_segments"),
@@ -467,7 +509,7 @@ def _serialize_tsv5(aggregate: list[dict[str, Any]]) -> tuple[str | None, list[s
 
 
 def _check_power_structure(row, registries):
-    if row["spec_check"] != "POWER":
+    if row["spec_check"] != "POWER" and not row.get("composite_check"):
         return
     spec = row["model"].split()[-1]
     if any(term.count("×") > 1 for term in spec.split("+")):
@@ -508,7 +550,7 @@ def _output_rows(rows, aggregate_rows, sort_rows):
     if sort_rows:
         def order(row):
             head, spec = row["model"].rsplit(" ", 1)
-            return head, -_decimal(row["section_values"][0]), -int(spec.split("×")[0]), spec
+            return head, (1 if row["section_unit"] == "AWG" else -1) * _decimal(row["section_values"][0]), -int(spec.split("×")[0]), spec
         output.sort(key=order)
     return output
 

@@ -34,13 +34,23 @@ class MasterRoutingTests(unittest.TestCase):
                     spec = "64/110kV 1×630"
                 if record["runtime"]["voltage_family"] == "COMPUTER":
                     spec = "300/500V 2×2×1.5"
+                spec = {
+                    "BYJS": "2×1.5", "PV1-F": "DC1500V 1×4", "RVV": "2×1.5",
+                    "RYSP": "1×2×1.5", "RVVSP": "2×2×1.5", "RYYSP": "2×2×1.5",
+                    "CAT6": "4×2×23AWG", "CAT5E": "4×2×24AWG",
+                    "KYY": "4×1.5", "KYYP": "4×1.5",
+                }.get(code, spec)
                 result = run(f"{code} {spec}")
                 if code in {"BY", "RY"}:
                     self.assertEqual(result["status"], "HOLD")
-                    self.assertIn("no active voltage rule", result["findings"][0]["message"])
-                    continue
+                    self.assertIn("PRODUCT_PREFIX_REQUIRED", result["findings"][0]["message"])
+                    result = run(f"WDZ-{code}-450/750V 1×2.5")
                 self.assertEqual(result["status"], "PASS", result["findings"])
                 self.assertEqual(result["rows"][0]["product_id"], record["family_id"])
+                traces = [t for t in result["rows"][0]["rule_trace"] if t["rule_id"] == "PRODUCT-MATRIX"]
+                self.assertEqual(len(traces), 1)
+                self.assertIn(traces[0]["status"], {"MATCH", "REVIEW"})
+                self.assertTrue(traces[0]["source"])
 
     def test_unprofiled_screen_does_not_borrow_copper_tape_profile(self):
         result = run("KVVP-22 7×1.5")

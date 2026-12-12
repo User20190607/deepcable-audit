@@ -21,8 +21,7 @@ class ProductMatrixTests(unittest.TestCase):
             return
         trace = next(t for t in result["rows"][0]["rule_trace"] if t["rule_id"] == "PRODUCT-MATRIX")
         self.assertEqual(trace["status"], status, model)
-        if status != "NOT_COVERED":
-            self.assertEqual(bool(result["warnings"]), status == "REVIEW", model)
+        self.assertEqual(bool(result["warnings"]), status == "REVIEW", model)
         self.assertEqual(str(result["rows"][0]["quantity"]), "6")
 
     def test_control_table_and_alias(self):
@@ -33,7 +32,7 @@ class ProductMatrixTests(unittest.TestCase):
                       "KVV32 18×0.75", "KVVR 62×0.5", "KVVRP 49×2.5"]:
             self.check(model, "HOLD")
             self.assertIn("PRODUCT_MATRIX_REVIEW", run(model)["findings"][0]["message"])
-        self.check("KVVP-22 7×1.5", "NOT_COVERED")
+        self.check("KVVP-22 7×1.5", "REVIEW")
 
     def test_rvvp_table_and_scoped_nominal_sizes(self):
         for spec in ["2×0.08", "3×4", "14×0.4", "16×2.5", "26×0.5"]:

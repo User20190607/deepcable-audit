@@ -1134,13 +1134,15 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": false,
+      "voltage_registry_entry": true,
       "runtime": {
-        "voltage_family": null,
+        "voltage_family": "WDZ_SINGLE",
         "material_check": "LOW_SMOKE_CANDIDATE",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
-        "review_single_core_armour": false
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "required_prefix": "WDZ"
       }
     },
     {
@@ -1154,13 +1156,15 @@
         "已存在V31低烟无卤候选注册表；候选表达不代表获准组合或产品认证"
       ],
       "low_smoke_candidate": true,
-      "voltage_registry_entry": false,
+      "voltage_registry_entry": true,
       "runtime": {
-        "voltage_family": null,
+        "voltage_family": "WDZ_SINGLE",
         "material_check": "LOW_SMOKE_CANDIDATE",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
-        "review_single_core_armour": false
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "required_prefix": "WDZ"
       }
     },
     {
@@ -1383,7 +1387,8 @@
         "material_check": "REVIEW",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
-        "review_single_core_armour": false
+        "review_single_core_armour": false,
+        "require_voltage": true
       }
     },
     {
@@ -2444,12 +2449,13 @@
         "V31 5db9e86 pipeline"
       ],
       "runtime": {
-        "voltage_family": "MINERAL",
+        "voltage_family": "BTTZ",
         "material_check": "REVIEW",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
         "review_single_core_armour": false
-      }
+      },
+      "voltage_registry_entry": true
     },
     {
       "base_code": "BTTRZ",
@@ -3435,61 +3441,1307 @@
         ]
       },
       "core_policy": "HOLD"
+    },
+    "BV": {
+      "models": [
+        "BV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      }
+    },
+    "RV": {
+      "models": [
+        "RV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              240
+            ]
+          }
+        ]
+      }
+    },
+    "BLVV": {
+      "models": [
+        "BLVV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              2.5,
+              185
+            ]
+          }
+        ]
+      }
+    },
+    "BVV": {
+      "models": [
+        "BVV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.75,
+              185
+            ]
+          },
+          {
+            "cores": [
+              2,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              35
+            ]
+          }
+        ]
+      }
+    },
+    "RVV": {
+      "models": [
+        "RVV"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              3
+            ],
+            "section_mm2": [
+              0.5,
+              0.75
+            ]
+          }
+        ],
+        "300/500V": [
+          {
+            "cores": [
+              2,
+              5
+            ],
+            "section_mm2": [
+              0.75,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              4,
+              10
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              4,
+              10
+            ]
+          }
+        ]
+      },
+      "explicit_alternatives": [
+        "300/300V"
+      ],
+      "minimum_count": 2,
+      "allow_composite": true
+    },
+    "N-RVS": {
+      "models": [
+        "N-RVS",
+        "RVS"
+      ],
+      "source": "T/CTBA 006.11—2025 规格表参考",
+      "url": "https://www.ttbz.org.cn/upload/file/20251218/6390166272442586859889547.pdf#page=36",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.5,
+              6
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "4": 2
+      }
+    },
+    "BY": {
+      "models": [
+        "BY",
+        "RY"
+      ],
+      "source": "低烟无卤企标参考，仅显式WDZ系列",
+      "url": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.5,
+              240
+            ]
+          }
+        ]
+      },
+      "review_reason": "CANDIDATE_IDENTITY"
+    },
+    "BYJ": {
+      "models": [
+        "BYJ"
+      ],
+      "source": "低烟无卤企标表2参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/24ab581b-90df-474e-a6dd-d281f2857f3f.pdf#page=9",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.75,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "3": 1
+      }
+    },
+    "BYR": {
+      "models": [
+        "BYR"
+      ],
+      "source": "低烟无卤企标表2参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/24ab581b-90df-474e-a6dd-d281f2857f3f.pdf#page=9",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.75,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      }
+    },
+    "RYJ": {
+      "models": [
+        "RYJ"
+      ],
+      "source": "低烟无卤企标表2参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/24ab581b-90df-474e-a6dd-d281f2857f3f.pdf#page=9",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.75,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      }
+    },
+    "BYJR": {
+      "models": [
+        "BYJR"
+      ],
+      "source": "低烟无卤企标表2参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/24ab581b-90df-474e-a6dd-d281f2857f3f.pdf#page=9",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "3": 1
+      }
+    },
+    "BYJS": {
+      "models": [
+        "BYJS"
+      ],
+      "source": "V31 截面阈值，300/300V 仅显式企标参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/e052ffe5-cf17-46be-acf5-81fb84460a10.pdf#page=5",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              7
+            ],
+            "section_mm2": [
+              0.3,
+              6
+            ]
+          }
+        ],
+        "300/500V": [
+          {
+            "cores": [
+              2,
+              7
+            ],
+            "section_mm2": [
+              0.5,
+              1
+            ]
+          }
+        ],
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              7
+            ],
+            "section_mm2": [
+              1.5,
+              6
+            ]
+          }
+        ]
+      },
+      "additional_nominal_mm2": [
+        0.3,
+        0.4
+      ],
+      "explicit_alternatives": [
+        "300/300V"
+      ],
+      "review_reason": "BYJS_DOCUMENT_REQUIRED"
+    },
+    "RYS": {
+      "models": [
+        "RYS"
+      ],
+      "source": "WDZ-RYS 企标参考",
+      "url": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.5,
+              6
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "4": 2
+      }
+    },
+    "RYJS": {
+      "models": [
+        "RYJS"
+      ],
+      "source": "WDZ-RYJS 企标参考",
+      "url": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.5,
+              6
+            ]
+          }
+        ]
+      },
+      "count_map": {
+        "4": 2,
+        "7": 2
+      }
+    },
+    "RYJY": {
+      "models": [
+        "RYJY",
+        "RYY"
+      ],
+      "source": "低烟无卤护套软线企标参考",
+      "url": "https://qccdata.qichacha.com/Standard/CompInfo/7485ce186957291c48c8b42d253d78bd.pdf#page=6",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              24
+            ],
+            "section_mm2": [
+              0.5,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    "RYJYP": {
+      "models": [
+        "RYJYP",
+        "RYYP"
+      ],
+      "source": "Q/QF-009.5—2019 表2、5、6 参考",
+      "url": "https://static1.tianyancha.com/czd_file/fs/0e424c20-2324-443f-b0a4-8d2c0cf29b98.pdf#page=12",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "sizes": [
+              0.08,
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "sizes": [
+              0.08,
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5,
+              4
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5,
+              4
+            ]
+          },
+          {
+            "cores": [
+              4,
+              10
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              12,
+              12
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              14,
+              14
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              16,
+              16
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.75,
+              1,
+              1.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              19,
+              19
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              20,
+              20
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          },
+          {
+            "cores": [
+              24,
+              24
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4
+            ]
+          },
+          {
+            "cores": [
+              26,
+              26
+            ],
+            "sizes": [
+              0.12,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          }
+        ]
+      },
+      "additional_nominal_mm2": [
+        0.08,
+        0.12,
+        0.2,
+        0.3,
+        0.4
+      ]
+    },
+    "RVSP": {
+      "models": [
+        "RVSP",
+        "RYJSP",
+        "RYSP"
+      ],
+      "source": "RVSP 企标 20-2023 单对参考",
+      "url": "https://qxb-img-osscache.qixin.com/standards/c2d81fbf0cf548746b81107a90e0b8f7.pdf#page=5",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              0.5,
+              6
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "accept_two_core": true
+    },
+    "RVVSP": {
+      "models": [
+        "RVVSP"
+      ],
+      "source": "Q/321002 KTD 01.2—2019 表22",
+      "url": "",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.12,
+              2.5
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "additional_nominal_mm2": [
+        0.12,
+        0.2,
+        0.3,
+        0.4
+      ]
+    },
+    "RYYSP": {
+      "models": [
+        "RYYSP"
+      ],
+      "source": "Q/QF-009.5—2019 表7",
+      "url": "https://static1.tianyancha.com/czd_file/fs/0e424c20-2324-443f-b0a4-8d2c0cf29b98.pdf#page=12",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "300/300V": [
+          {
+            "cores": [
+              2,
+              2
+            ],
+            "section_mm2": [
+              0.12,
+              2.5
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "additional_nominal_mm2": [
+        0.12,
+        0.2,
+        0.3,
+        0.4
+      ]
+    },
+    "JHS": {
+      "models": [
+        "JHS"
+      ],
+      "source": "潜水电机用防水电缆厂家参考",
+      "url": "https://www.te-lan.com/index.php?act=show&aid=14042&case=archive&t=wap",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              4,
+              95
+            ]
+          },
+          {
+            "cores": [
+              3,
+              3
+            ],
+            "section_mm2": [
+              4,
+              95
+            ]
+          },
+          {
+            "cores": [
+              4,
+              4
+            ],
+            "section_mm2": [
+              4,
+              95
+            ]
+          }
+        ]
+      }
+    },
+    "PV1-F": {
+      "models": [
+        "PV1-F"
+      ],
+      "source": "厂家截面参考，电压仅沿用V31显式规则",
+      "url": "https://www.taikaidianlan.com/index.php?c=show&id=614",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "DC1500V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              50
+            ]
+          }
+        ]
+      },
+      "review_reason": "PV_RATING_DOCUMENT_REQUIRED"
+    },
+    "DJYP2VP2": {
+      "models": [
+        "DJYP2VP2",
+        "DJYP3VP3",
+        "DJYPVP22",
+        "DJYPVP",
+        "DJYJPV",
+        "DJYPV",
+        "DJYYP",
+        "DJYVP"
+      ],
+      "source": "计算机电缆组数及截面系列参考，非逐型号认证",
+      "url": "https://www.gdsycable.com/Chanp/details/17.html",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "300/500V": [
+          {
+            "cores": [
+              1,
+              50
+            ],
+            "section_mm2": [
+              0.5,
+              2.5
+            ],
+            "width": 2
+          },
+          {
+            "cores": [
+              1,
+              24
+            ],
+            "section_mm2": [
+              0.5,
+              2.5
+            ],
+            "width": 3
+          }
+        ]
+      },
+      "group_widths": [
+        2,
+        3
+      ]
+    },
+    "YJLW03": {
+      "models": [
+        "YJLW03",
+        "YJLW03-Z"
+      ],
+      "source": "110kV 表B.1及工程样本，非全系列边界",
+      "url": "https://www.ttbz.org.cn/upload/file/20240611/6385371665869110532686101.pdf#page=16",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "64/110kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "sizes": [
+              240,
+              400,
+              500,
+              630,
+              800,
+              1000,
+              1200,
+              1400,
+              1600
+            ]
+          }
+        ]
+      },
+      "sample_source": "https://www.cqyz.gov.cn/bm_229/qsthjj/zwgk_97157/jczwgk_99652/jczwgk_61977/zdxmhjyxpj/hpsp/202309/W020230927634136386251.pdf#page=24"
+    },
+    "BTTZ": {
+      "models": [
+        "BTTZ"
+      ],
+      "source": "起帆 BTTZ-750V 产品规格",
+      "url": "https://www.sh-qfdl.com/index.php?c=show&id=131",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "750V": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1,
+              400
+            ]
+          },
+          {
+            "cores": [
+              2,
+              4
+            ],
+            "section_mm2": [
+              1,
+              25
+            ]
+          },
+          {
+            "cores": [
+              7,
+              7
+            ],
+            "section_mm2": [
+              1,
+              4
+            ]
+          },
+          {
+            "cores": [
+              12,
+              12
+            ],
+            "section_mm2": [
+              1,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              19,
+              19
+            ],
+            "section_mm2": [
+              1,
+              1.5
+            ]
+          }
+        ]
+      }
+    },
+    "RTTZ": {
+      "models": [
+        "RTTZ"
+      ],
+      "source": "RTTZ 厂家参考",
+      "url": "https://www.tapaicable.com/page133?product_id=158",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              5
+            ],
+            "section_mm2": [
+              1,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    "BTTRZ": {
+      "models": [
+        "BTTRZ"
+      ],
+      "source": "工程样本参考",
+      "url": "https://24959527.s21i.faiusr.com/61/ABUIABA9GAAgg5rZxQYo0O6_DA.pdf#page=93",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              300
+            ]
+          }
+        ]
+      },
+      "allow_composite": true
+    },
+    "BBTRZ": {
+      "models": [
+        "BBTRZ",
+        "YTTWY",
+        "YTTW",
+        "NG-A"
+      ],
+      "source": "柔性防火系列厂家参考",
+      "url": "https://www.jlxcable.com/cn/mineral_insulated_cables/59.html",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              1
+            ],
+            "section_mm2": [
+              1.5,
+              630
+            ]
+          },
+          {
+            "cores": [
+              2,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              400
+            ]
+          }
+        ]
+      },
+      "allow_composite": true
+    },
+    "VV": {
+      "models": [
+        "VV"
+      ],
+      "source": "VV 厂家保守参考，非供货上限",
+      "url": "https://www.pephz.com/pdf/sh/dxdl/0.6-1kV%20julvyi.pdf#page=2",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              300
+            ]
+          }
+        ]
+      }
+    },
+    "YY": {
+      "models": [
+        "YY"
+      ],
+      "source": "WDZ-YY 厂家参考",
+      "url": "https://www.anhdl.com/news.asp?id=487",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "0.6/1kV": [
+          {
+            "cores": [
+              1,
+              5
+            ],
+            "section_mm2": [
+              1.5,
+              240
+            ]
+          }
+        ]
+      }
+    },
+    "KFF": {
+      "models": [
+        "KFF",
+        "KFFP"
+      ],
+      "source": "T/CTBA 006.2—2025 征求意见稿表A.2 G8",
+      "url": "",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              19
+            ],
+            "section_mm2": [
+              0.75,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              12
+            ],
+            "section_mm2": [
+              4,
+              6
+            ]
+          }
+        ]
+      },
+      "minimum_count": 2
+    },
+    "KYY": {
+      "models": [
+        "KYY",
+        "KYYP"
+      ],
+      "source": "WDZ-KYY/KYYP 厂家参考",
+      "url": "https://thtl.crsc.cn/tabid/4082/productid/219/language/zh-CN/Default.aspx",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              2,
+              61
+            ],
+            "section_mm2": [
+              0.75,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              14
+            ],
+            "section_mm2": [
+              4,
+              6
+            ]
+          },
+          {
+            "cores": [
+              2,
+              10
+            ],
+            "section_mm2": [
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      "minimum_count": 2
+    },
+    "KVVP-22": {
+      "models": [
+        "KVVP-22"
+      ],
+      "source": "DDZ-KVVP22 同类产品参考，需独立确认",
+      "url": "https://www.tiankangcable.com/Uploads/china%20AnHui%20TianKang%20control%20cable.pdf#page=24",
+      "policy": "WARN",
+      "core_policy": "WARN",
+      "voltages": {
+        "450/750V": [
+          {
+            "cores": [
+              4,
+              61
+            ],
+            "section_mm2": [
+              0.5,
+              2.5
+            ]
+          },
+          {
+            "cores": [
+              2,
+              37
+            ],
+            "section_mm2": [
+              4,
+              4
+            ]
+          },
+          {
+            "cores": [
+              2,
+              14
+            ],
+            "section_mm2": [
+              6,
+              10
+            ]
+          }
+        ]
+      },
+      "review_reason": "CONTROL_PROFILE_MISSING",
+      "minimum_count": 2
+    },
+    "CAT6": {
+      "models": [
+        "CAT6"
+      ],
+      "source": "四对网线厂家线规参考",
+      "url": "https://www.sk-link.cn/sys-pd/65.html",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "N/A": [
+          {
+            "cores": [
+              4,
+              4
+            ],
+            "sizes": [
+              23
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "unit": "AWG"
+    },
+    "CAT5E": {
+      "models": [
+        "CAT5E"
+      ],
+      "source": "四对网线厂家线规参考",
+      "url": "https://www.sk-link.cn/sys-pd/63.html",
+      "policy": "WARN",
+      "core_policy": "HOLD",
+      "voltages": {
+        "N/A": [
+          {
+            "cores": [
+              4,
+              4
+            ],
+            "sizes": [
+              24
+            ]
+          }
+        ]
+      },
+      "group_widths": [
+        2
+      ],
+      "unit": "AWG"
     }
-  },
-  "matrix_exclusions": [
-    "BBTRZ",
-    "BLVV",
-    "BTTRZ",
-    "BTTZ",
-    "BV",
-    "BVV",
-    "BY",
-    "BYJ",
-    "BYJR",
-    "BYJS",
-    "BYR",
-    "CAT5E",
-    "CAT6",
-    "DJYJPV",
-    "DJYP2VP2",
-    "DJYP3VP3",
-    "DJYPV",
-    "DJYPVP",
-    "DJYPVP22",
-    "DJYVP",
-    "DJYYP",
-    "JHS",
-    "KFF",
-    "KFFP",
-    "KVVP-22",
-    "KYY",
-    "KYYP",
-    "N-RVS",
-    "NG-A",
-    "PV1-F",
-    "RTTZ",
-    "RV",
-    "RVS",
-    "RVSP",
-    "RVV",
-    "RVVSP",
-    "RY",
-    "RYJ",
-    "RYJS",
-    "RYJSP",
-    "RYJY",
-    "RYJYP",
-    "RYS",
-    "RYSP",
-    "RYY",
-    "RYYP",
-    "RYYSP",
-    "VV",
-    "YJLW03",
-    "YJLW03-Z",
-    "YTTW",
-    "YTTWY",
-    "YY"
-  ]
+  }
 }

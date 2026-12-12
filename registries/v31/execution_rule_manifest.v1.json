@@ -8,7 +8,7 @@
     {
       "module_id": "V31-PIPELINE",
       "path": "tools/v31/pipeline.py",
-      "expected_git_blob_sha": "35f649d8b650ba7052cd7d7852256b5fd36243e9"
+      "expected_git_blob_sha": "84935ae7bc60af5c13bc87fbec0f548aae803a88"
     },
     {
       "module_id": "V31-TWISTED-PAIR",
@@ -39,6 +39,11 @@
       "module_id": "V31-COMPOSITE-TO-SINGLE-CORE",
       "path": "tools/v31/composite_cable_to_single_core.py",
       "expected_git_blob_sha": "562251dcba68787dcfc5e30685136b1983310f48"
+    },
+    {
+      "module_id": "V31-COLOUR-AGGREGATION",
+      "path": "tools/v31/color_quantity_aggregator.py",
+      "expected_git_blob_sha": "0eef9bab1220229fefe1e269dac81fd7d174665a"
     }
   ]
 }

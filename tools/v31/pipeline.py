@@ -9,13 +9,13 @@ from __future__ import annotations
 
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
 from tools.v31.current_rule_assets import load_current_rule_assets
-from tools.v31.inherited_registry_loader import load_inherited_registries
+from tools.v31.inherited_registry_loader import load_inherited_registries, validate_auxiliary_cable
 from tools.v31.twisted_pair_validator import apply_twisted_pair, validate_ryjsp
 from tools.v31.byj_circuit_validator import expand_byj_circuit
 from tools.v31.composite_cable_to_single_core import expand_composite_cable_to_single_cores
@@ -188,6 +188,7 @@ def _prepare_source(row):
     model = re.sub(r"(?<=\d)\s*[*＊xX]\s*(?=\d)", "×", raw)
     model = re.sub(r"(?<=[ -])(\d+(?:\.\d+)?/\d+)(?=[ -]+\d+×)", r"\1kV", model)
     note = str(row.get("remark", "")).strip()
+    model = re.sub(r"-(B[12])\s+(?=\d+×)", r"-\1-", model)
     usage = "黄绿双色接地软铜线"
     if model.endswith(usage):
         model = model.removesuffix(usage).rstrip("，, ")
@@ -245,9 +246,15 @@ def _parse_row(row: dict[str, Any], prefix_rules: list[dict[str, Any]], voltage_
     invalid = [str(x) for x in sections if x not in allowed]
     if invalid:
         raise PipelineError(f"{row.get('row_id', '?')}: nominal section not registered: {invalid}")
-    # WDZ/WDZB/WDZA are low-smoke prefixes and must not be combined with PVC V-family.
-    if family_prefix.startswith(("WDZ", "WDU")) and family in {"BVV", "VV", "RVV", "KVV", "KVVR", "KVVP", "KVVRP"}:
-        raise PipelineError(f"{row.get('row_id', '?')}: low-smoke prefix/PVC product conflict")
+    product = family_prefix.split("-", 1)[-1] if family_prefix.startswith(("WDZ", "WDU")) else family_prefix
+    if family_prefix.startswith(("WDZ", "WDU")) and product.startswith(
+        ("YJV", "YJLV", "VV", "BVV", "RVV", "KVV", "KYJV")
+    ):
+        raise PipelineError("LOW_SMOKE_PVC_CONFLICT")
+    if not re.fullmatch(r"(?:[1-9]\d*×)+\d+(?:\.\d+)?(?:\+(?:[1-9]\d*×)?\d+(?:\.\d+)?)*", spec):
+        raise PipelineError("INVALID_CORE_STRUCTURE")
+    if family == "POWER" and spec.startswith("1×") and family_prefix.endswith(("22", "23")):
+        raise PipelineError("SINGLE_CORE_ARMOUR_REVIEW")
     # Preserve fire grade markers exactly; never downgrade B1/B2.
     voltage_part = f"-{canonical_voltage}" if canonical_voltage else ""
     canonical = f"{family_prefix}{voltage_part} {spec}".strip()
@@ -332,10 +339,64 @@ def _serialize_tsv5(aggregate: list[dict[str, Any]]) -> tuple[str | None, list[s
     return "\n".join(lines), []
 
 
-def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, source_metadata: dict[str, Any] | None = None, authorized_patches: list[dict[str, Any]] | None = None, decision_log_path: str | Path | None = None, execution_id: str | None = None) -> dict[str, Any]:
+def _check_power_structure(row, registries):
+    if row["family"] != "POWER":
+        return
+    spec = row["model"].split()[-1]
+    if any(term.count("×") > 1 for term in spec.split("+")):
+        raise PipelineError("POWER_STRUCTURE_REVIEW")
+    if spec.count("+") == 2:
+        if not re.fullmatch(r"3×[\d.]+(?:\+(?:1×)?[\d.]+){2}", spec) or not re.search(r"(?:^|-)YJV-", row["model"]):
+            raise PipelineError("COMPOSITE_STRUCTURE_REVIEW")
+    elif "+" in spec:
+        if not re.fullmatch(r"(?:3×[\d.]+\+[12]|4×[\d.]+\+1)×[\d.]+", spec):
+            raise PipelineError("AUXILIARY_STRUCTURE_REVIEW")
+        pairing = validate_auxiliary_cable(registries, spec)["auxiliary_registry"]
+        if pairing["match_result"] != "MATCH":
+            raise PipelineError(f"AUXILIARY_REFERENCE_REVIEW: {pairing}")
+
+
+def _output_rows(rows, aggregate_rows, sort_rows):
+    groups = defaultdict(list)
+    if aggregate_rows:
+        for row in aggregate_colour_quantities(rows):
+            groups[row["model"], row["unit"], row["remark"]].append(row)
+    else:
+        groups = {index: [row] for index, row in enumerate(rows)}
+    output = []
+    for members in groups.values():
+        item = dict(members[0])
+        item["quantity"] = sum((m["quantity"] for m in members), Decimal(0))
+        item["source_row_ids"] = [rid for m in members for rid in m["source_row_ids"]]
+        terms = []
+        for member in sorted(members, key=lambda m: m["quantity"], reverse=True):
+            event = member.get("composite_cable_expansion")
+            if event and event["source_core_count"] > 1:
+                terms.append(f'{event["source_core_count"]}×{event["source_route_length"]}')
+            elif len(members) > 1:
+                terms.append(format(member["quantity"], "f"))
+        if terms:
+            item["remark"] = (item["remark"] + " " + "+".join(terms)).strip()
+        output.append(item)
+    if sort_rows:
+        def order(row):
+            head, spec = row["model"].rsplit(" ", 1)
+            return head, -_decimal(row["section_values"][0]), -int(spec.split("×")[0]), spec
+        output.sort(key=order)
+    return output
+
+
+def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, aggregate_rows: bool = False, sort_rows: bool = False, expand_row_ids: tuple[str, ...] = (), source_metadata: dict[str, Any] | None = None, authorized_patches: list[dict[str, Any]] | None = None, decision_log_path: str | Path | None = None, execution_id: str | None = None) -> dict[str, Any]:
     """Run the full deterministic V31 list pipeline; no TSV on any HOLD/BLOCK."""
     if not source_rows:
         raise PipelineError("empty source batch")
+    ids = [str(row.get("row_id", "")) for row in source_rows]
+    if not all(ids) or len(ids) != len(set(ids)):
+        raise PipelineError("UNIQUE_SOURCE_IDS_REQUIRED")
+    if not isinstance(expand_row_ids, (list, tuple, set, frozenset)) or not set(expand_row_ids).issubset(ids):
+        raise PipelineError("INVALID_EXPANSION_SCOPE")
+    if type(aggregate_rows) is not bool or type(sort_rows) is not bool:
+        raise PipelineError("INVALID_VIEW_OPERATION")
     assets = load_current_rule_assets(repo_root)
     execution_assets = load_execution_rule_assets(repo_root)
     current = assets["registries"]
@@ -378,6 +439,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
         try:
             prepared = _prepare_source(row)
             normalized = _parse_row(prepared, _active_prefix_rules(prefix_registry), voltage_rules, nominal, control_products)
+            _check_power_structure(normalized, inherited)
             normalized["raw_model"] = str(row.get("raw_model", row.get("model", "")))
             if prepared["raw_model"] != normalized["raw_model"]:
                 normalized["rule_trace"].append({"rule_id": "SOURCE-PREPARE", "prepared_model": prepared["raw_model"]})
@@ -398,9 +460,15 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
                 for byj_row in byj_rows:
                     composite_rows, composite_findings = expand_composite_cable_to_single_cores(byj_row)
                     findings.extend(composite_findings)
+                    transformed = any(item["model"] != normalized["model"] or
+                                      item["quantity"] != normalized["quantity"] for item in composite_rows)
+                    if transformed and rid not in expand_row_ids:
+                        raise PipelineError("EXPANSION_AUTHORIZATION_REQUIRED")
                     parsed.extend(composite_rows)
         except PipelineError as exc:
             findings.append({"row_id": rid, "severity": "HOLD", "message": str(exc)})
+    failed_ids = {f.get("row_id") for f in findings if f["severity"] in {"HOLD", "BLOCK"}}
+    patched_sources = [source for source in patched_sources if str(source["row_id"]) not in failed_ids]
     independent_findings = (
         audit_control_identities(parsed, identity_master)
         + audit_twisted_pair(patched_sources, parsed)
@@ -412,16 +480,12 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, so
     warnings = [x for x in findings if x.get("severity") == "WARN"]
     if blocking_findings:
         return {"status": "HOLD", "tsv": None, "rows": parsed, "findings": blocking_findings, "warnings": warnings, "audits": {"independent_findings": independent_findings}, "runtime": {"engine_version": assets["engine_version"], "rule_assets": {k: v["registry_hash"] for k, v in current.items()}}}
-    colour_aggregated = aggregate_colour_quantities(parsed)
-    grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
-    for row in colour_aggregated:
-        key = (row["model"], row["unit"], row["remark"])
-        if key not in grouped:
-            grouped[key] = {**row, "quantity": Decimal("0"), "source_row_ids": []}
-        grouped[key]["quantity"] += row["quantity"]
-        grouped[key]["source_row_ids"].append(row["row_id"])
-    aggregate = sorted(grouped.values(), key=lambda x: (x["family"], x["model"], x["unit"], x["remark"]))
+    aggregate = _output_rows(parsed, aggregate_rows, sort_rows)
     audit = _independent_audit(parsed, aggregate)
+    before = Counter(rid for row in parsed for rid in row["source_row_ids"])
+    after = Counter(rid for row in aggregate for rid in row["source_row_ids"])
+    if before != after:
+        audit.append("SOURCE_COVERAGE_MISMATCH")
     source_fingerprint = canonical_fingerprint(source_rows)
     source_path = (source_metadata or {}).get("path")
     if source_path:

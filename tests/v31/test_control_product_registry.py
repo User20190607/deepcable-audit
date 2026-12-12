@@ -35,7 +35,7 @@ class ControlProductRegistryTests(unittest.TestCase):
     def test_alias_aggregates_only_with_same_screen_and_armour(self):
         codes = ["KVVP2/22", "KVVP2-22", "KVVP-22", "KVVP2"]
         rows = [row(i, f"ZC-{code}-450/750V-4×4") for i, code in enumerate(codes)]
-        result = run_pipeline(ROOT, rows)
+        result = run_pipeline(ROOT, rows, aggregate_rows=True)
         self.assertEqual(result["status"], "PASS", result["findings"])
         self.assertEqual([r["raw_model"] for r in result["rows"]], [r["raw_model"] for r in rows])
         quantities = {r["model"]: r["quantity"] for r in result["aggregate"]}

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class CompositeCableToSingleCoreTests(unittest.TestCase):
     def test_shorthand_311_and_roll_conversion(self):
         rows=[{"row_id":"Y1","raw_model":"YJV 3*95+50+25","quantity":"2","unit":"卷","remark":"楼层总电缆"}]
-        result=run_pipeline(ROOT,rows,execution_id="V31-COMPOSITE-311-001")
+        result=run_pipeline(ROOT,rows,expand_row_ids=("Y1",),execution_id="V31-COMPOSITE-311-001")
         self.assertEqual(result["status"],"PASS",result.get("findings"))
         got={x["model"]:x["quantity"] for x in result["aggregate"]}
         self.assertEqual(got["YJV-0.6/1kV 1×95"],"600")
@@ -20,7 +20,7 @@ class CompositeCableToSingleCoreTests(unittest.TestCase):
 
     def test_explicit_311(self):
         rows=[{"row_id":"Y2","raw_model":"YJV-0.6/1kV 3×300+1×150+1×70","quantity":"75","unit":"m"}]
-        result=run_pipeline(ROOT,rows)
+        result=run_pipeline(ROOT,rows,expand_row_ids=("Y2",))
         self.assertEqual(result["status"],"PASS",result.get("findings"))
         got={x["model"]:x["quantity"] for x in result["aggregate"]}
         self.assertEqual(got["YJV-0.6/1kV 1×300"],"225")

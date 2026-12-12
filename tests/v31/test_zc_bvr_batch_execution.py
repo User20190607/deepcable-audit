@@ -34,7 +34,7 @@ class ZCBVRBatchExecutionTests(unittest.TestCase):
             "remark": "白色",
         })
 
-        result = run_pipeline(ROOT, rows, execution_id="V31-ZCBVR-20261210")
+        result = run_pipeline(ROOT, rows, aggregate_rows=True, execution_id="V31-ZCBVR-20261210")
 
         self.assertEqual(result["status"], "PASS", result.get("findings"))
         got = {x["model"]: (x["quantity"], x["remark"]) for x in result["aggregate"]}

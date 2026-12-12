@@ -42,7 +42,7 @@ class V31EndToEndPipelineTests(unittest.TestCase):
             {"row_id": "R1", "raw_model": "RVV 4×2.5", "quantity": "1.25", "unit": "m"},
             {"row_id": "R2", "raw_model": "RVV 4×2.5", "quantity": "2.75", "unit": "米"},
         ]
-        result = run_pipeline(ROOT, rows)
+        result = run_pipeline(ROOT, rows, aggregate_rows=True)
         self.assertEqual(result["status"], "PASS", result.get("findings"))
         self.assertEqual(result["aggregate"][0]["quantity"], "4.00")
         self.assertEqual(result["aggregate"][0]["source_row_ids"], ["R1", "R2"])

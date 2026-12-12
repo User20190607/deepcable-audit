@@ -204,6 +204,23 @@ Mandatory constraints:
 - Manufacturer catalog ranges are not universal mandatory limits. Check the exact manufacturer's technical sheet and project documents.
 - Low-smoke/halogen-free conversion requires evidence for insulation, sheath, shielding, armor, flame performance and finished-cable testing; do not simply replace PVC with polyolefin in the name.
 
+## Output table naming and TSV payload contract (mandatory)
+
+For every user-facing TSV table, load `registries/v31/output_table_naming_policy.v1.json` and assign a stable table ID before presenting it.
+
+Required naming format:
+`YYYYMMDD-NN[_公司或项目名称]_业务类型`
+
+Rules:
+- Date and two-digit sequence number are required. Prefer an explicit business/source date; otherwise use the batch's first table-generation date.
+- Company or project name is optional; use only a name explicitly provided or present in the source.
+- Business type is required and must describe the actual purpose, such as 电缆报价单、 电缆采购清单、 电缆送货清单、 电缆收货清单、 电缆结算清单、 电缆库存清单 or 电缆标准化清单.
+- Each new table in the same date/task batch receives the next sequence number. Editing an existing table does not change its ID.
+- Put the table ID/name above and outside the TSV code block.
+- TSV code blocks contain data rows only: no column headers, table title/ID, explanatory prose, serial-number column, or totals unless explicitly requested.
+- Output only requested business columns. Do not add an empty remarks column unless the requested format requires it. If remarks are requested, include the remark values but never put the word “备注” as a TSV header.
+- When multiple tables are returned, give each its own stable ID.
+
 ## Aggregation & sorting policy (mandatory)
 
 For aggregated procurement output, load `registries/v31/aggregation_sorting_policy.v1.json` and follow its exact group/family/structure priorities. Do not globally sort all cable models by cross-section.

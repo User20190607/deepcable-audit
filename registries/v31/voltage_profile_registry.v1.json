@@ -9,7 +9,7 @@
     "source_rulebook_version": "1.0.0",
     "inheritance": "Explicitly pinned projection of active voltage-domain rules only; V31 owns runtime execution."
   },
-  "rule_count": 32,
+  "rule_count": 33,
   "rules": [
     {
       "rule_id": "VOLT-RVV-300-500",
@@ -1065,6 +1065,23 @@
       "independent_runtime": {
         "module": "v30core.validation.voltage_independent_validator",
         "symbol": "validate_voltage_completeness_independently"
+      }
+    },
+    {
+      "rule_id": "VOLT-HV110-EXPLICIT",
+      "name": "Source-declared 64/110kV",
+      "domain": "voltage",
+      "status": "active",
+      "condition": {
+        "family": "HV110",
+        "kind": "FIXED"
+      },
+      "constraint": {
+        "expected": "64/110kV"
+      },
+      "source": {
+        "type": "project_example",
+        "reference": "YJLW03 64/110, explicit source only"
       }
     }
   ]

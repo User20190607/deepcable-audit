@@ -1759,6 +1759,113 @@
         "allow_explicit_mv": true,
         "review_single_core_armour": false
       }
+    },
+    {
+      "base_code": "RTTZ",
+      "family_id": "PF-RTTZ",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "User-confirmed RTTZ 5×6 0.6/1kV"
+      ],
+      "runtime": {
+        "voltage_family": "MINERAL",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "structure": "MULTICORE_OR_SINGLE"
+      }
+    },
+    {
+      "base_code": "YJLW03",
+      "family_id": "PF-YJLW03",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "Source row 1: ZC-YJLW03-64/110-1×630"
+      ],
+      "runtime": {
+        "voltage_family": "HV110",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "SINGLE"
+      }
+    },
+    {
+      "base_code": "YJLW03-Z",
+      "family_id": "PF-YJLW03-Z",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "https://www.qf.gov.cn/zfxxgk/xzxk/2049379271947849728/JHrhj0wy.pdf#page=26"
+      ],
+      "runtime": {
+        "voltage_family": "HV110",
+        "material_check": "REVIEW",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "SINGLE"
+      }
+    },
+    {
+      "base_code": "DJYP2VP2",
+      "family_id": "PF-DJYP2VP2",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "V28.5 computer and instrumentation cable section"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "DJYP3VP3",
+      "family_id": "PF-DJYP3VP3",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "V28.5 computer and instrumentation cable section"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
+    },
+    {
+      "base_code": "DJYPVP22",
+      "family_id": "PF-DJYPVP22",
+      "category": "special_cable",
+      "identity_status": "SOURCE_DESIGNATION_ONLY",
+      "sources": [
+        "V28.5 computer and instrumentation cable section"
+      ],
+      "runtime": {
+        "voltage_family": "COMPUTER",
+        "material_check": "PVC",
+        "spec_check": "NOMINAL",
+        "allow_explicit_mv": false,
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
+      }
     }
   ],
   "governance": {
@@ -1888,7 +1995,7 @@
     }
   ],
   "inventory_counts": {
-    "unique_product_family_records": 60,
+    "unique_product_family_records": 66,
     "ctba_appendix_a1_models": 29,
     "ctba_appendix_a1_new_records": [
       "KVVP-22",
@@ -2251,7 +2358,9 @@
         "material_check": "PVC",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
-        "review_single_core_armour": false
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
       }
     },
     {
@@ -2267,7 +2376,9 @@
         "material_check": "PVC",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
-        "review_single_core_armour": false
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
       }
     },
     {
@@ -2283,7 +2394,9 @@
         "material_check": "PVC",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
-        "review_single_core_armour": false
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
       }
     },
     {
@@ -2299,7 +2412,9 @@
         "material_check": "REVIEW",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
-        "review_single_core_armour": false
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
       }
     },
     {
@@ -2315,7 +2430,9 @@
         "material_check": "PVC",
         "spec_check": "NOMINAL",
         "allow_explicit_mv": false,
-        "review_single_core_armour": false
+        "review_single_core_armour": false,
+        "require_voltage": true,
+        "structure": "INSTRUMENT"
       }
     },
     {

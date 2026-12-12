@@ -19,7 +19,7 @@ class MasterRoutingTests(unittest.TestCase):
 
     def test_every_identity_is_reachable(self):
         records = self.master["records"] + self.master["compatibility_records"]
-        self.assertEqual(len(records), 80)
+        self.assertEqual(len(records), 86)
         for record in records:
             code = record["base_code"]
             with self.subTest(code=code):
@@ -30,6 +30,10 @@ class MasterRoutingTests(unittest.TestCase):
                     spec = "1×2×1.5"
                 if code == "YJV22":
                     spec = "3×25"
+                if record["runtime"]["voltage_family"] == "HV110":
+                    spec = "64/110kV 1×630"
+                if record["runtime"]["voltage_family"] == "COMPUTER":
+                    spec = "300/500V 2×2×1.5"
                 result = run(f"{code} {spec}")
                 if code in {"BY", "RY"}:
                     self.assertEqual(result["status"], "HOLD")

@@ -36,7 +36,7 @@ MEDIUM_VOLTAGES = {
     "12/20kV", "18/20kV", "18/30kV", "21/35kV", "26/35kV",
 }
 SIZE_RE = re.compile(r"(?P<count>\d+(?:\.\d+)?)\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
-PAIR_RE = re.compile(r"(?P<count>\d+)\s*[×xX*]\s*2\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
+PAIR_RE = re.compile(r"(?P<count>\d+)\s*[×xX*]\s*[23]\s*[×xX*]\s*(?P<size>\d+(?:\.\d+)?)")
 SUPPORTED_UNITS = {"m", "米", "M", "PCS", "pcs", "卷", "根", "套", "个"}
 
 class PipelineError(RuntimeError):
@@ -125,7 +125,7 @@ def _product_index(master, voltage_rules):
     return dict(sorted(products.items(), key=lambda item: len(item[0]), reverse=True))
 
 
-def _extract_family_and_remainder(model, products):
+def _extract_family_and_remainder(model, products, prefixes):
     value = model.strip()
     value = BARE_VOLTAGE_RE.sub(r"\1kV", value)
     if len(VOLTAGE_RE.findall(value)) > 1:
@@ -135,7 +135,6 @@ def _extract_family_and_remainder(model, products):
     without_voltage = VOLTAGE_RE.sub("", value).strip(" -")
     compact = re.sub(r"\s*-\s*", "-", without_voltage).replace("＊", "*").replace("X", "×").replace("x", "×")
     # Prefix and product code are separate. Do not delete B1/B2 or combustion grades.
-    prefixes = ("WDZBN", "WDZCN", "WDZAN", "WDZN", "WDZB", "WDZC", "WDZA", "WDZ", "WDU", "ZAN", "ZB", "ZC", "ZA", "NH", "N")
     prefix = ""
     rest = compact
     for candidate in prefixes:
@@ -239,12 +238,12 @@ def _prepare_source(row):
     return dict(row, raw_model=model, remark=note)
 
 
-def _parse_row(row, prefix_rules, products, nominal):
+def _parse_row(row, prefix_rules, products, nominal, prefixes):
     raw_model = str(row.get("raw_model", row.get("model", ""))).strip()
     if not raw_model:
         raise PipelineError(f"{row.get('row_id', '?')}: missing model")
     model_after_prefix, prefix_trace = _apply_prefix_mapping(raw_model, prefix_rules)
-    product, family_prefix, spec, explicit_voltage = _extract_family_and_remainder(model_after_prefix, products)
+    product, family_prefix, spec, explicit_voltage = _extract_family_and_remainder(model_after_prefix, products, prefixes)
     if product is None:
         raise PipelineError(f"{row.get('row_id', '?')}: product family not recognized; HOLD: {raw_model}")
     binding = product["runtime"]
@@ -254,10 +253,23 @@ def _parse_row(row, prefix_rules, products, nominal):
         raise PipelineError(f"{row.get('row_id', '?')}: no active voltage rule for {product['base_code']}")
     grade = re.search(r"(?:^|-)(B1|B2)(?:-|$)", model_after_prefix, re.I)
     grade_token = grade.group(1).upper() if grade else None
+    if family_prefix.startswith("WDZB1N-") and grade_token:
+        raise PipelineError("DUPLICATE_OR_CONFLICTING_FIRE_GRADE")
     spec = re.sub(r"^(?:B1|B2)-+", "", spec, flags=re.I)
     spec = re.sub(r"(?:mm²|mm2|平方)$", "", spec, flags=re.I)
     if binding["spec_check"] in {"POWER", "CONTROL"} and "/" in spec:
         raise PipelineError(f"{row.get('row_id', '?')}: unresolved voltage or product suffix: {raw_model}")
+    if binding.get("require_voltage") and not explicit_voltage:
+        raise PipelineError(f"EXPLICIT_VOLTAGE_REQUIRED: {product['base_code']}")
+    structure = binding.get("structure")
+    if structure == "SINGLE" and not re.fullmatch(r"1×\d+(?:\.\d+)?", spec):
+        raise PipelineError("HV_SINGLE_CORE_REQUIRED")
+    if structure == "MULTICORE_OR_SINGLE" and not re.fullmatch(r"\d+×\d+(?:\.\d+)?", spec):
+        raise PipelineError("MINERAL_STRUCTURE_REVIEW")
+    if structure == "INSTRUMENT" and not re.fullmatch(r"\d+×[23]×\d+(?:\.\d+)?", spec):
+        raise PipelineError("INSTRUMENT_GROUP_STRUCTURE_REVIEW")
+    if family in {"BYJ", "BYJR", "BV", "BVR", "BYR"} and re.fullmatch(r"\d+(?:\.\d+)?", spec):
+        spec = "1×" + spec
     expected_voltage, voltage_hold = _expected_voltage(family, spec, rule)
     if voltage_hold:
         raise PipelineError(f"{row.get('row_id', '?')}: {voltage_hold}: {raw_model}")
@@ -449,6 +461,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, ag
     inherited = load_inherited_registries(repo_root)
     identity_master = current["Product Identity Master Registry"]["data"]
     prefix_registry = current["Combustion Prefix Mapping Registry"]["data"]
+    prefixes = prefix_registry["preserved_prefixes"]
     voltage_registry = current["Voltage Profile Registry"]["data"]
     voltage_rules = [x for x in voltage_registry["rules"] if x.get("status") == "active"]
     if len(voltage_rules) != int(voltage_registry["rule_count"]):
@@ -485,7 +498,7 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, ag
         patched_sources.append(row)
         try:
             prepared = _prepare_source(row)
-            normalized = _parse_row(prepared, _active_prefix_rules(prefix_registry), products, nominal)
+            normalized = _parse_row(prepared, _active_prefix_rules(prefix_registry), products, nominal, prefixes)
             _check_power_structure(normalized, inherited)
             warning = normalized.pop("size_warning")
             if warning:

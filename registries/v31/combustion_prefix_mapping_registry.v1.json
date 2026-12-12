@@ -257,5 +257,25 @@
     "optimizer_write_access": false,
     "new_alias_requires_explicit_user_authorization_or_traceable_product_standard_evidence": true,
     "golden_and_regression_updates_required": true
-  }
+  },
+  "preserved_prefixes": [
+    "WDZB1N",
+    "WDZBN",
+    "WDZCN",
+    "WDZAN",
+    "WDZN",
+    "WDZB",
+    "WDZC",
+    "WDZA",
+    "WDZ",
+    "WDU",
+    "ZAN",
+    "ZBN",
+    "ZCN",
+    "ZB",
+    "ZC",
+    "ZA",
+    "NH",
+    "N"
+  ]
 }

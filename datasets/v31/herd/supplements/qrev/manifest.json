@@ -1,0 +1,17 @@
+{
+  "dataset_id": "V31-HERD-QREV",
+  "version": "1.0.0",
+  "parent": "V31-HERD",
+  "seed_ref": "654711031f8eebb139fb3a4ba6d8ac03164a9ec1",
+  "runtime_ref": "c3e632c2ce1c2dab14528916480914a27d5a57eb",
+  "schema": "urn:deepcable-audit:v31:herd:case-schema:1.0.0",
+  "counts": {
+    "adjudicated": 36,
+    "pending": 5
+  },
+  "sha256": {
+    "adjudicated.jsonl": "322322464cfd83f4edccafa656af398c1fe7e83b3c5834511da6be078f18edba",
+    "pending.jsonl": "0c3515c3c5ecd628848af38e5dfc610b37780dcf89c094d9ec6fbecb95d371fc"
+  },
+  "test": "tests/v31/test_herd_qrev.py"
+}

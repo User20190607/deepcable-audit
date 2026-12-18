@@ -643,7 +643,11 @@ def run_pipeline(repo_root: str | Path, source_rows: list[dict[str, Any]], *, ag
                     findings.extend(composite_findings)
                     transformed = any(item["model"] != normalized["model"] or
                                       item["quantity"] != normalized["quantity"] for item in composite_rows)
-                    if transformed and rid not in expand_row_ids:
+                    authorized_ryjs_adjustment = any(
+                        trace.get("rule_id") == "RYJS-EVEN-CORE-MINIMUM-001"
+                        for trace in twisted.get("rule_trace", [])
+                    )
+                    if transformed and rid not in expand_row_ids and not authorized_ryjs_adjustment:
                         raise PipelineError("EXPANSION_AUTHORIZATION_REQUIRED")
                     parsed.extend(composite_rows)
         except PipelineError as exc:

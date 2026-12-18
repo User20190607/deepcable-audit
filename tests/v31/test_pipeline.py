@@ -25,6 +25,28 @@ class V31EndToEndPipelineTests(unittest.TestCase):
         self.assertTrue(all(len(line.split("\t")) == 5 for line in tsv_lines))
         self.assertTrue(all(line.split("\t")[3] == "" for line in tsv_lines))
 
+    def test_ryjs_odd_core_count_rounds_up_and_quantity_uses_pair_count(self):
+        from decimal import Decimal
+        from tools.v31.twisted_pair_validator import apply_twisted_pair
+        cases = [(2,2,1),(3,4,2),(4,4,2),(5,6,3),(6,6,3),
+                 (7,8,4),(8,8,4),(10,10,5),(12,12,6),(14,14,7)]
+        for requested, actual, factor in cases:
+            row={"row_id":f"R{requested}","model":f"WDZCN-RYJS-B1-300/300V {requested}×1.5","quantity":"10","rule_trace":[]}
+            out, findings=apply_twisted_pair(row)
+            self.assertEqual(findings,[])
+            self.assertIn(f"RYJS-B1-300/300V {actual}×1.5",out[0]["model"])
+            self.assertEqual(out[0]["quantity"],Decimal(10*factor))
+            self.assertEqual(out[0]["actual_core_count"],actual)
+            self.assertEqual(out[0]["requested_core_count"],requested)
+
+    def test_ryjsp_is_not_modified_by_ryjs_pair_rule(self):
+        from tools.v31.twisted_pair_validator import apply_twisted_pair
+        row={"row_id":"R1","model":"WDZCN-RYJSP-B1-300/300V 7×1.5","quantity":"10"}
+        out, findings=apply_twisted_pair(row)
+        self.assertEqual(findings,[])
+        self.assertEqual(out[0]["model"],row["model"])
+        self.assertEqual(out[0]["quantity"],row["quantity"])
+
     def test_missing_family_rule_holds_and_emits_no_tsv(self):
         rows = [{"row_id": "R1", "raw_model": "UNKNOWN 3×2.5", "quantity": "1", "unit": "m"}]
         result = run_pipeline(ROOT, rows)

@@ -15,15 +15,19 @@ def audit_twisted_pair(source_rows, normalized_rows):
     out=[]
     for src in source_rows:
         raw=str(src.get("raw_model",src.get("model","")))
-        m=re.search(r"(?<![A-Z0-9])RYJS(?=[\s-]).*?(\d+)\s*[×xX*]\s*(\d+(?:\.\d+)?)\s*$",raw,re.I)
+        m=re.search(r"(?<![A-Z0-9])RYJS(?=[\\s-]).*?(\\d+)\\s*[×xX*]\\s*(\\d+(?:\\.\\d+)?)\\s*$",raw,re.I)
         if not m: continue
-        cores=int(m.group(1)); factor={4:2,7:4}.get(cores,1)
-        if cores not in (2,4,7):
-            out.append({"code":"INDEPENDENT_RYJS_CORE_COUNT_INVALID","severity":"HOLD","row_id":src.get("row_id")}); continue
+        requested=int(m.group(1))
+        actual=requested if requested%2==0 else requested+1
+        factor=actual//2
         linked=byid.get(str(src.get("row_id")),[])
         if len(linked)!=1:
             out.append({"code":"INDEPENDENT_TWISTED_LINEAGE_INVALID","severity":"BLOCK","row_id":src.get("row_id")}); continue
+        emitted=str(linked[0].get("model",""))
+        em=re.search(r"(?<![A-Z0-9])RYJS(?=[\\s-]).*?(\\d+)\\s*[×xX*]\\s*(\\d+(?:\\.\\d+)?)\\s*$",emitted,re.I)
         before=_num(src.get("quantity")); after=_num(linked[0].get("quantity"))
+        if em is None or int(em.group(1))!=actual:
+            out.append({"code":"INDEPENDENT_RYJS_EVEN_CORE_MODEL_INVALID","severity":"BLOCK","row_id":src.get("row_id"),"expected_core_count":actual})
         if before is None or after is None or after!=before*Decimal(factor):
             out.append({"code":"INDEPENDENT_TWISTED_QUANTITY_INVALID","severity":"BLOCK","row_id":src.get("row_id"),"factor":factor})
     return out
